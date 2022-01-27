@@ -2,7 +2,7 @@ This page will walk through a customization example using SCIS.  We will create 
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
-* [Internal - Widget Management Service APIs](Widget-Management-API)  
+* [Widget Management Service APIs](Widget-Management-API)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 
 # Goal 
