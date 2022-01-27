@@ -14,5 +14,5 @@ Welcome to the intelligence-suite-user-interface wiki!
 * [UI Tutorial: Add links to Ids](UI-Tutorial:-Add-links-to-Ids)
 
 # UIHub and WMS documentation
-* [Widget Definition Properties
+* [Widget Definition Properties](Widget Definition Properties)
 * [Widget Management API
