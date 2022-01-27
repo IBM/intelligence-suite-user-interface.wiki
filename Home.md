@@ -1,7 +1,7 @@
 Welcome to the intelligence-suite-user-interface wiki!
 
 # Tutorial content
-* [UI Tutorial 1: New tab](UI-Tutorial-1:-New-tab)
+* [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
 * [UI Tutorial 2: Donut chart](UI-Tutorial-2:-Donut-chart)
 * [UI Tutorial 3: Bar chart](UI-Tutorial-3:-Bar-chart)
 * [UI Tutorial 4: Meter chart](UI-Tutorial-4:-Meter-chart)
@@ -15,4 +15,4 @@ Welcome to the intelligence-suite-user-interface wiki!
 
 # UIHub and WMS documentation
 * [Widget Definition Properties](Widget Definition Properties)
-* [Widget Management API
+* [Widget Management API]
