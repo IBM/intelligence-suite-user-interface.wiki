@@ -1,9 +1,9 @@
 This page will walk through a customization example using SCIS.  We will create a new tab on the dashboard and create a KPI widget.  
 
 # Links
-* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/PRODUCT--scintellsuite--ibm-supply-chain-intelligence-suite--1.0.0__9ba7770a14daca42cba446455f115f083ad24768e46eaae2758e7e3ec2ae2759--token/Introduction)  
+* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Internal - Widget Management Service APIs](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Management-API)  
-* [Widget Definition Properties Dictionary](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Definition-Properties)  
+* [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 
 # Goal 
 We will add a new widget and a new tab to the dashboard section.  i.e. 
