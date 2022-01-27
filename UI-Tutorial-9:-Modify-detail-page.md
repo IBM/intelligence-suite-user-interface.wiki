@@ -1,9 +1,9 @@
 This tutorial will walk through a customization example using SCIS production to add 2 widgets and **understand events**.  An **event** is some action and bit of data thrown up in the air.  All widgets on the screen see the event and can act on it.  In [tutorial 8](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-8) we created a view all screen.  In this tutorial, we will make the table you created clickable.  And when a row is clicked, we will have 2 other widgets that respond to the event and refresh their data.  
 
 # Links
-* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/PRODUCT--scintellsuite--ibm-supply-chain-intelligence-suite--1.0.0__9ba7770a14daca42cba446455f115f083ad24768e46eaae2758e7e3ec2ae2759--token/Introduction)  
-* [Internal - Widget Management Service APIs](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Management-API)  
-* [Widget Definition Properties Dictionary](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Definition-Properties)  
+* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
+* [Widget Management Service APIs](Widget-Management-API)  
+* [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
 * [jsontostring.com](https://jsontostring.com/)
 
