@@ -4,7 +4,7 @@ This page will walk through a customization example using SCIS production to cre
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
-* [Example 1](UI-Tutorial-1:-New-tab) - add a tab and widget
+* [Example 1](UI-Tutorial-1%3A-New-tab) - add a tab and widget
 * [Carbon chart types](https://www.carbondesignsystem.com/data-visualization/chart-types/)  
 * [carbon donut chart](https://charts.carbondesignsystem.com/angular/?path=/story/simple-charts-donut--donut)
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
