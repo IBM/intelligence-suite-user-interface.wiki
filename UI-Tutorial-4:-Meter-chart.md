@@ -1,10 +1,10 @@
 This page will walk through a customization example using SCIS production to create a **meter widget**.   It builds based on [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).
 
 # Links
-* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/PRODUCT--scintellsuite--ibm-supply-chain-intelligence-suite--1.0.0__9ba7770a14daca42cba446455f115f083ad24768e46eaae2758e7e3ec2ae2759--token/Introduction)  
-* [Internal - Widget Management Service APIs](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Management-API)  
-* [Widget Definition Properties Dictionary](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Definition-Properties)  
-* [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2) - add a donut widget
+* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
+* [Widget Management Service APIs](Widget-Management-API)  
+* [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
+* [Example 2](UI-Tutorial-2%3A-Donut-chart) - add a donut widget
 * [Carbon chart types](https://www.carbondesignsystem.com/data-visualization/chart-types/)  
 * [Carbon meter chart](https://www.carbondesignsystem.com/data-visualization/simple-charts/#meter)
 * [Carbon chart interfaces](https://charts.carbondesignsystem.com/documentation/modules/_interfaces_charts_.html)  
