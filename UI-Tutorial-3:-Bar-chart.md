@@ -1,9 +1,9 @@
 Picking up from [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2), we are going to create a **simple bar chart** widget.
 
 # Links
-* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/PRODUCT--scintellsuite--ibm-supply-chain-intelligence-suite--1.0.0__9ba7770a14daca42cba446455f115f083ad24768e46eaae2758e7e3ec2ae2759--token/Introduction)  
-* [Internal - Widget Management Service APIs](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Management-API)  
-* [Widget Definition Properties Dictionary](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Definition-Properties)  
+* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
+* [Widget Management Service APIs](Widget-Management-API)  
+* [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 * [Carbon chart types](https://www.carbondesignsystem.com/data-visualization/chart-types/)  
 * [Carbon simple bar](https://charts.carbondesignsystem.com/angular/?path=/story/simple-charts-bar-simple--vertical-simple-bar-discrete)
 
