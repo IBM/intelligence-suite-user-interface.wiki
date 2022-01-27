@@ -1,9 +1,9 @@
 This tutorial will walk through a customization example using SCIS production to **add a new view all page** to your solution.  In [tutorial 7](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-7) we added a table widget to our custom dashboard and that widget had a View All link to the layout template called `CUSTOM_DASHBOARD_INVENTORY_VIEW_ALL_LAYOUT_TEMPLATE`.  In this tutorial, we will create that new template with an expanded view of the table widget from tutorial 7.  
 
 # Links
-* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/PRODUCT--scintellsuite--ibm-supply-chain-intelligence-suite--1.0.0__9ba7770a14daca42cba446455f115f083ad24768e46eaae2758e7e3ec2ae2759--token/Introduction)  
-* [Internal - Widget Management Service APIs](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Management-API)  
-* [Widget Definition Properties Dictionary](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Widget-Definition-Properties)  
+* [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
+* [Widget Management Service APIs](Widget-Management-API)  
+* [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
 * [jsontostring.com](https://jsontostring.com/)
 
