@@ -439,7 +439,9 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 ## Step 2: Delete existing user layouts 
 
-Please note, we are working on a fix for this step, but for now it is required.  We created Layout Templates which are user agnostic.  The UI generates layouts from the templates.  A layout is a personalized dashboard tab.  It is possible that your user has some layouts already created under their name.  If they have personal layouts, we should delete them all so the layouts can be created fresh again.  Lets find all layouts: 
+This step is **not** needed if you updated a layout_template and incremented the `version` number.  Incrementing the version number is mandatory for all users of the system to see updates.  If you wish to delete layouts manually for your specific user, follow these instructions.  
+
+Above we created Layout Templates which are user agnostic.  The UI generates layouts from the templates.  A layout is a personalized dashboard tab.  It is possible that your user has some layouts already created under their name.  If they have personal layouts, we should delete them all so the layouts can be created fresh again.  Lets find all layouts: 
 
 ```  
 curl --location --request GET 'https://api.ibm.com/supplychainui/run/na/api/v1/wms/layouts?type=Dashboard' \
