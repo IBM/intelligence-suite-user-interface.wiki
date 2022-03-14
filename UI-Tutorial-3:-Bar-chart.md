@@ -41,6 +41,7 @@ The result is a JWT.  Save the JWT for subsequent API calls.  In Postman I use t
 ```  
 var response = responseBody;
 pm.collectionVariables.set("wmsJWT", response);
+'''
 
 For the purposes of this example, we will create a aggregate query to find the average days of supply by planner.  Sample query:  
 ```  
