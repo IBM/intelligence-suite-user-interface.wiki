@@ -25,7 +25,7 @@ In the following examples, you need to make suitable replacements for the follow
 
 1. First authenticate into SCIS using your tenantId and orgId to obtain a JWT.  CURL examples are given.  You will need to provide your tenantId (begins with `saascore-`) and orgId.  Basic auth requires a IBM identity (username and password).  i.e. 
 ```  
-curl --location --request GET 'https://api.ibm.com/saascore/bluerun/authentication-retrieve?orgId=<INSERT_YOUR_ORG_ID_HERE>' \
+curl --location --request GET 'https://api.ibm.com/saascore/run/authentication-retrieve?orgId=<INSERT_YOUR_ORG_ID_HERE>' \
 --header 'x-ibm-client-Id: saascore-<INSERT_YOUR_TENANT_ID_HERE>' \
 --header 'Accept: application/json' \
 --header 'Authorization: Basic <redacted>'
