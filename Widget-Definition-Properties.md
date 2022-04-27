@@ -1107,14 +1107,29 @@ The grid widget shows 1 or more pieces of information.  Typically textual inform
 }
 ```  
 </td></tr>
-<tr><td>columnCount</td><td>gridOption</td><td>Number</td><td>The number of vertical columns to show on a grid_details widget, given that the grid direction is set to `vertical`.<br><b>Default Value: 3</b>
+<tr><td>columnCount</td><td>gridOption</td><td>String</td><td>The number of vertical columns to show on a grid_details widget, given that the grid direction is set to **vertical**.<br><b>Default Value: 3</b>
 
 ```json  
 {
   "name": "columnCount",
-  "values": ["4"],
-  "metaInformation": "gridOption"
+  "metaInformation": "gridOption",
+  "values": ["4"]
 }
+```  
+</td></tr>
+<tr><td>innerColumnWidth</td><td>gridOption</td><td>String</td><td>The relative widths of title and name values in each grid_widget column, given that the grid direction is set to **vertical**.<br><b>Default Value: 50%</b>
+
+```json  
+{
+   "name": "innerColumnWidth.title",
+   "metaInformation": "gridOption",
+   "values": ["40"]
+},
+{
+   "name": "innerColumnWidth.name",
+   "metaInformation": "gridOption",
+   "values": ["60"]
+},
 ```  
 </td></tr>
 <tr><td>item[0].quantityUnit</td><td>gridOption</td><td>String</td><td>Displays a unit quantity.  If you are showing a number, this field is the quantity of at number.
