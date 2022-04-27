@@ -1107,7 +1107,7 @@ The grid widget shows 1 or more pieces of information.  Typically textual inform
 }
 ```  
 </td></tr>
-<tr><td>columnCount</td><td>gridOption</td><td>String</td><td>The number of vertical columns to show on a grid_details widget, given that the grid direction is set to **vertical**.<br><b>Default Value: 3</b>
+<tr><td>columnCount</td><td>gridOption</td><td>String</td><td>The number of vertical columns to show on a grid_details widget, given that the grid direction is set to <b>vertical</b>.<br><b>Default Value: 3</b>
 
 ```json  
 {
@@ -1117,7 +1117,7 @@ The grid widget shows 1 or more pieces of information.  Typically textual inform
 }
 ```  
 </td></tr>
-<tr><td>innerColumnWidth</td><td>gridOption</td><td>String</td><td>The relative widths of title and name values in each grid_widget column, given that the grid direction is set to **vertical**.<br><b>Default Value: 50%</b>
+<tr><td>innerColumnWidth</td><td>gridOption</td><td>String</td><td>The relative widths of title and name values in each grid_widget column (in percentage), given that the grid direction is set to <b>vertical</b>. Ensure that both of these width values sum to a 100.<br><b>Default Value: 50 (title) 50 (name)</b>
 
 ```json  
 {
