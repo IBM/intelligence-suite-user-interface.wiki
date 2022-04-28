@@ -1,4 +1,14 @@
-Welcome to the intelligence-suite-user-interface wiki!
+Welcome to the intelligence-suite-user-interface wiki! The intention of this wiki is to provide you with tutorials on how to construct the different UI pages and widgets that are available. 
+
+
+# Overview
+
+A dashboard is a page that displays a variety of information and UI components, which we refer to as widgets, to users. There are several different types of _widgets_ that display information in various forms such as a data table, chart widget, and so on. These dashboards will present in the UI as tabs. For example, in the screenshot below, you will see several different dashboards: Overview, Supply, Inventory and Shipments. They are based on _layout templates_ that can be created or modified via API calls. You can customize the layout template’s definition in order to specify what the user sees when they access the dashboard. 
+
+For a dashboard, once the user accesses the tab for the first time, a personal user _layout_ is created based on the layout template. This layout holds information such as where the widgets are placed on the page. When creating a detail page or any other page that does not show up as a tab, no user layout is created. Instead, there will just be a layout template. For a more in depth explanation on the concepts involved, please visit this wiki page on Terminology and Concepts. 
+
+<img width="1525" alt="Screen Shot 2022-04-28 at 4 01 08 PM" src="https://user-images.githubusercontent.com/6119806/165835881-38f9ad2e-4b76-4f27-9d35-9f3148e8cafb.png">
+
 
 # Tutorial content
 * [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
