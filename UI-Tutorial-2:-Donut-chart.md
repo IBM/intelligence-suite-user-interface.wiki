@@ -46,7 +46,7 @@ The result is a JWT.  Save the JWT for subsequent API calls.  In Postman I use t
 ```  
 var response = responseBody;
 pm.collectionVariables.set("wmsJWT", response);
-
+```
 For the purposes of this example, we will create a simple query.  We will break up daysOfSupply into 1-10 days, 10-20 days and 10-30 days.  The query looks like: 
 ```  
 query daysOfSupplyBreakdown($tenantId: String) {
