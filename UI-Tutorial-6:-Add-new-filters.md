@@ -860,7 +860,7 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
         }, {
             "name": "transformation",
             "values": [
-                "{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"0-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"0-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"0-10\":\"#9f1853\",\"10-20\":\"#b28600\",\"20-30\":\"#005d5d\"}}"
+                "{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"0-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"0-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"0-10\":\"#9f1853\",\"10-20\":\"#b28600\",\"20-30\":\"#005d5d\"}}"
             ],
             "metaInformation": "widgetOption"
         }, {
