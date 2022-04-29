@@ -234,7 +234,7 @@ First we start with a basic Widget Definition. Give it unique ID's and some desc
 		{
 			"name": "transformation",
 			"values": [
-				"{\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{}\",\"results\":{\"{{#each this.data.businessObjects.aggregationResults}}\":{\"group\":\"{{dimensionValues[0].value}}\",\"value\":\"{{values[0].numValue}}\"}}}"
+				"{\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{}\",\"results\":{\"{{#each this.data.businessObjects.aggregationResults}}\":{\"group\":\"{{dimensionValues[0].value}}\",\"value\":\"{{values[0].numValue}}\"}}}"
 			],
 			"metaInformation": "widgetOption"
 		}, {
@@ -402,7 +402,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
         {
             "name": "transformation",
             "values": [
-                "{\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{}\",\"results\":{\"{{#each this.data.businessObjects.aggregationResults}}\":{\"group\":\"{{dimensionValues[0].value}}\",\"value\":\"{{values[0].numValue}}\"}}}"
+                "{\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{}\",\"results\":{\"{{#each this.data.businessObjects.aggregationResults}}\":{\"group\":\"{{dimensionValues[0].value}}\",\"value\":\"{{values[0].numValue}}\"}}}"
             ],
             "metaInformation": "widgetOption"
         }, {
