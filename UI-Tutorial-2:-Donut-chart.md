@@ -157,6 +157,7 @@ In this step we are going to create a data transform template to convert the dat
     "results":  []
 }
 ```
+**IMPORTANT**: **make sure to apply proper spacing in transformation. For example, missing a space between `"{{#?this.errors}}"` will cause the transformation to unable to parse `errors`, causing widgets fail to render and hard to debug. Make sure its `{{#? this.errors}}`.**
 
 The SelectTransform playground will help you create transformations:  https://selecttransform.github.io/playground/.  You can manually enter the data result in the top left.  The bottom left is the transformation we will create below. 
 
@@ -365,7 +366,7 @@ Take your transformation template and stringify it.  You can use an online conve
 {
 	"name": "transformation",
 	"values": [
-		"{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"1-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"1-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"1-10\":\"#009d9a\",\"10-20\":\"#6929c4\",\"20-30\":\"#fa4d56\"}}"
+		"{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"1-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"1-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"1-10\":\"#009d9a\",\"10-20\":\"#6929c4\",\"20-30\":\"#fa4d56\"}}"
 	],
 	"metaInformation": "widgetOption"
 }
@@ -588,7 +589,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
         } , {
             "name": "transformation",
             "values": [
-                "{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"1-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"1-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"1-10\":\"#009d9a\",\"10-20\":\"#6929c4\",\"20-30\":\"#fa4d56\"}}"
+                "{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"1-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"1-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"1-10\":\"#009d9a\",\"10-20\":\"#6929c4\",\"20-30\":\"#fa4d56\"}}"
             ],
             "metaInformation": "widgetOption"
         } , {
@@ -1067,7 +1068,7 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 		{
 			"name": "transformation",
 			"values": [
-				"{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"1-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"1-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"1-10\":\"#9f1853\",\"10-20\":\"#b28600\",\"20-30\":\"#005d5d\"}}"
+				"{\"totalCount\":[\"{{this.data.oneToTen.totalCount+this.data.tenToTwenty.totalCount+this.data.twentyToThirty.totalCount}}\"],\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{}\",\"results\":[{\"value\":\"{{this.data.oneToTen.totalCount}}\",\"group\":\"1-10\"},{\"value\":\"{{this.data.tenToTwenty.totalCount}}\",\"group\":\"10-20\"},{\"value\":\"{{this.data.twentyToThirty.totalCount}}\",\"group\":\"20-30\"}],\"legendOrder\":[\"1-10\",\"10-20\",\"20-30\"],\"colorScale\":{\"1-10\":\"#9f1853\",\"10-20\":\"#b28600\",\"20-30\":\"#005d5d\"}}"
 			],
 			"metaInformation": "widgetOption"
 		}, {
