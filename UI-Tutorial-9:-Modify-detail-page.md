@@ -415,7 +415,7 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
             "metaInformation": "eventSubscription"
         }, {
             "name": "transformation",
-            "values": ["{\"errors\":\"{{#?this.errors}}\",\"pageInfo\":\"{{this.data.businessObjects.pageInfo}}\",\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"results\":{\"{{#each this.data.businessObjects.edges}}\":{\"cursor\":\"{{this.cursor}}\",\"daysOfSupply\":\"{{this.object.daysOfSupply}}\",\"futureStockoutCount\":\"{{this.object.futureStockoutCount}}\",\"turns\":\"{{this.object.turns}}\",\"quantity\":\"{{this.object.quantity}}\",\"product\":\"{{this.object.product}}\",\"plannerCode\":\"{{this.object.plannerCode}}\",\"shelfLife\":\"{{this.object.shelfLife}}\",\"value\":\"{{this.object.value}}\",\"location\":\"{{this.object.location}}\",\"id\": \"{{this.object.id}}\"}}}"], 
+            "values": ["{\"errors\":\"{{#? this.errors}}\",\"pageInfo\":\"{{this.data.businessObjects.pageInfo}}\",\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"results\":{\"{{#each this.data.businessObjects.edges}}\":{\"cursor\":\"{{this.cursor}}\",\"daysOfSupply\":\"{{this.object.daysOfSupply}}\",\"futureStockoutCount\":\"{{this.object.futureStockoutCount}}\",\"turns\":\"{{this.object.turns}}\",\"quantity\":\"{{this.object.quantity}}\",\"product\":\"{{this.object.product}}\",\"plannerCode\":\"{{this.object.plannerCode}}\",\"shelfLife\":\"{{this.object.shelfLife}}\",\"value\":\"{{this.object.value}}\",\"location\":\"{{this.object.location}}\",\"id\": \"{{this.object.id}}\"}}}"], 
             "metaInformation": "widgetOption"
         }, {
             "name": "state.empty.title",
@@ -602,7 +602,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
             "metaInformation": "stateSubscription"
         }, {
             "name": "transformation",
-            "values": ["{\"errors\":\"{{#?this.errors}}\",\"pageInfo\":{},\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"results\":{\"{{#each this.data.businessObjects.edges}}\":{\"cursor\":\"{{this.cursor}}\",\"id\":\"{{this.object.id}}\",\"locationName\":\"{{this.object.locationName}}\",\"address1\":\"{{this.object.address1}}\",\"address2\":\"{{this.object.address2}}\",\"city\":\"{{this.object.city}}\",\"country\":\"{{this.object.country}}\",\"geo\":\"{{this.object.geo}}\",\"locationSubtype\":\"{{this.object.locationSubtype}}\",\"locationType\":\"{{this.object.locationType}}\",\"stateProvince\":\"{{this.object.stateProvince}}\"}}}"], 
+            "values": ["{\"errors\":\"{{#? this.errors}}\",\"pageInfo\":{},\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"results\":{\"{{#each this.data.businessObjects.edges}}\":{\"cursor\":\"{{this.cursor}}\",\"id\":\"{{this.object.id}}\",\"locationName\":\"{{this.object.locationName}}\",\"address1\":\"{{this.object.address1}}\",\"address2\":\"{{this.object.address2}}\",\"city\":\"{{this.object.city}}\",\"country\":\"{{this.object.country}}\",\"geo\":\"{{this.object.geo}}\",\"locationSubtype\":\"{{this.object.locationSubtype}}\",\"locationType\":\"{{this.object.locationType}}\",\"stateProvince\":\"{{this.object.stateProvince}}\"}}}"], 
             "metaInformation": "widgetOption"
         }, {
             "name": "state.empty.title",
@@ -739,7 +739,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
             "metaInformation": "stateSubscription"
         }, {
             "name": "transformation",
-            "values": ["{\"errors\":\"{{#?this.errors}}\",\"pageInfo\":{},\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"results\":{\"{{#each this.data.businessObjects.edges}}\":{\"cursor\":\"{{this.cursor}}\",\"id\":\"{{this.object.id}}\",\"product\":\"{{this.object.product}}\",\"daysOfSupply\":\"{{this.object.daysOfSupply}}\",\"quantity\":\"{{this.object.quantity}}\",\"value\":\"{{this.object.value}}\"}}}"], 
+            "values": ["{\"errors\":\"{{#? this.errors}}\",\"pageInfo\":{},\"totalCount\":\"{{this.data.businessObjects.totalCount}}\",\"results\":{\"{{#each this.data.businessObjects.edges}}\":{\"cursor\":\"{{this.cursor}}\",\"id\":\"{{this.object.id}}\",\"product\":\"{{this.object.product}}\",\"daysOfSupply\":\"{{this.object.daysOfSupply}}\",\"quantity\":\"{{this.object.quantity}}\",\"value\":\"{{this.object.value}}\"}}}"], 
             "metaInformation": "widgetOption"
         }, {
             "name": "state.empty.title",
