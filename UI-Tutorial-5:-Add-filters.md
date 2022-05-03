@@ -47,7 +47,7 @@ pm.collectionVariables.set("wmsJWT", response);
 
 The existing query starts our looking like this: 
 
-```  
+```graphql
 query daysOfSupplyBreakdown($tenantId: String) {
 	oneToTen: businessObjects(
 		simpleFilter: { tenantId: $tenantId, type: Inventory }
@@ -74,14 +74,14 @@ query daysOfSupplyBreakdown($tenantId: String) {
 ```  
 
 With variables:  
-```  
+```json
 {
 	"tenantId": "{{ _.Hub_tenant_id }}"
 }  
 ``` 
 
 Lets add a filter to the query in your graph editor so we can test the query works.  Since we want to filter by a location name, we will add an `AND` clause to the query that looks like:  
-```  
+```graphql
 {
 	EQUALS: [
 		{ SELECT: "location.locationName", type: STRING }
@@ -97,7 +97,7 @@ Step 2: Encode the filter in the Widget Definition.
 
 Lets change our graph query to add a filter parameter like `$locationFilter: BooleanExp = {CONSTANT_VALUE: true}`.  Our query would start with:  
 
-```  
+```graphql
 query daysOfSupplyBreakdown($tenantId: String, $locationFilter: BooleanExp = {CONSTANT_VALUE: true}) {
 	oneToTen: businessObjects(
 		simpleFilter: { tenantId: $tenantId, type: Inventory }
@@ -125,7 +125,7 @@ query daysOfSupplyBreakdown($tenantId: String, $locationFilter: BooleanExp = {CO
 ```  
 
 The variables would look like:  
-```  
+```json
 {
   "tenantId": "{{ _.Hub_tenant_id }}",
   "locationFilter": {"EQUALS_ANY": [{"SELECT": "location.locationName","type": "STRING"},{"VALUES": "LightTree Plant 2 Tuscaloosa","type": "STRING"}]}
@@ -136,7 +136,7 @@ Test your graph query and make sure it still works.  All we did was pull out the
 
 Obviously you do not want to leave a hard coded value of `LightTree Plant 2 Tuscaloosa`.  We will make it a variable and we are going to use an ID instead of name, since this is our the existing filter works.  So your graph query variables now look like:  
 
-```  
+```json
 {
   "tenantId": "{{ _.Hub_tenant_id }}",
   "locationFilter": {"EQUALS_ANY": [{"SELECT": "location.id","type": "STRING"},{"VALUES": "{{inventory.appliedFilters.Location.ids}}","type": "STRING"}]}
@@ -153,7 +153,7 @@ curl --location --request GET 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 ```  
 
 You need to find the query index you want the value of.  Lets say it is query index 0.  Then look at the `filter.fields[0].id` field.  For example:  
-```  
+```json
 {
 	"name": "filter.fields[0].id",
 	"values": ["Location"],
@@ -163,7 +163,7 @@ You need to find the query index you want the value of.  Lets say it is query in
 
 
 Now we encode the filter in our Widget Definition.  The result is 1 new locationFilter in the Widget Definition. The name `locationFilter` matches the variable to be passed into the graph query.   
-```  
+```json
 {
 	"name": "queries[0].variables.locationFilter",
 	"values": [
@@ -174,7 +174,7 @@ Now we encode the filter in our Widget Definition.  The result is 1 new location
 ```  
 
 Your Widget Definition also needs a state subscription to listen to filter events.  Make sure this property is in your Widget Definition: 
-```  
+```json
        {
             "name": "inventory.appliedFilters",
             "values": ["refreshData"],
@@ -442,7 +442,7 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
         {
             "name": "chartType",
             "values": [
-                "donut"
+                "carbon_chart"
             ]
         }
     ],
