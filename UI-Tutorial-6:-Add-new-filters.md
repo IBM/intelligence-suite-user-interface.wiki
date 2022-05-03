@@ -884,7 +884,7 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
         {
             "name": "chartType",
             "values": [
-                "donut"
+                "carbon_chart"
             ]
         }
     ],
