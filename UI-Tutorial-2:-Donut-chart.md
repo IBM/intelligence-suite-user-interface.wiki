@@ -48,7 +48,7 @@ var response = responseBody;
 pm.collectionVariables.set("wmsJWT", response);
 ```
 For the purposes of this example, we will create a simple query.  We will break up daysOfSupply into 1-10 days, 10-20 days and 10-30 days.  The query looks like: 
-```  
+```graphql
 query daysOfSupplyBreakdown($tenantId: String) {
 	oneToTen: businessObjects(
 		simpleFilter: { tenantId: $tenantId, type: Inventory }
@@ -123,14 +123,14 @@ query daysOfSupplyBreakdown($tenantId: String) {
 ```  
 
 With variables:  
-```  
+```json
 {
 	"tenantId": "{{ _.Hub_tenant_id }}"
 }  
 ```  
 
 This will yield a result looking like: 
-```json  
+```json
 {
   "data": {
     "oneToTen": {
@@ -149,7 +149,7 @@ This will yield a result looking like:
 ## Step 2: Transform Data  
 In this step we are going to create a data transform template to convert the data query result into a format your visualization (donut) expects.  The data template we will create takes and requires the following form:  
 
-```
+```json
 {
     "totalCount": [],
     "errors": "{{#? this.errors}}",
@@ -168,7 +168,7 @@ Earlier we constructed the query to have 3 data points.  The transformation of r
 The transformation can also introduce new attributes such as `legendOrder` and `colorScale`.  Both those attributes will be used in the Widget Definition.  It is not necessary to select specific colors, but you might want to. The recommended color palette can be found [here](https://www.carbondesignsystem.com/data-visualization/color-palettes/).  
 
 
-```  
+```json
 {
     "totalCount": ["{{ this.data.oneToTen.totalCount + this.data.tenToTwenty.totalCount + this.data.twentyToThirty.totalCount }}"],
     "errors": "{{#? this.errors}}",
@@ -199,7 +199,7 @@ As reference to the chart type we will visualize, you can peek at the [carbon do
 
 1. First we start with a basic widget definition.  Give it unique ID's and some descriptions.  
 
-```json  
+```json
 {
 	"offeringId": "SCO",
 	"id": "INVENTORY_CHART_GROUPED_DOS",
@@ -280,7 +280,7 @@ As reference to the chart type we will visualize, you can peek at the [carbon do
         ],
         "userConfigurations": [{
                 "name": "chartType",
-                "values": ["donut"]
+                "values": ["carbon_chart"]
             }
         ],
         "adminConfigurations": [],
@@ -290,7 +290,7 @@ As reference to the chart type we will visualize, you can peek at the [carbon do
 
 2. We also need to add the chart type properties.  These help configure what you see in the visualization.  Some of these properties vary with different types of charts.  
 
-```  
+```json
 		{
 			"name": "chart.type",
 			"values": ["donut"],
@@ -351,7 +351,7 @@ As reference to the chart type we will visualize, you can peek at the [carbon do
 ```  
 
 3. We are going to add our transformation into the widget definition.  The format is:  
-```  
+```json
 {
 	"name": "transformation",
 	"values": [
@@ -362,7 +362,7 @@ As reference to the chart type we will visualize, you can peek at the [carbon do
 ```  
 
 Take your transformation template and stringify it.  You can use an online converter if you like, such as [jsontostring.com](https://jsontostring.com/). The result yields:  
-```  
+```json
 {
 	"name": "transformation",
 	"values": [
@@ -373,7 +373,7 @@ Take your transformation template and stringify it.  You can use an online conve
 ```  
 
 4. Next we take our Graph QL query and stringify it as well. The GraphIQL editor may mostly convert the query into a string.  You may have to do this manually.  Ensure your double quotes are escaped with `\"`.   This widget only has 1 query, so the name will be `queries[0].fields`.  The Widget Definition property looks like:  
-```  
+```json
 {
 	"name": "queries[0].fields",
 	"values": ["query daysOfSupplyBreakdown($tenantId: String) {    oneToTen: businessObjects(   simpleFilter: {tenantId: $tenantId, type: Inventory}  hint: { viewId: \"inventoryflow\" }  advancedFilter: {  AND: [  {  GREATER_THAN: [  { SELECT: \"daysOfSupply\", type: FLOAT },  { VALUE: \"0.0\", type: FLOAT }  ]  },{  LESS_THAN: [  { SELECT: \"daysOfSupply\", type: FLOAT },  { VALUE: \"10.0\", type: FLOAT }  ]  }  ]  }) { totalCount }      tenToTwenty: businessObjects(   simpleFilter: {tenantId: $tenantId, type: Inventory} hint: { viewId: \"inventoryflow\" }  advancedFilter: {  AND: [  {  GREATER_THAN: [  { SELECT: \"daysOfSupply\", type: FLOAT },  { VALUE: \"10.0\", type: FLOAT }  ]  },{  LESS_THAN: [  { SELECT: \"daysOfSupply\", type: FLOAT },  { VALUE: \"20.0\", type: FLOAT }  ]  }  ]  }) { totalCount }    twentyToThirty: businessObjects(   simpleFilter: {tenantId: $tenantId, type: Inventory} hint: { viewId: \"inventoryflow\" }  advancedFilter: {  AND: [  {  GREATER_THAN: [  { SELECT: \"daysOfSupply\", type: FLOAT },  { VALUE: \"20.0\", type: FLOAT }  ]  },{  LESS_THAN: [  { SELECT: \"daysOfSupply\", type: FLOAT },  { VALUE: \"30.0\", type: FLOAT }  ]  }  ]  }){ totalCount }  }"],
@@ -604,7 +604,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
         {
             "name": "chartType",
             "values": [
-                "donut"
+                "carbon_chart"
             ]
         }
     ],
@@ -644,7 +644,7 @@ curl --location --request GET 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 ```  
 
 We simply need to add the widget to the template using JSON such as:  
-```  
+```json
         {
             "offeringId": "SCO",
             "sequence": 4.0,
@@ -883,7 +883,7 @@ This is the fun part.  We can tweak the Widget definition to try new configurati
 3. Since we made our widget 2 columns in width, the donut is floating in the center.  Lets set `chart.options.donut.alignment` to `left`. 
 4. Lets add a View All link to the bottom of the widget.  We will point at a random page for this example.  Set `showFooter` to true and add the following lines:  
 
-```  
+```json
 {
 	"name": "widget.footer.customTemplate",
 	"values": ["linkTpl"],
