@@ -252,6 +252,7 @@ All other layout template types such as "View_All_Layout" will not show up as ta
 
 # Layout
 
+A layout refers to the user-specific configurations of a page based off of a layout template. For example, on the Dashboards left navigation tab, each tab is a user layout ("Overview", "Inventory", etc.) so that, if a user moves the widgets there around, they will see that specific widget placement persisted for themselves alone. 
 
 # Widget
 
@@ -259,5 +260,9 @@ Each page is made up of one or more widgets. These widgets display information t
 
 
 Subscription
+
+A subscription is the concept that ties widget definitions to a specific tenantId or offering. If a widget definition doesn’t have a corresponding subscription that says the tenantId can access it, then it will not show up on a page for that tenantId. An example subscription file is as follows:
+
+
 
 Entitlement
