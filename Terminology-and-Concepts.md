@@ -279,7 +279,7 @@ Each page is made up of one or more widgets. These widgets display information t
 1. type of widget (userConfigurations - _chartType_)
 1. any adminConfigurations, not currently being used (_adminConfigurations_)
 
-The type of devConfigurations for a widget depends on its chartType. For more information on widget display properties, see Widget Display Properties.
+The type of devConfigurations for a widget depends on its chartType. For more information on widget display properties, see [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties).
 
 An example widget definition for the widget INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
 
@@ -993,4 +993,4 @@ This concept refers to what the user can access based on their offeringId and te
 
 # Widget Management Server 
 
-Also referred to as "WMS". This is a RESTful microservice with meta-data storage of all layout and widget concepts.
+Also referred to as "WMS". This is a RESTful microservice with meta-data storage of all layout and widget concepts. For more information, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API).
