@@ -4,7 +4,9 @@ NOTE: THIS PAGE IS A WORK IN PROGRESS.
 1. [Layout template](#Layout-template)
 1. [Layout](#Layout)
 1. [Widget](#Widget)
-
+1. [Subscription](#Subscription)
+1. [Entitlement](#Entitlement)
+1. [Widget Management Server](#Widget-Management-Server)
 
 # Layout Template
 
@@ -256,13 +258,739 @@ A layout refers to the user-specific configurations of a page based off of a lay
 
 # Widget
 
-Each page is made up of one or more widgets. These widgets display information to the user in a variety of different formats. 
+Each page is made up of one or more widgets. These widgets display information to the user in a variety of different formats. Each widget is based off of a widget definition config file, which outlines what the properties of a widget are. The main properties of a widget definition are:
 
+1. offeringId the widget definition is under (_offeringId_)
+1. widget definition id of this widget (_id_)
+1. whether this widget is active or inactive (_state_)
+1. an identifier - should match id (_identifier_)
+1. what type of page this widget will appear on (_type_)
+1. tenantId the widget definition is under (_tenantId_)
+1. date this widget was created (_createdDate_)
+1. who created this widget (_createdBy_)
+1. when was this widget last modified (_lastModifiedDate_)
+1. who last modified this widget (_lastModifiedBy_)
+1. path of this widget - always /api (_path_)
+1. vendor - always IBM currently (_vendor_)
+1. default language (_defaultLanguage_)
+1. version number (_version)
+1. description of what the widget is (_descriptions_)
+1. display properties (_devConfigurations_)
+1. type of widget (userConfigurations - _chartType_)
+1. any adminConfigurations, not currently being used (_adminConfigurations_)
 
-Subscription
+The type of devConfigurations for a widget depends on its chartType. For more information on widget display properties, see Widget Display Properties.
 
-A subscription is the concept that ties widget definitions to a specific tenantId or offering. If a widget definition doesn’t have a corresponding subscription that says the tenantId can access it, then it will not show up on a page for that tenantId. An example subscription file is as follows:
+An example widget definition for the widget INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
 
+<details>
 
+```
+{
+  "offeringId": "test_offeringId",
+  "id": "INVENTORY_APPROACHING_OOS_VIEW_ALL",
+  "state": "ACTIVE",
+  "identifier": "INVENTORY_APPROACHING_OOS_VIEW_ALL",
+  "type": "Dashboard_Widget",
+  "tenantId": "test_tenantId",
+  "createdDate": "2020-06-18T20:07:11.554Z",
+  "createdBy": "samsmith@ibm.com",
+  "lastModifiedDate": "2020-06-25T17:02:25.585Z",
+  "lastModifiedBy": "samsmith@ibm.com",
+  "path": "/api",
+  "vendor": "IBM",
+  "defaultLanguage": "en",
+  "version": 1,
+  "descriptions": {
+    "en": {
+      "name": "Inventory approaching out of stock",
+      "language": "en",
+      "description": "View inventory approaching out of stock"
+    }
+  },
+  "devConfigurations": [
+    {
+      "name": "header.type",
+      "values": ["metric_header"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "header.title",
+      "values": ["Inventory approaching out of stock"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "header.value",
+      "values": ["{{ totalCount }}"],
+      "metaInformation": "widgetOption"
+    },
+    { "name": "colSpan", "values": ["2"], "metaInformation": "widgetOption" },
+    { "name": "rowSpan", "values": ["2"], "metaInformation": "widgetOption" },
+    {
+      "name": "resizeToContent",
+      "values": ["true"],
+      "metaInformation": "widgetOption"
+    },
+    { "name": "data.service", "values": ["infohub"] },
+    {
+      "name": "queries[0].processor",
+      "values": ["EDGES"],
+      "metaInformation": "infohub.processor"
+    },
+    {
+      "name": "queries[0].fields",
+      "values": [
+        "query InventoryApproachingOOSList($tenantId: String, $cursorId: String, $pageLength: Int, $locationGroupFilter: BooleanExp = { CONSTANT_VALUE: true }, $categoryFilter: BooleanExp = { CONSTANT_VALUE: true } $productStatusFilter: BooleanExp = { CONSTANT_VALUE: true } $sortBy: String = \"quantityBelowLowerThreshold\" $sortOrder: SortOrder = DESC) { inventoryApproachingOOS:businessObjects( advancedFilter: { AND: [ { GREATER_THAN: [ { SELECT: \"quantityBelowLowerThreshold\", type: INT } { type: INT, VALUE: \"0\" } ] } { EQUALS: [{ SELECT: \"class\", type: STRING }, { type: STRING, VALUE: \"NEW\" }] } { EQUALS: [ { SELECT: \"segment\", type: STRING } { type: STRING, VALUE: \"UNSEGMENTED\" } ] } { EQUALS: [ { SELECT: \"inventoryParentType\", type: STRING } { type: STRING, VALUE: \"ONHAND\" } ] } $locationGroupFilter $categoryFilter $productStatusFilter ] } cursorParams: { after: $cursorId first: $pageLength sort: { fieldPath: $sortBy, order: $sortOrder } } hint: { viewId: \"inventoryflow\" } simpleFilter: { tenantId: $tenantId, type: Inventory } ) { totalCount pageInfo { hasNextPage endCursor } edges { cursor object { ... on Inventory { id product { id partNumber name value } location { id locationIdentifier locationName locationType } quantityBelowLowerThreshold daysOfSupply daysOfSupplyTarget expectedLeadTime class segment inventoryParentType quantity quantityUnits velocityCode } } } } }"
+      ],
+      "metaInformation": "infohub.fields"
+    },
+    {
+      "name": "queries[0].variables.tenantId",
+      "values": ["{{ tenantId }}"],
+      "metaInformation": "infohub.variable.dynamic"
+    },
+    {
+      "name": "queries[0].variables.sortBy",
+      "values": ["{{ approachingOOSViewAll.sort.by }}"],
+      "metaInformation": "infohub.variable.dynamic"
+    },
+    {
+      "name": "queries[0].variables.sortOrder",
+      "values": ["{{ approachingOOSViewAll.sort.order }}"],
+      "metaInformation": "infohub.variable.dynamic"
+    },
+    {
+      "name": "queries[0].variables.cursorId",
+      "values": ["{{ cursorId }}"],
+      "metaInformation": "infohub.variable.dynamic"
+    },
+    {
+      "name": "queries[0].variables.pageLength",
+      "values": ["{{ ApproachingOOS.pageLength }}"],
+      "metaInformation": "infohub.variable.dynamic"
+    },
+    {
+      "name": "queries[0].variables.locationGroupFilter",
+      "values": [
+        "{ \"EQUALS_ANY\": [ {\"SELECT\": \"location.locationGroups.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ hubFilter.appliedFilters.DistributionGroup.ids }}, \"type\": \"STRING\" } ] }"
+      ],
+      "metaInformation": "infohub.variable.dynamicExpr"
+    },
+    {
+      "name": "queries[0].variables.categoryFilter",
+      "values": [
+        "{ \"EQUALS_ANY\": [ {\"SELECT\": \"product.category.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ hubFilter.appliedFilters.Category.ids }}, \"type\": \"STRING\" } ] }"
+      ],
+      "metaInformation": "infohub.variable.dynamicExpr"
+    },
+    {
+      "name": "queries[0].variables.productStatusFilter",
+      "values": [
+        "{ \"EQUALS_ANY\": [ {\"SELECT\": \"product.status\", \"type\": \"STRING\" }, { \"VALUES\": {{ hubFilter.appliedFilters.ProductStatus.ids }}, \"type\": \"STRING\" } ] }"
+      ],
+      "metaInformation": "infohub.variable.dynamicExpr"
+    },
+    {
+      "name": "columnSorted",
+      "values": ["approachingOOSViewAll"],
+      "metaInformation": "stateScope"
+    },
+    {
+      "name": "approachingOOSViewAll.sort",
+      "values": ["refreshData", "refreshSavedState"],
+      "metaInformation": "stateSubscription"
+    },
+    {
+      "name": "hubFilter.appliedFilters",
+      "values": ["refreshData"],
+      "metaInformation": "stateSubscription"
+    },
+    {
+      "name": "pageChanged",
+      "values": ["ApproachingOOS"],
+      "metaInformation": "stateScope"
+    },
+    {
+      "name": "ApproachingOOS.page",
+      "values": ["refreshData"],
+      "metaInformation": "stateSubscription"
+    },
+    {
+      "name": "ApproachingOOS.pageLength",
+      "values": ["refreshData"],
+      "metaInformation": "stateSubscription"
+    },
+    {
+      "name": "draggable",
+      "values": ["false"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "showFooter",
+      "values": ["false"],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "pagination.enable",
+      "values": [true],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "pageInput.enable",
+      "values": [true],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "horizontalScroll.enable",
+      "values": [true],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "selectableRow.enable",
+      "values": [false],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "stickyTableHeader",
+      "values": [false],
+      "metaInformation": "tableOption"
+    },
+    { "name": "stripes", "values": [false], "metaInformation": "tableOption" },
+    {
+      "name": "configurable",
+      "values": [false],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "multiLevelHeaders.maxNumberOfHeaderRows",
+      "values": [2],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "columns[0].cell.label",
+      "values": ["{{ product.partNumber }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].headers[0].label",
+      "values": ["SKU"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].headers[1].label",
+      "values": ["ID"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].sortable",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].cell.customTemplate",
+      "values": ["linkTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].cell.href.type",
+      "values": ["CUI_SHELL"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].cell.href.path",
+      "values": ["/inventory-hub/inventory/sku"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].cell.href.params",
+      "values": [
+        "productId={{ product.partNumber }},UOM={{ quantityUnits }},productClass={{ class }},nodes={{ location.locationIdentifier }}"
+      ],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[0].sequence",
+      "values": [0],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].cell.label",
+      "values": ["{{ product.name }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].headers[0].label",
+      "values": ["SKU"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].headers[1].label",
+      "values": ["Name"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].sortable",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[1].sequence",
+      "values": [1],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].cell.label",
+      "values": ["{{ product.value }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].headers[0].label",
+      "values": ["SKU"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].headers[1].label",
+      "values": ["Value"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[2].sequence",
+      "values": [2],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].cell.label",
+      "values": ["{{ class }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].headers[0].label",
+      "values": ["SKU"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].headers[1].label",
+      "values": ["Classification"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[3].sequence",
+      "values": [3],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].cell.label",
+      "values": ["{{ location.locationIdentifier }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].headers[0].label",
+      "values": ["Location"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].headers[1].label",
+      "values": ["ID"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].sortable",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[4].sequence",
+      "values": [4],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].cell.label",
+      "values": ["{{ location.locationName }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].headers[0].label",
+      "values": ["Location"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].headers[1].label",
+      "values": ["Name"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].sortable",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[5].sequence",
+      "values": [5],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].cell.label",
+      "values": ["{{ location.locationType }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].headers[0].label",
+      "values": ["Location"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].headers[1].label",
+      "values": ["Type"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].sortable",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[6].sequence",
+      "values": [6],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[7].cell.label",
+      "values": ["{{ quantityBelowLowerThreshold }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[7].header.label",
+      "values": ["Low quantity"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[7].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[7].cell.customTemplate",
+      "values": ["numberTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[7].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[7].sequence",
+      "values": [7],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].cell.label",
+      "values": ["{{ daysOfSupply }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].header.label",
+      "values": ["Days of Supply"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].threshold",
+      "values": [365],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].cell.customTemplate",
+      "values": ["numberTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].cell.maxNumberBeforeNull",
+      "values": [50000],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].maxNumber",
+      "values": [365],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[8].sequence",
+      "values": [8],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].cell.label",
+      "values": ["{{ expectedLeadTime }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].headers[0].label",
+      "values": ["Supply"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].headers[1].label",
+      "values": ["Lead Time"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[9].sequence",
+      "values": [9],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].cell.label",
+      "values": ["{{ velocityCode }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].headers[0].label",
+      "values": ["Supply"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].headers[1].label",
+      "values": ["Velocity Code"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].cell.customTemplate",
+      "values": ["textTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[10].sequence",
+      "values": [10],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].cell.label",
+      "values": ["{{ daysOfSupplyTarget }}"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].header.label",
+      "values": ["Target days of supply"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].sortable",
+      "values": [true],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].cell.customTemplate",
+      "values": ["numberTpl"],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].maxNumber",
+      "values": [365],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].hidden",
+      "values": [false],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "columns[11].sequence",
+      "values": [11],
+      "metaInformation": "tableColumn"
+    },
+    {
+      "name": "icons[0].type",
+      "values": ["resolution_room"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "icons[0].options.resRoom.title",
+      "values": ["Inventory approaching out of stock"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "icons[0].options.resRoom.type",
+      "values": ["approaching-out-of-stock-bundle"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "icons[0].options.resRoom.area",
+      "values": ["inventory-bundle"],
+      "metaInformation": "widgetOption"
+    },
+    {
+      "name": "widgetInitialized",
+      "values": ["loadState", "refreshData"],
+      "metaInformation": "eventSubscription"
+    },
+    {
+      "name": "selectFirstRow",
+      "values": ["true"],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "enableRowSelect",
+      "values": ["true"],
+      "metaInformation": "tableOption"
+    },
+    {
+      "name": "rowClicked",
+      "values": ["drilldownRowData.row"],
+      "metaInformation": "stateScope"
+    },
+    {
+      "name": "transformation",
+      "values": [
+        "{ \"errors\": \"{{#? this.errors}}\", \"pageInfo\": \"{{this.data.inventoryApproachingOOS.pageInfo}}\", \"totalCount\": \"{{this.data.inventoryApproachingOOS.totalCount}}\", \"results\": { \"{{#each this.data.inventoryApproachingOOS.edges}}\": { \"cursor\": \"{{this.cursor}}\", \"id\": \"{{this.object.id}}\", \"product\": \"{{this.object.product}}\", \"location\": \"{{this.object.location}}\", \"quantityBelowLowerThreshold\": \"{{this.object.quantityBelowLowerThreshold}}\",  \"daysOfSupply\": \"{{this.object.daysOfSupply}}\", \"expectedLeadTime\": \"{{this.object.expectedLeadTime}}\", \"class\": \"{{this.object.class}}\", \"segment\": \"{{this.object.segment}}\", \"inventoryParentType\": \"{{this.object.inventoryParentType}}\", \"quantity\": \"{{this.object.quantity}}\", \"quantityUnits\": \"{{this.object.quantityUnits}}\", \"daysOfSupplyTarget\": \"{{this.object.daysOfSupplyTarget}}\",  \"velocityCode\": \"{{this.object.velocityCode}}\" } } }"
+      ],
+      "metaInformation": "widgetOption"
+    }
+  ],
+  "userConfigurations": [{ "name": "chartType", "values": ["data_table"] }],
+  "adminConfigurations": []
+}
 
-Entitlement
+```
+
+</details>
+
+# Subscription
+
+A subscription is the concept that ties widget definitions to a specific tenantId or offering. If a widget definition doesn’t have a corresponding subscription that says the tenantId can access it, then it will not show up on a page for that tenantId. There are only 4 main fields that are looked at for subscriptions: 
+
+1. what widget definition is being subscribed to (_widgetDefinitionId_)
+1. if the subscription is active or inactive (_state_)
+1. what tenantId is subscribing to the widget definition (_tenantId_)
+1. what overrides, if any, we want to apply to this widget definition for our tenantId (_subscriptionConfig_)
+
+An example subscription file for the widget INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
+
+```
+{
+  "widgetDefinitionId": "INVENTORY_APPROACHING_OOS_VIEW_ALL",
+  "state": "ACTIVE",
+  "tenantId":"test_tenant_id",
+  "subscriptionConfig": []
+}
+
+```
+
+For more information on customizing widgets for an entire tenant via subscription overrides (with the subscriptionConfig property), please see Customizing Widgets. 
+
+# Entitlement
+
+This concept refers to what the user can access based on their offeringId and tenantId. For example, if a widget definition is under tenantIdA and has a subscription, then any user under tenantIdA is entitled to it. 
+
+# Widget Management Server 
+
+Also referred to as "WMS". This is a RESTful microservice with meta-data storage of all layout and widget concepts.
