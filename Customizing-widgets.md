@@ -6,15 +6,34 @@ Before we can make a change, we need to know if we are currently working with an
 
  # Update Tenant Widget Definition Method
 
-If the widget definition has our own tenantId, then all we need to do is copy the entire response from the GET, make our own changes to it, and then make a PUT request:   `PUT {{API_URL}}/api/v1/wms/widget_definitions/<Widget_Definition_ID>`
+If the widget definition has our own tenantId, then all we need to do is:
+
+1. copy the entire response from the GET, make our own changes to it, and then 
+2. make a PUT request:   `PUT {{API_URL}}/api/v1/wms/widget_definitions/<Widget_Definition_ID>` where the body is the updated widget definition.
 
 # Copy Then Branch Method
 
-If the change we want to make is very large and we don’t mind branching off of the all-tenants version, we can use the “copy and branch” method. For this method, we’ll copy over everything from the GET request, make our changes, then change the tenantId to our tenantId. When we’ve done that, we’ll create this new tenant version of the widget by making two requests:  1.  Create new tenant-version of the widget definition - POST {{API_URL}}/api/v1/wms/widget_definitions 2. Subscribe our tenant to the newly created widget -  `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe  Subscription`
+If the change we want to make is very large and we don’t mind branching off of the all-tenants version, we can use the “copy and branch” method. For this method, we’ll copy over everything from the GET request, make our changes, then change the tenantId to our tenantId. When we’ve done that, we’ll create this new tenant version of the widget by making two requests:  
+
+1. Create new tenant-version of the widget definition - `POST {{API_URL}}/api/v1/wms/widget_definitions ` where the body is the updated widget definition. 
+2. Then, subscribe our tenant to the newly created widget -  `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe  Subscription` where the body is:
+
+```
+{
+  "widgetDefinitionId": "<WIDGET_DEFINITION_ID>",
+  "state": "ACTIVE",
+  "tenantId":"<TENANT_ID>",
+  "subscriptionConfig": []
+}
+
+```
 
 # Override Method
 
-If the change we want to make is small or if we do not want to branch off of the all-tenants version, then we can make the change within a subscription using the subscriptionConfig property.   1. Create a subscription with the widget definition id and the tenant. 2. Make the property change in the subscriptionConfig property.
+If the change we want to make is small or if we do not want to branch off of the all-tenants version, then we can make the change within a subscription using the subscriptionConfig property.
+
+  1. Create a subscription with the widget definition id and the tenant.
+ 2. Make the property change in the subscriptionConfig property.
 3. Make the request to create the subscription. - `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe`
 
 An example:
