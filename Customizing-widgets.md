@@ -2,9 +2,13 @@ There may be times when a user would like to make a small change to an out-of-th
 
 # Grab Widget Definition Information
 
-Before we can make a change, we need to know if we are currently working with an “out of the box” widget definition (meaning its tenantId is all-tenants and every tenant has access to it) or its tenantId is our own tenantId. We can determine this with one simple GET request:   `GET {{API_URL}}/api/v1/wms/widget_definitions/<Widget_Definition_ID>`.   The response will return the widget definition and we can look at the tenantId value. If its our own, it’s a widget for my tenantId. If it’s all-tenants, it’s an out of the box widget.
+Before we can make a change, we need to know if we are currently working with an “out of the box” widget definition (meaning its tenantId is all-tenants and every tenant has access to it) or its tenantId is our own tenantId. We can determine this with one simple GET request:   
 
- # Update Tenant Widget Definition Method
+`GET {{API_URL}}/api/v1/wms/widget_definitions/<Widget_Definition_ID>`
+
+  The response will return the widget definition and we can look at the tenantId value. If its our own, it’s a widget for my tenantId. If it’s _all-tenants_ , it’s an out of the box widget.
+
+# Update Tenant Widget Definition Method
 
 If the widget definition has our own tenantId, then all we need to do is:
 
