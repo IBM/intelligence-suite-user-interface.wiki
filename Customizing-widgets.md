@@ -1,3 +1,9 @@
+# Overview
+1. [Grab Widget Definition Information](#grab-widget-definition-information)
+1. [Update Tenant Widget Definition Method](#update-tenant-widget-definition-method)
+1. [Copy Then Branch Method](#copy-then-branch-method)
+1. [Override Method](#override-method)
+
 There may be times when a user would like to make a small change to an out-of-the-box widget definition for their particular tenant. For example, they would like to change a column name on a data table to another string. These are the options the user has: 
 
 # Grab Widget Definition Information
