@@ -36,26 +36,24 @@ If the change we want to make is very large and we don’t mind branching off of
 
 If the change we want to make is small or if we do not want to branch off of the all-tenants version, then we can make the change within a subscription using the subscriptionConfig property.
 
-  1. Create a subscription with the widget definition id and the tenant.
- 2. Make the property change in the subscriptionConfig property.
-3. Make the request to create the subscription. - `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe`
+1. Create a subscription with the widget definition id and the tenant.
+1. Make the property change in the subscriptionConfig property.
+1. Make the request to create the subscription. - `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe`
 
-An example:
+For example:
 
 ```
-
 {
   "widgetDefinitionId": “<Widget_Definition_ID>”,
   "state": "ACTIVE",
   "tenantId":  <Tenant_ID>,
     "subscriptionConfig": [
         {
-            "name": "header.title",
-            "value": “New “header title
+            `"name": "header.title",
+            `"value": “New “header title
         }
      ]
 }
-
- ```
+```
 
 If we want to make a change to any widget on a work queue page, our **only** option is to use subscription overrides because all work queues share the same layout templates and widget definitions. Please see the following section on overriding work queues widget definitions. 
