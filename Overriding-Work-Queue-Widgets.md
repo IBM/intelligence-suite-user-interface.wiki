@@ -146,6 +146,14 @@ which means that the shelfLifeRisk work queue has an override for the property `
 
 If we want to, we can create a subscription now with no overrides for the current definition now, and take note of the subscription id created.  Then, we can later make a PUT call to _/api/v1/wms/subscriptions/<SUBSCRIPTION_ID>_. 
 
+In the case where you want to change a value of a column **without** overriding a transformation, you can access all "regular" (non-work item) fields with the business object type in front of the attribute. For example, if I want to access the first global identifier and the work queue is of type "Product", I can add the following to my subscriptionConfig:
+
+     {
+            "name": "missingProductDefinition.columns[1].cell.label",
+            "value": "{{ Product.globalIdentifiers[0].value }}"
+        },
+
+
 **STEP 2: TRANSFORMATION**
 
 The defaultFieldsForSelect are the columns we want to show in each of our tabs so we will need to ensure they are included in our transformation properly. You can use the shelfLifeRisk.transformation as a basis and make changes for your particular work queue. For our defaultFieldsForSelect in this example, we are interested in showing these columns:
