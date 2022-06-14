@@ -1,9 +1,6 @@
-# Make customizations to a work queue related widget on tabs page
+# Overview
 
-If we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. 
-
-For example, a BTS work queue does not have an associated business object, just work items, so we need to make changes in order to work with our generalized work queues layout templates (`OPEN_WORK_ITEMS_LAYOUT_TEMPLATE` for the open tab on the tabs page, `CLOSED_WORK_ITEMS_LAYOUT_TEMPLATE` for the closed tab,  and `WORK_ITEM_DETAILS_LAYOUT_TEMPLATE` for the resolutions page). 
-
+If we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. 
 
 To start with, we need to know what our work queue definition looks like for this work queue. For our example, let's say our work queue definition (details can be fetched with this infohub query) is:
 
@@ -49,8 +46,8 @@ variables:
 ```
 
 {
- "tenantId": "a5de4a1b-d963-4158-9776-2c56786a7e2a",
- "workQueueId": "fd998fda-1b6c-49b5-9f24-128d8e00d74f",
+ "tenantId": "<TENANT_ID>",
+ "workQueueId": "<WORK_QUEUE_ID>",
   "sortOrder": "DESC"
 }
 
@@ -104,12 +101,35 @@ variables:
 
 </details>
 
+```
+**IMPORTANT NOTE**: Any properties in the _tenant-specific_ subscription will override any ones with a matching name in the _all-tenants_ version. So, if you are making a change, please consult the all-tenants subscription first to see if you need to make a merge. If you are only changing one work queue and not another, you do not need to copy the other work queues. This is because the same subscription file will hold overrides for all work queues - they are distinguished by a preceding logicalName. For example, an entry in the subscriptionConfig could be
+
+
+```
+{
+  "name": "shelfLifeRisk.columns[0].cell.label",
+  "value": "{{ additionalInfo[name='Product'].value }}"
+},
+```
+
+
+which means that the shelfLifeRisk work queue has an override for the property `columns[0].cell.label` on this widget definition. 
+
+
+The following diagram shows the order in which overrides are applied. The subscription overrides from all-tenants are automatically included for specific tenants. However, since tenant-specific overrides take precedence, if there are any properties with the same name, then the tenant-specific value will be used. 
+
+![Subscription override order of application](https://media.github.ibm.com/user/110770/files/12ea3180-ebc7-11ec-8b6c-8f7fc2cf3419)
+
+# Make customizations to a work queue related widget on tabs page
+
+For example, a BTS work queue does not have an associated business object, just work items, so we need to make changes in order to work with our generalized work queues layout templates (`OPEN_WORK_ITEMS_LAYOUT_TEMPLATE` for the open tab on the tabs page, `CLOSED_WORK_ITEMS_LAYOUT_TEMPLATE` for the closed tab,  and `WORK_ITEM_DETAILS_LAYOUT_TEMPLATE` for the resolutions page). 
+
 ## Overriding the open tab on work queue items tabs page
 
 Now, let's override the open tab for the tabs page first. The widget definition for the open tab is `OPEN_WORK_QUEUE_ITEMS_V2` so we will be creating a subscription for `OPEN_WORK_QUEUE_ITEMS_subscription.json` for our tenantId. 
 
 
-**STEP 1: CREATE SUBSCRIPTION FOR WIDGET IF NONE ALREADY EXISTS**
+**STEP 1: CREATE TENANT-SPECIFIC SUBSCRIPTION FOR WIDGET IF NONE ALREADY EXISTS**
 
 TO GET ALL SUBSCRIPTIONS: `GET {{API_URL}}/api/v1/wms/subscriptions?tenantId=<MY_TENANT_ID>`
 
@@ -128,21 +148,7 @@ the body will be:
 ...and our configurations, outlined below
 ]
 
-
 ```
-**IMPORTANT NOTE**: Any properties in the tenant-specific subscription will override any ones with a matching name in all-tenants. So, if you are making a change, please consult the all-tenants subscription first to see if you need to make a merge. If you are only changing one work queue and not another, you do not need to copy the other work queues. This is because the same subscription file will hold overrides for all work queues - they are distinguished by a preceding logicalName. For example, an entry in the subscriptionConfig could be
-
-
-```
-{
-  "name": "shelfLifeRisk.columns[0].cell.label",
-  "value": "{{ additionalInfo[name='Product'].value }}"
-},
-```
-
-
-which means that the shelfLifeRisk work queue has an override for the property `columns[0].cell.label` on this widget definition. 
-
 
 If we want to, we can create a subscription now with no overrides for the current definition now, and take note of the subscription id created.  Then, we can later make a PUT call to _/api/v1/wms/subscriptions/<SUBSCRIPTION_ID>_. 
 
