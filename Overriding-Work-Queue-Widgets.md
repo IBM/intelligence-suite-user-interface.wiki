@@ -40,7 +40,6 @@ query WorkQueueDefinition($tenantId: String, $workQueueId: String, $sortBy: Stri
 
 ```
 
-
 variables:
 
 ```
@@ -101,7 +100,6 @@ variables:
 
 </details>
 
-```
 **IMPORTANT NOTE**: Any properties in the _tenant-specific_ subscription will override any ones with a matching name in the _all-tenants_ version. So, if you are making a change, please consult the all-tenants subscription first to see if you need to make a merge. If you are only changing one work queue and not another, you do not need to copy the other work queues. This is because the same subscription file will hold overrides for all work queues - they are distinguished by a preceding logicalName. For example, an entry in the subscriptionConfig could be
 
 
@@ -119,6 +117,10 @@ which means that the shelfLifeRisk work queue has an override for the property `
 The following diagram shows the order in which overrides are applied. The subscription overrides from all-tenants are automatically included for specific tenants. However, since tenant-specific overrides take precedence, if there are any properties with the same name, then the tenant-specific value will be used. 
 
 ![Subscription override order of application](https://media.github.ibm.com/user/110770/files/12ea3180-ebc7-11ec-8b6c-8f7fc2cf3419)
+
+
+***
+
 
 # Make customizations to a work queue related widget on tabs page
 
