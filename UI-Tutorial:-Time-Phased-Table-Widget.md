@@ -1,6 +1,6 @@
 ## Time phased Table Widget
 
-This widget is the replacement for the time series data table above. 
+This widget is the replacement for the time series data table. 
 
 ![time phase data table](https://user-images.githubusercontent.com/4793962/174109960-c33a9be8-50ca-423a-9be4-8b4f99986280.png)
 
