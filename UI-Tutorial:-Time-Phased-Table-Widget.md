@@ -4,8 +4,6 @@ This widget is the replacement for the time series data table above.
 
 ![time phase data table](https://user-images.githubusercontent.com/4793962/174109960-c33a9be8-50ca-423a-9be4-8b4f99986280.png)
 
-it uses the [alternate data source](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Alternate-data-sources) for widget configuration.
-
 <details>
   <summary>Sample widget configuration</summary>
 
