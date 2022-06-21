@@ -21,7 +21,6 @@ The request of each resource runs in series.
 | [resources[x].request.body](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-body) | no | the action to be performed for a given resource | Implemented |
 | [resources[x].request.headers](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-headers) | yes | headers to be added to the request | Implemented |
 | [resources[x].request.params](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-params) | no | any parameters to be added to as context of the request | Implemented |
-| [resources[x].request.cachingStrategy](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-caching-strategy) | no | the fetch policy for the query (caching strategy) | Not implemented |
 
 `*` **template** is only required for the last resource that would trigger in a list as the final format of the data needs a specific structure
 
@@ -309,10 +308,6 @@ The params that append to the request. The params can be specified via one or mu
 }
 ```
 **Note: Empty brackets must be encoded in `name` property to get passed parser.**
-
-### Request Caching Strategy
-
-// TBD
 
 ---
 ### Example of a button that uses implemented features: 
