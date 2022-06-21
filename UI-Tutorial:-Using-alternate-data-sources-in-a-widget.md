@@ -10,18 +10,18 @@ The request of each resource runs in series.
 
 | Property Path | Required | Description | Status |
 | ----------- | ---------- |---------- | --------- |
-| [resources[x].serviceName](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#service-name) | yes | the key the resource is registered under via GUUT | Implemented |
-| [resources[x].triggers](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#triggers) | no* | a list of events which trigger this resource request. Currently supported events: `widgetInitialized`, `buttonClicked`. If no trigger is set, it will run every time the widget's data is refreshed. | Implemented |
-| [resources[x].template](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#template) | yes* | the transformation to be run on the response data of this request | Implemented |
-| [resources[x].condition](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#condition) | no | a condition to be satisfied before making resource request | Implemented |
-| [resources[x].onSuccess](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#on-success-callbacks) | no | a list of actions to trigger on a successful request | Implemented |
-| [resources[x].onFailure](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#on-failure-callbacks) | no | a list of actions to trigger on a failed request | Implemented |
-| [resources[x].request.path](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#request-path) | yes | the path to the resource on the web server | Implemented |
-| [resources[x].request.method](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#request-method) | yes | the action to be performed for a given resource | Implemented |
-| [resources[x].request.body](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#request-body) | no | the action to be performed for a given resource | Implemented |
-| [resources[x].request.headers](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#request-headers) | yes | headers to be added to the request | Implemented |
-| [resources[x].request.params](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#request-params) | no | any parameters to be added to as context of the request | Implemented |
-| [resources[x].request.cachingStrategy](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/%5BDraft%5D-Alternate-data-sources#request-caching-strategy) | no | the fetch policy for the query (caching strategy) | Not implemented |
+| [resources[x].serviceName](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#service-name) | yes | the key the resource is registered under via GUUT | Implemented |
+| [resources[x].triggers](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#triggers) | no* | a list of events which trigger this resource request. Currently supported events: `widgetInitialized`, `buttonClicked`. If no trigger is set, it will run every time the widget's data is refreshed. | Implemented |
+| [resources[x].template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#template) | yes* | the transformation to be run on the response data of this request | Implemented |
+| [resources[x].condition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#condition) | no | a condition to be satisfied before making resource request | Implemented |
+| [resources[x].onSuccess](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#on-success-callbacks) | no | a list of actions to trigger on a successful request | Implemented |
+| [resources[x].onFailure](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#on-failure-callbacks) | no | a list of actions to trigger on a failed request | Implemented |
+| [resources[x].request.path](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-path) | yes | the path to the resource on the web server | Implemented |
+| [resources[x].request.method](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-method) | yes | the action to be performed for a given resource | Implemented |
+| [resources[x].request.body](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-body) | no | the action to be performed for a given resource | Implemented |
+| [resources[x].request.headers](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-headers) | yes | headers to be added to the request | Implemented |
+| [resources[x].request.params](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-params) | no | any parameters to be added to as context of the request | Implemented |
+| [resources[x].request.cachingStrategy](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#request-caching-strategy) | no | the fetch policy for the query (caching strategy) | Not implemented |
 
 `*` **template** is only required for the last resource that would trigger in a list as the final format of the data needs a specific structure
 
