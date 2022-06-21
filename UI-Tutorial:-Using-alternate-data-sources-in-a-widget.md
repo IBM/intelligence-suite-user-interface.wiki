@@ -8,8 +8,8 @@ The request of each resource runs in series.
 
 # Resource configuration properties
 
-| Property Path | Required | Description | Status |
-| ----------- | ---------- |---------- | --------- |
+| Property Path | Required | Description 
+| ----------- | ---------- |---------- | 
 | [resources[x].serviceName](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#service-name) | yes | the key the resource is registered under via GUUT | Implemented |
 | [resources[x].triggers](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#triggers) | no* | a list of events which trigger this resource request. Currently supported events: `widgetInitialized`, `buttonClicked`. If no trigger is set, it will run every time the widget's data is refreshed. | Implemented |
 | [resources[x].template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-alternate-data-sources-in-a-widget#template) | yes* | the transformation to be run on the response data of this request | Implemented |
