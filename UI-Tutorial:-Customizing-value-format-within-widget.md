@@ -19,19 +19,19 @@ An example of customTemplate usage:
 ```
 
 ### Available custom template:
-- [textTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#textTpl)
-- [currencyTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#currencyTpl)
-- [dateTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#dateTpl)
-- [numberTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#numberTpl)
-- [percentTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#percentTpl)
-- [linkTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#linkTpl)
-- [multilinkTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#multilinkTpl)
-- [iconTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#iconTpl)
-- [priorityTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#priorityTpl)
-- [assigneeTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#assigneeTpl)
+- [textTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#textTpl)
+- [currencyTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#currencyTpl)
+- [dateTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#dateTpl)
+- [numberTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#numberTpl)
+- [percentTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#percentTpl)
+- [linkTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#linkTpl)
+- [multilinkTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#multilinkTpl)
+- [iconTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#iconTpl)
+- [priorityTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#priorityTpl)
+- [assigneeTpl](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#assigneeTpl)
 
 ### Further Customization 
-- [customtemplatekey and customtemplateoptions](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#user-content-customtemplatekey-and-customtemplateoptions)
+- [customtemplatekey and customtemplateoptions](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Customizing-value-format-within-widget#user-content-customtemplatekey-and-customtemplateoptions)
 
 # textTpl
 ### Usage: 
