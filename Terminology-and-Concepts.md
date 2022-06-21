@@ -1,5 +1,3 @@
-NOTE: THIS PAGE IS A WORK IN PROGRESS. 
-
 # Overview
 1. [Layout template](#Layout-template)
 1. [Layout](#Layout)
@@ -985,7 +983,7 @@ An example subscription file for the widget INVENTORY_APPROACHING_OOS_VIEW_ALL i
 
 ```
 
-For more information on customizing widgets for an entire tenant via subscription overrides (with the subscriptionConfig property), please see Customizing Widgets. 
+For more information on customizing widgets for an entire tenant via subscription overrides (with the subscriptionConfig property), please see [Customizing Widgets](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets). 
 
 # Entitlement
 
