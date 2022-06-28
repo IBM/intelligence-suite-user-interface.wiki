@@ -54,12 +54,12 @@ defined in widget's devConfigurations. If you don't want the header title to sho
       },
       {
         "name": "header.value",
-        "values": ["{{ metadata.totalCount }}"],
+        "values": ["{{ totalCount }}"],
         "metaInformation": "widgetOption"
       },
       {
         "name": "header.path",
-        "values": ["template/ICP_DEFAULT_SALES_ORDER_LINE_VIEW_ALL_LAYOUT_TEMPLATE"],
+        "values": ["template/TEST_VIEW_ALL_LAYOUT_TEMPLATE"],
         "metaInformation": "widgetOption"
       },
 ```
@@ -101,7 +101,7 @@ for example:
 ```
     {
       "name": "columns[0].dataMapping",
-      "values": ["orderLineIdentifier"],
+      "values": [" {{ orderLineIdentifier }}"],
       "metaInformation": "tableColumn"
     },
     {
@@ -151,7 +151,7 @@ For example:
     },
     {
       "name": "columns[0].href.id",
-      "values": ["ICP_DEFAULT_SALES_ORDER_LINE_DETAIL_LAYOUT_TEMPLATE"],
+      "values": ["TEST_DETAIL_LAYOUT_TEMPLATE"],
       "metaInformation": "tableColumn"
     },
     {
@@ -188,7 +188,7 @@ for example:
     },
     {
       "name": "widget.footer.href.id",
-      "values": ["ICP_DEFAULT_SALES_ORDER_LINE_VIEW_ALL_LAYOUT_TEMPLATE"],
+      "values": ["TEST_VIEW_ALL_LAYOUT_TEMPLATE"],
       "metaInformation": "widgetOption"
     },
 ```
