@@ -3,6 +3,18 @@ NOTE: THIS PAGE IS A WORK IN PROGRESS
 
 | Type | Chart type | Value format | Link to example |
 | --- | --- | --- | --- |
-| Data table / List | `mapControl.zoom` | true | Shows/hides zoom buttons (overlayed in top right) |
-| `scaleLine` | `mapControl.scaleLine` | true | Shows/hides scale line (overlayed in top left), shows a distance scale for the current view at the current zoom level |
-| `fullscreen` | `mapControl.fullscreen` | true | Shows/hides button to view map in fullscreen |
+| Data table / List | `data_table` | `columns` | [List widget tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-8:-List-widget) |
+| Metrics | `summary` | `item` | [Metric widget tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-7:-Metric-widget) |
+| Grid details | `grid_details` | `item` | [Plant location grid details widget](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/renewable-energy-management/ui-dashboard-widgets/widget-plantLocationGridDetailsWidget.json) |
+| Active filters | `active_filters` | N/A | [Add new filters tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-6:-Add-new-filters#step-2-create-a-new-active-filter-widget-custom_dashboard_active_filters) |
+| Filter options | `filter` | `filter.fields` | [Add filters tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-5:-Add-filters) |
+| Tab panel | `tab_panel` | `tabs` | [Shipment tabs inbound](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/shipment/visibility/ui-detail-page-widgets/widget-shipmentTabsInboundListWidget.json) |
+| Time series | `time_series_chart_v2` | `supplyDemandChart` | [Inventory time series](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-inventoryTimeSeriesWidget.json) |
+| Map | `map` | `dataStreamOptions` | [Plant location details map](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/renewable-energy-management/ui-dashboard-widgets/widget-plantLocationDetailsMap.json) |
+| Starred work queues | `work_queue_table` | `columns` | [Plant dashboard starred work queues](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/renewable-energy-management/ui-dashboard-widgets/widget-plantDashboardStarredWorkQueues.json) |
+| Bar chart | `carbon_chart` | N/A | [Bar chart tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-3:-Bar-chart) |
+| Meter chart | `meterChart` | N/A | [Meter chart tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-4:-Meter-chart) |
+| Donut chart | `carbon_chart` | N/A | [Donut chart tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-2:-Donut-chart) |
+| Time phased table | `data_table` | `columns` | [Time phased table tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Time-Phased-Table-Widget) |
+| Processor | `processor` | N/A | [Inventory detail processor](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-inventoryDetailProcessorWidget.json) |
+| Title | `page_title` | `title` | [Shipment title header](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-shipmentTitleHeaderWidget.json) |
