@@ -19,9 +19,10 @@ NOTE: THIS PAGE IS A WORK IN PROGRESS
 | Processor | `processor` | N/A | [Inventory detail processor](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-inventoryDetailProcessorWidget.json) |
 | Title | `page_title` | `title` | [Shipment title header](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-shipmentTitleHeaderWidget.json) |
 
+# Common Properties
 
-Common Properties
 
+# Widget Screenshots
 
 Data table
 
