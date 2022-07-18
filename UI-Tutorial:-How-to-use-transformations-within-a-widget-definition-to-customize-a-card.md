@@ -1,7 +1,7 @@
 # Overview
 1. [Create a transformation within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Process)
-1. [Creating a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Creating-a-data-template)
-1. [Example walkthrough](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Example-walkthrough)
+1. [Create a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Creating-a-data-template)
+1. [Example](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Example-walkthrough)
 1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Widget-type-specifications)
 1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies)
 
@@ -15,9 +15,10 @@ Before getting started, [setup a GraphQL](https://github.ibm.com/SC-Shared-Servi
 # Create a transformation within a widget definition
 
 
-To change the output of the data that comes back from an Infohub query, the following steps are conducted:
-Update the infohub query in the widget definition to use graphql aliasing. If a widget definition includes multiple queries, they are included in queries[0].fields unless a dependency exists between them. If a dependency exists between them, see [this section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies). For more information about graphql aliasing, see [this link](https://dev.to/malroun1/gatsby-tip-on-running-multiple-queries-graphql-aliases-3l55). 
-A data template must be created. This template tells uihub how to change the data. Test out your template [here](https://selecttransform.github.io/playground/), replacing data with the data that comes back from your infohub query and template with the template you're trying out. Use Chrome to access the link if this process does not work. Note, your data template must resemble the following form:
+To change the output of the data from an Infohub query, the following steps are conducted:
+Update the infohub query in the widget definition to use graphql aliasing. If a widget definition includes multiple queries, they are included in queries[0].fields unless a dependency exists between them. If a dependency exists between them, see [UI tutorial: Using transformations within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies). For more information about graphql aliasing, see [Gatsby tip on running multiple queries graphQL aliases](https://dev.to/malroun1/gatsby-tip-on-running-multiple-queries-graphql-aliases-3l55).
+
+A data template must be created. This template tells uihub how to change the data. Test out your template [in the GitHub playground](https://selecttransform.github.io/playground/), replacing data with the data that comes back from your infohub query and template with the template you're trying out. Use Chrome to access the link if this process does not work. Your data template must resemble the following form:
 
 ```
 {
@@ -43,7 +44,7 @@ A new attribute must be added to the widget definition. The widget definition ne
 
 ![Update/ add transformation property](https://media.github.ibm.com/user/110770/files/5060d280-67bb-11eb-8d4a-bc3d9626b49d)
 
-Any data mapping must be updated depending on the query and transformation. See "Example walkthrough" section for more details. 
+Depending on the query and transformation, update any data mapping. See "Example walkthrough" section for more details. 
 
 ![Update data mapping if needed](https://media.github.ibm.com/user/110770/files/5bb3fe00-67bb-11eb-9db3-dc1513322ed8)
 
@@ -53,22 +54,23 @@ When the widget definition's query[0].fields and transformation attribute are up
 # Creating a data template
 
 
-You are using the [select transform npm library](https://selecttransform.github.io/site/transform.html) to customize the output from infohub queries. To make a transformation, you need to provide a data template. This template is applied to the data that comes back from infohub to create transformed data output. Through this link, you can [test out your templates](https://selecttransform.github.io/playground/).
+You are using the [select transform npm library](https://selecttransform.github.io/site/transform.html) to customize the output from infohub queries. To make a transformation, you need to provide a data template. This template is applied to the data that comes back from infohub to create transformed data output. Here you can [test out your templates](https://selecttransform.github.io/playground/).
 
 
-# Example walk-through
+# Example
 
 
-Situation: The value for the "Days" column needs to be calculated by `{{now}}-expirationDate` to display Days between now and expirationDate for ICT_INVENTORY_EXPIRED widget.
+Scenario example: The value for the "Days" column needs to be calculated by `{{now}}-expirationDate` to display Days between now and expirationDate for ICT_INVENTORY_EXPIRED widget.
 
 
-Part A. Calculating the value for "Days"  in the ICT_Inventory_Expired widget.
+Part A. Calculate the value for "Days"  in the ICT_Inventory_Expired widget.
 
-Part B. Present a situation where you would do the following commands: 
-Define a query; layout transformation; columns visible; and add a query while checking transformation to check visibility.
+Part B. Part B. Present a situation where you would do the following commands: 
+* Define a query.
+* Transformation.
+* Columns visible.
 
-
-**Part A: Calculating the value for "Days" in the ICT_Inventory_Expired widget**
+**Part A: Calculate the value for "Days" in the ICT_Inventory_Expired widget**
 
 
 Query currently used for this widget:
@@ -82,10 +84,10 @@ Query currently used for this widget:
 ```
 
 
-Current data mapping (does not include the days column yet)
+Current data mapping (does not include the Days column yet).
 
 <details>  
-  <summary>current data mapping (click to expand)</summary>
+  <summary>Current data mapping. (Click to expand.)</summary>
 
 ```
 
@@ -236,7 +238,7 @@ var data = {
 };
 ```
 
-This template gives the transformed data that is wanted. Note the days value.
+This template gives the transformed data that is wanted. Note the Days value.
 
 ```
 var template = {
@@ -269,7 +271,7 @@ var template = {
 The attribute in this case looks like this:
 
 <details>  
-  <summary>Example transformation attribute (click to expand)</summary>
+  <summary>Example transformation attribute. (Click to expand.)</summary>
 
 ```
         {
@@ -281,7 +283,7 @@ The attribute in this case looks like this:
 </details>
 
 
-A transformed response is made and it looks like:
+A transformed response is made:
 
 ```
 {
@@ -336,10 +338,10 @@ A transformed response is made and it looks like:
 }
 ```
 
-Note, the days attribute is available and can be displayed in the table.
+The Days attribute is available and can be displayed in the table.
 
 
-**Step 4: Update the dataMapping to show the days column.**
+**Step 4: Update the dataMapping to show the Days column.**
 
 ```
         {
@@ -365,15 +367,21 @@ Note, the days attribute is available and can be displayed in the table.
 ```
 
 
-When the widget definition updates, you can see your new column with the correct data: 
+When the widget definition is updated, you can see your new column with the correct data: 
 
 ![new column with data](https://media.github.ibm.com/user/110770/files/162d3000-3ef2-11eb-9b67-7ce30fcc3089)
 
 Part B. Present a situation where you would do the following commands: 
+* Define a query.
+* Transformation.
+* Columns visible. 
 
+Scenario example: If you want to have a data table widget on your page that shows all the expired inventory for your tenant, you will first need: 
+* A query to get the data to display.
+* A transformation applied to the data to make it show the way you want it to.
 
-Define a query; layout transformation; columns visible; and add a query while checking transformation to check visibility.
-
+Once you provide a query and transformation, you need to determine which attributes from the query you want to show in the data table. 
+* For example, if "product.partNumber" is one of the values you want to show you select it. 
 
 # Widget type specifications
 
@@ -382,7 +390,7 @@ Data table widgets: For header values, use {{ totalCount }} instead of {{ metada
 Summary (metrics-v2) widgets: When you make a transformation, the “name” matches the items item[X] name.
 
 
-IMPORTANT NOTE ABOUT SELECT-TRANSFORM in general: selectTransform does not include any numeric value 0 in the transformed output. If you want to show those values in a table or a summary, convert toString in the template like so:
+IMPORTANT NOTE ABOUT SELECT-TRANSFORM in general: selectTransform does not include any numeric value 0 in the transformed output. If you want to show those values in a table or a summary, convert toString in the template:
 
 ```
 var template = {
@@ -396,10 +404,10 @@ var template = {
 ```
 
 
-# Special case multiple queries with dependencies
+# Special case: Multiple queries with dependencies
 
 
-This example is a special case if you have a query that depends on another query. For example, Query1 provides a locationId that you want to pass as a param into Query2. You can use multiple transformations to do this goal. In this case, you would use the following information:
+This example is a special case if you have a query that depends on another query. For example, Query1 provides a locationId that you want to pass as a "param" into Query2. You can use multiple transformations to accomplish this goal. In this case, use the following information:
 
 ```
 {
@@ -426,7 +434,7 @@ This example is a special case if you have a query that depends on another query
 ```
 
 
-Your transformation is an array of two transformations like so:
+Your transformation is an array of two transformations:
 
 ```
 {
