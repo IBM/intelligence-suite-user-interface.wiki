@@ -1,5 +1,3 @@
-NOTE: THIS PAGE IS A WORK IN PROGRESS 
-
 
 | Type | Chart type | Value format | Link to example |
 | --- | --- | --- | --- |
