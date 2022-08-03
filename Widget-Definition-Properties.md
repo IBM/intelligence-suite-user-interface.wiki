@@ -1706,3 +1706,45 @@ These properties are not documented yet.<br>
 </td></tr>
 <tr><td colspan="4">Total attributes: 48</td></tr>
 </table>
+
+
+# Widget display properties
+
+The display properties defined within a widget entity control the placement and size of a widget within your layout.
+
+
+
+### section
+
+The section property is used to indicate which area of the layout to place the widget in.
+
+| Section     | Key              | Description   |
+| :---        | :---             | :---          | 
+| Title       | layout_title     | A section to display the page context |
+| Header      | layout_header    | A section to display any page controls |
+| Subheader   | layout_subheader | A section to display any page subcontrols | 
+| Body        | layout_body      | Widgets in the body are rendered within a [grid](https://github.com/tiberiuzuld/angular-gridster2) which can be moved with proper configurations | 
+| Hidden      | layout_hidden    | A section that hides widgets from view -- logic within the widgets will execute if configured to do so | 
+| Wildcard    | * (anything)     | Define your own section key -- will create an accordion with that section | 
+
+### xPos
+The horizontal position of a widget (0 - 3 when using the default gridster configuration); only compatible with the Body section 
+
+### yPos
+The vertical position of a widget (no limit when using gridster configuration); only compatible with the Body section 
+
+### colSpan
+The number of columns a widget spans; the number of columns changes depending on the width of the viewport (vp). Widgets should be configured with using the maximum number of columns as a basis.
+
+| Breakpoint           | Columns |         
+| :---                 | :---    | 
+| vp >= 1056px         | 4       | 
+| 1056px < vp >= 672px | 2       | 
+| vp < 672px           | 1       |
+
+Note: If a custom layout configuration is provided, then the rule is that the number of columns at each breakpoint is half the previous breakpoint rounded down.
+
+### rowSpan
+The number of rows a widget spans; with the default configuration, each row is 16px.
+
+A simple rule of thumb to follow is that the `height of a widget (in px) = (rowSpan - 1)*16`. So if you want a widget to be 160px your `rowSpan` value should be `11`. One is subtracted from the `rowSpan` to account for the margin between widgets. Read more [here](https://github.com/tiberiuzuld/angular-gridster2/issues/224).
