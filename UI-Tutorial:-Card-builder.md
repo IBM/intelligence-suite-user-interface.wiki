@@ -1,11 +1,11 @@
 This page is a work in progress. 
 
 # Overview
-1. [What is Card builder?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Process)
-1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Creating-a-data-template)
-1. [About Queries section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Example-walkthrough)
-1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Widget-type-specifications)
-1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies)
+1. [What is Card builder?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#what-is-card-builder)
+1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#my-cards---create-new-card)
+1. [About Queries section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#about-queries-section)
+1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#about-columns-section)
+1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#samples---create-card-from-sample)
 
 # What is Card builder?
 
@@ -38,7 +38,7 @@ The third tab allows the user to:
 
 # About Queries section
 
-Once you click “Add” on the queries section, you are taken to a GraphiQL editor. For more information on GraphQL queries, please see: <>. Every query requires a transformation that is applied to the query. A sample one will be present initially. For more information on this property, please see <>. Multiple queries can be added if need be. 
+Once you click “Add” on the queries section, you are taken to a GraphiQL editor. For more information on GraphQL queries, please see: [setting up GraphQL](https://github.ibm.com/SC-Shared-Services/planning/wiki/Tutorial-GraphQL-Introspection#steps). Every query requires a transformation that is applied to the query. A sample one will be present initially. For more information on this property, please see [UI Tutorial: How to use transformations within a widget definition to customize a card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card). Multiple queries can be added if need be. 
 
 ![Screen Shot 2022-08-04 at 10 23 51 AM](https://user-images.githubusercontent.com/6119806/182872759-4c0ee404-26b3-4a19-86e2-dc7c7abb123c.png)
 
