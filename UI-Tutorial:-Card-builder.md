@@ -19,17 +19,23 @@ Card builder gives the user the ability to create widgets through the UI instead
 ![Screen Shot 2022-08-04 at 10 07 23 AM](https://user-images.githubusercontent.com/6119806/182872554-2ac5d429-59d0-4fba-b002-5a829ff9c370.png)
 
 
-To create a new card, a user can select the option. The user is then taken to a builder screen. The left side will reflect any updates made from the menus on the right. The first tab allows the user to:  - add a card name (will not be visible on the card) - required	
+To create a new card, a user can select the option. The user is then taken to a builder screen. The left side will reflect any updates made from the menus on the right.
+
+ The first tab allows the user to:  
+
+- Add a card name (will not be visible on the card) - required	
 - Add a card id (will not be visible on the card) - required
 - Description (will not be visible on the card)
 - Change type (table card, value card, etc.)
 - Change width/height or allow widget to resize the content
 
 The second tab allows the user to:
+
 - Configure a query from which to grab data from  - required
 - Configure which columns will be shown  
 
 The third tab allows the user to:
+
 - Add card title (visible on card)
 - Add a footer link
 - Enable pagination
