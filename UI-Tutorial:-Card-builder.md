@@ -1,13 +1,20 @@
 This page is a work in progress. 
 
-What is Card builder?
+# Overview
+1. [What is Card builder?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Process)
+1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Creating-a-data-template)
+1. [About Queries section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Example-walkthrough)
+1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Widget-type-specifications)
+1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies)
+
+# What is Card builder?
 
 Card builder gives the user the ability to create widgets through the UI instead of by making backend calls. It can be found under “Builder” on the left navigation. Once navigated to, you are taking to the Card library which shows you any cards you’ve already created (under “My cards”) or any samples available to you from which you can create cards from (“Samples”). 
 
 ![Screen Shot 2022-08-04 at 10 00 37 AM](https://user-images.githubusercontent.com/6119806/182872491-f1e9948e-06d5-482f-940e-9059937ddbd0.png)
 
 
-My cards - Create new card
+# My cards - Create new card
 
 ![Screen Shot 2022-08-04 at 10 07 23 AM](https://user-images.githubusercontent.com/6119806/182872554-2ac5d429-59d0-4fba-b002-5a829ff9c370.png)
 
@@ -29,7 +36,7 @@ The third tab allows the user to:
 - Enable horizontal scroll 
 
 
-About Queries section
+# About Queries section
 
 Once you click “Add” on the queries section, you are taken to a GraphiQL editor. For more information on GraphQL queries, please see: <>. Every query requires a transformation that is applied to the query. A sample one will be present initially. For more information on this property, please see <>. Multiple queries can be added if need be. 
 
@@ -37,7 +44,8 @@ Once you click “Add” on the queries section, you are taken to a GraphiQL edi
 
 ![Screen Shot 2022-08-04 at 10 23 59 AM](https://user-images.githubusercontent.com/6119806/182872920-0d12c445-5501-471a-983a-1a848168cfb6.png)
 
-About Columns section
+# About Columns section
+
 After a query is added, what columns to show can be configured. A list of possible attributes from the transformation to show will be displayed and any can be selected. 
 
 ![Screen Shot 2022-08-04 at 10 24 14 AM](https://user-images.githubusercontent.com/6119806/182872877-09d77195-4ec6-42bd-979b-e2a0c42df2c4.png)
@@ -47,7 +55,7 @@ Once the user is satisfied with the card, they can hit “save” and exit to se
 ![Screen Shot 2022-08-04 at 10 26 10 AM](https://user-images.githubusercontent.com/6119806/182872973-c8754fe6-9e9a-475a-8cf9-8aea7392a705.png)
 
 
-Samples - create card from sample
+# Samples - create card from sample
 
 ![Screen Shot 2022-08-04 at 10 27 30 AM](https://user-images.githubusercontent.com/6119806/182873049-93792aad-6388-4ee0-9631-9525154e26fd.png)
 
