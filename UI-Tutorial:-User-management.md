@@ -1,3 +1,12 @@
+This page is a work in progress. 
+
+# Overview
+1. [What is User Management?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#what-is-card-builder)
+1. [Add a user](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#my-cards---create-new-card)
+1. [Search for a user](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#about-queries-section)
+1. [Filter users](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#about-columns-section)
+1. [Modifying user](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#samples---create-card-from-sample)
+
 # What is User Management?
 
 The user management page, which can be navigated to from the left nav panel under “Management”,  gives the user the ability to view, modify, search for, filter, add or remove users in their organization. The name, email, and access groups of the users in their organization are displayed on the page. 
