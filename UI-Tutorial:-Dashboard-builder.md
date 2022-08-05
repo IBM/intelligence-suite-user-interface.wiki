@@ -39,4 +39,20 @@ Clicking “save” will then create the new dashboard. Going back to dashboard 
 
 # Samples - create dashboard from sample
 
+![Screen Shot 2022-08-05 at 10 45 24 AM](https://user-images.githubusercontent.com/6119806/183102169-591f1f08-14a1-4059-86bd-c6b5dd085425.png)
+
+
+Clicking on the “Samples” tab takes the user to table of sample dashboards to create a dashboard from. The copy button on the rightmost side of the table takes the user to the dashboard creation screen. Certain information will already be filled in and can be changed on this screen. 
+
+![Screen Shot 2022-08-05 at 10 46 31 AM](https://user-images.githubusercontent.com/6119806/183102192-e8a9c1ed-22cb-4535-a0de-92ff98f597c4.png)
+
+
+The “Create button” takes the user to the second screen where the user must select which cards to show on the dashboard. Since the user is creating from a sample, the cards that are already on that dashboard are shown but additional ones can be selected as well. At this point, the dashboard is created and if any changes are made, “Save” will save them. 
+
+![Screen Shot 2022-08-05 at 10 47 32 AM](https://user-images.githubusercontent.com/6119806/183102237-2a64f54a-2907-43a6-acbc-ed78272a0698.png)
+
+
+The user will then see their new dashboard under “My dashboards”. 
+![Screen Shot 2022-08-05 at 10 48 27 AM](https://user-images.githubusercontent.com/6119806/183102259-46e1d989-c757-4146-b9e7-eaa38d315ce3.png)
+
 
