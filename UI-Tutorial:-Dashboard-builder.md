@@ -3,7 +3,7 @@ This page is a work in progress.
 # Overview
 1. [What is Dashboard Builder?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Dashboard-builder#what-is-dashboard-builder)
 1. [My dashboards - Create new dashboard](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Dashboard-builder#my-dashboards---create-new-dashboard)
-1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Dashboard-builder#samples---create-dashboard-from-sample)
+1. [Samples - create dashboard from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Dashboard-builder#samples---create-dashboard-from-sample)
 
 # What is Dashboard Builder? 
 
