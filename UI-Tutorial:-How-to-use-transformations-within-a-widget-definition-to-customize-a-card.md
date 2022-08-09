@@ -383,8 +383,122 @@ Scenario example: If you want to have a data table widget on your page that show
 Once you provide a query and transformation, you need to determine which attributes from the query you want to show in the data table. 
 * For example, if "product.partNumber" is one of the values you want to show you select it. 
 
-# Widget type specifications
+# Example 2
 
+Present a situation where you would do the following commands: 
+* Define a query
+* Transformation
+* Values visible. 
+
+Scenario example: If you want to have a summary metric widget on your page that shows  pastDueDeliveries count for your tenant, you will first need: 
+* A query to get the data to display.# Widget type specifications
+* A transformation is applied to the data to show it how you want it to.
+
+Once you provide a query and transformation, you need to determine which attributes from the query you want to show in the summary metric widget. 
+
+* For example, if " pastDueDeliveries.totalCount" is one of the values you want to show in the summary metric widget.
+
+Query currently used for the widget - customerTotalShipmentMetrics:
+
+QUERY:
+{
+      "name": "queries[0].fields",
+      "values": [
+        "query customerTotalShipmentMetrics($tenantId: String!, $organizationId: String!, $now: String!, $lastMonthFromToday: String!) { InTransit: businessObjects( advancedFilter: { AND: [ {EQUALS: [{SELECT: \"buyer.id\", type: STRING}, {VALUE: $organizationId, type: STRING}]}, {EQUALS: [{SELECT: \"shipmentType\", type: STRING}, {type: STRING, VALUE: \"OUTBOUND\"}]}, {EQUALS: [{SELECT: \"statusByDate\", type: STRING}, {VALUE: \"IN_TRANSIT\", type: STRING}]} ]}, cursorParams: {first: 0}, hint: {viewId: \"graph\"}, simpleFilter: {tenantId: $tenantId, type: Shipment}) { totalCount } PastDueDeliveries: businessObjects(advancedFilter: { AND: [{EQUALS: [{SELECT: \"buyer.id\", type: STRING}, {VALUE: $organizationId, type: STRING}]}, {EQUALS: [{SELECT: \"orderType\", type: STRING}, {type: STRING, VALUE: \"OUTBOUND\"}]}, {NOT: [{EQUALS: [{SELECT: \"shipmentStatusByDate\", type: STRING}, {type: STRING, VALUE: \"DELIVERED\"}]}]}, {LESS_THAN: [{SELECT: \"plannedDeliveryDate\", type: STRING}, {VALUE: $now, type: STRING}]}]}, cursorParams: {first: 0}, hint: {viewId: \"graph\"}, simpleFilter: {tenantId: $tenantId, type: Order}) { totalCount } LateEstimatedDeliveries: businessObjects(advancedFilter: {AND: [{EQUALS: [{SELECT: \"buyer.id\", type: STRING}, {VALUE: $organizationId, type: STRING}]}, {EQUALS: [{SELECT: \"shipmentType\", type: STRING}, {type: STRING, VALUE: \"OUTBOUND\"}]}, {NOT: [{EQUALS: [{SELECT: \"statusByDate\", type: STRING}, {VALUE: \"DELIVERED\", type: STRING}]}]}, {GREATER_THAN: [{SELECT: \"estimatedDeliveryDelay\", type: FLOAT}, {VALUE: \"0\", type: FLOAT}]}]}, cursorParams: {first: 0}, hint: {viewId: \"graph\"}, simpleFilter: {tenantId: $tenantId, type: Shipment}) { totalCount } LatePredictedDeliveries: businessObjects(advancedFilter: {AND: [{EQUALS: [{SELECT: \"buyer.id\", type: STRING}, {VALUE: $organizationId, type: STRING}]}, {EQUALS: [{SELECT: \"shipmentType\", type: STRING}, {type: STRING, VALUE: \"OUTBOUND\"}]}, {NOT: [{EQUALS: [{SELECT: \"statusByDate\", type: STRING}, {VALUE: \"DELIVERED\", type: STRING}]}]}, {GREATER_THAN: [{SELECT: \"predictedDeliveryDelay\", type: FLOAT}, {VALUE: \"0\", type: FLOAT}]}]}, cursorParams: {first: 0}, hint: {viewId: \"graph\"}, simpleFilter: {tenantId: $tenantId, type: Shipment}) { totalCount } LateDeliveriesThirtyDays: businessObjects(advancedFilter: {AND: [{EQUALS: [{SELECT: \"buyer.id\", type: STRING}, {VALUE: $organizationId, type: STRING}]}, {EQUALS: [{SELECT: \"shipmentType\", type: STRING}, {type: STRING, VALUE: \"OUTBOUND\"}]}, {EQUALS: [{SELECT: \"statusByDate\", type: STRING}, {VALUE: \"DELIVERED\", type: STRING}]}, {GREATER_THAN: [{SELECT: \"actualDeliveryDelay\", type: FLOAT}, {VALUE: \"0\", type: FLOAT}]}, {GREATER_THAN: [{SELECT: \"actualTimeOfArrival\", type: STRING}, {VALUE: $lastMonthFromToday, type: STRING}]}, {LESS_EQUALS: [{SELECT: \"actualTimeOfArrival\", type: STRING}, {VALUE: $now, type: STRING}]}]}, cursorParams: {first: 0}, hint: {viewId: \"graph\"}, simpleFilter: {tenantId: $tenantId, type: Shipment}) { totalCount } } "
+      ],
+      "metaInformation": "infohub.fields"
+    },
+
+This sample output  is an example of what comes back from the infohub query:
+
+{
+  "data": {
+    "InTransit": {
+      "totalCount": 0,
+      "__typename": "BusinessObjectsCursor"
+    },
+    "PastDueDeliveries": {
+      "totalCount": 22
+      "__typename": "BusinessObjectsCursor"
+    },
+    "LateEstimatedDeliveries": {
+      "totalCount": 0,
+      "__typename": "BusinessObjectsCursor"
+    },
+    "LatePredictedDeliveries": {
+      "totalCount": 0,
+      "__typename": "BusinessObjectsCursor"
+    },
+    "LateDeliveriesThirtyDays": {
+      "totalCount": 0,
+      "__typename": "BusinessObjectsCursor"
+    }
+  },
+  "loading": false,
+  "networkStatus": 7
+}
+
+Summary (metrics-v2) widgets: When you make a transformation, the “name” matches the items item[X] name.
+This template gives the transformed data that is wanted. Note the pastDueDeliveries.
+
+var template = {
+	"errors": "{{#? this.errors}}",
+	"pageInfo": {},
+	"totalCount": "{{this.data.totalCount}}",
+	"results": [
+		{
+			"totalShipments": "{{ this.data.totalShipments.totalCount }}"
+		},
+		{
+			"inTransitShipments": "{{ this.data.InTransit.totalCount }}"
+		},
+		{
+			"pastDueDeliveries": "{{ this.data.PastDueDeliveries.totalCount }}"
+		},
+		{
+			"lateEstimatedDeliveries": "{{ this.data.LateEstimatedDeliveries.totalCount }}"
+		},
+		{
+			"latePredictedDeliveries": "{{ this.data.LatePredictedDeliveries.totalCount }}"
+		},
+		{
+			"lateDeliveriesPastMonth": "{{ this.data.LateDeliveriesThirtyDays.totalCount }}"
+		}
+	]
+}
+
+
+A transformed response is made:
+
+{
+	"pageInfo": {},
+	"totalCount": "{{this.data.totalCount}}",
+	"results": [
+		{
+			"totalShipments": "{{ this.data.totalShipments.totalCount }}"
+		},
+		{
+			"inTransitShipments": 0
+		},
+		{
+			"pastDueDeliveries": 22
+		},
+		{	
+			"lateEstimatedDeliveries": 0
+		},
+		{
+			"latePredictedDeliveries": 0
+		},
+		{
+			"lateDeliveriesPastMonth": 0
+		}
+	]
+}
+
+
+The pastDueDeliveries attribute is available and can be displayed in the summary metric widget.
+
+#Widget type specifications
 
 Data table widgets: For header values, use {{ totalCount }} instead of {{ metadata.totalCount}} in order for the header to show up properly.
 Summary (metrics-v2) widgets: When you make a transformation, the “name” matches the items item[X] name.
