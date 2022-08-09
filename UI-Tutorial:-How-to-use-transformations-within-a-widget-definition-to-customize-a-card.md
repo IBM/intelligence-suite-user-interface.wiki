@@ -57,7 +57,7 @@ When the widget definition's query[0].fields and transformation attribute are up
 You are using the [select transform npm library](https://selecttransform.github.io/site/transform.html) to customize the output from infohub queries. To make a transformation, you need to provide a data template. This template is applied to the data that comes back from infohub to create transformed data output. Here you can [test out your templates](https://selecttransform.github.io/playground/).
 
 
-# Example
+# Example 1
 
 
 Scenario example: The value for the "Days" column needs to be calculated by `{{now}}-expirationDate` to display Days between now and expirationDate for ICT_INVENTORY_EXPIRED widget.
@@ -396,11 +396,12 @@ Scenario example: If you want to have a summary metric widget on your page that 
 
 Once you provide a query and transformation, you need to determine which attributes from the query you want to show in the summary metric widget. 
 
-* For example, if " pastDueDeliveries.totalCount" is one of the values you want to show in the summary metric widget.
+* For example, if "pastDueDeliveries.totalCount" is one of the values you want to show in the summary metric widget.
 
 Query currently used for the widget - customerTotalShipmentMetrics:
 
 QUERY:
+```
 {
       "name": "queries[0].fields",
       "values": [
@@ -408,9 +409,9 @@ QUERY:
       ],
       "metaInformation": "infohub.fields"
     },
-
+```
 This sample output  is an example of what comes back from the infohub query:
-
+```
 {
   "data": {
     "InTransit": {
@@ -437,10 +438,11 @@ This sample output  is an example of what comes back from the infohub query:
   "loading": false,
   "networkStatus": 7
 }
-
+```
 Summary (metrics-v2) widgets: When you make a transformation, the “name” matches the items item[X] name.
 This template gives the transformed data that is wanted. Note the pastDueDeliveries.
 
+```
 var template = {
 	"errors": "{{#? this.errors}}",
 	"pageInfo": {},
@@ -466,10 +468,10 @@ var template = {
 		}
 	]
 }
-
+```
 
 A transformed response is made:
-
+```
 {
 	"pageInfo": {},
 	"totalCount": "{{this.data.totalCount}}",
@@ -494,11 +496,11 @@ A transformed response is made:
 		}
 	]
 }
-
+```
 
 The pastDueDeliveries attribute is available and can be displayed in the summary metric widget.
 
-#Widget type specifications
+# Widget type specifications
 
 Data table widgets: For header values, use {{ totalCount }} instead of {{ metadata.totalCount}} in order for the header to show up properly.
 Summary (metrics-v2) widgets: When you make a transformation, the “name” matches the items item[X] name.
