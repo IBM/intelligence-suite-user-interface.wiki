@@ -9,7 +9,7 @@ This page is a work in progress.
 
 # What is Card builder?
 
-Card builder gives the user the ability to create widgets through the UI instead of by making backend calls. It can be found under “Builder” on the left navigation. Once navigated to, you are taking to the Card library which shows you any cards you’ve already created (under “My cards”) or any samples available to you from which you can create cards from (“Samples”). 
+Card builder gives the user the ability to create widgets through the UI instead of by making backend calls. It can be found under “Builder” on the left navigation. Once navigated to, you are taking to the Card library which shows you any cards you’ve already created (under “My cards”) or any samples available to you from which you can create cards from (“Samples”). Cards are meant to be placed on Dashboards and so are a part of [Dashboard builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder).
 
 ![Screen Shot 2022-08-04 at 10 00 37 AM](https://user-images.githubusercontent.com/6119806/182872491-f1e9948e-06d5-482f-940e-9059937ddbd0.png)
 
