@@ -1,11 +1,11 @@
 This page is a work in progress. 
 
 # Overview
-1. [What is Card builder?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#what-is-card-builder)
-1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#my-cards---create-new-card)
-1. [About Queries section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#about-queries-section)
-1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#about-columns-section)
-1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Card-builder#samples---create-card-from-sample)
+1. [What is Card builder?](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#what-is-card-builder)
+1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#my-cards---create-new-card)
+1. [About Queries section](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-queries-section)
+1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-columns-section)
+1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#samples---create-card-from-sample)
 
 # What is Card builder?
 
