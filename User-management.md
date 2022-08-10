@@ -1,11 +1,11 @@
 This page is a work in progress. 
 
 # Overview
-1. [What is User Management?](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-User-management#what-is-user-management)
-1. [Add a user](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-User-management#Add-a-user)
-1. [Search for a user](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-User-management#search-for-a-user)
-1. [Filter users](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-User-management#filter-users)
-1. [Modifying user](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-User-management#modifying-user)
+1. [What is User Management?](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management#what-is-user-management)
+1. [Add a user](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management#Add-a-user)
+1. [Search for a user](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management#search-for-a-user)
+1. [Filter users](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management#filter-users)
+1. [Modifying user](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management#modifying-user)
 
 # What is User Management?
 
