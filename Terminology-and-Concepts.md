@@ -5,6 +5,7 @@
 1. [Subscription](#Subscription)
 1. [Entitlement](#Entitlement)
 1. [Widget Management Server](#Widget-Management-Server)
+1. [Data explorer](#Data-explorer)
 
 # Layout Template
 
@@ -262,7 +263,7 @@ Each page is made up of one or more widgets. These widgets display information t
 1. widget definition id of this widget (_id_)
 1. whether this widget is active or inactive (_state_)
 1. an identifier - should match id (_identifier_)
-1. what type of page this widget will appear on (_type_)
+1. what type of page this widget will appear on (_type_). For more information, see [Widget Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Types).
 1. tenantId the widget definition is under (_tenantId_)
 1. date this widget was created (_createdDate_)
 1. who created this widget (_createdBy_)
@@ -992,3 +993,10 @@ This concept refers to what the user can access based on their offeringId and te
 # Widget Management Server 
 
 Also referred to as "WMS". This is a RESTful microservice with meta-data storage of all layout and widget concepts. For more information, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API).
+
+# Data explorer
+
+This refers to the page that can be navigated to on the left navigation panel. The page shows all the data available to that tenant by business object (For example, "Inventory", "Product", etc.). A user can filter on the data, search for specific data elements and look at the attributes of that data on a detail page. For more information, see
+
+- [Data explorer extensibility ](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer-extensibility)
+- [Data explorer queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Queries:-Data-explorer)
