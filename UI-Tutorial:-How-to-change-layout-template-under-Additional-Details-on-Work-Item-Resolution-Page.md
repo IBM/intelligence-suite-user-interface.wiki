@@ -1,7 +1,7 @@
 The layout template rendered under the "Additional Details" section of the Work Item Resolution page is by default the detail page of the associated business object of that work queue. For example, a work queue of type Inventory would render the Inventory detail page there. To change this to a different page, the following steps can be done:
 
 1. Get layout template id of page to be shown there
-2. Override the WORK_ITEM_ADDITIONAL_DETAILS_IFRAME widget property for your tenant id 
+2. Override the WORK_ITEM_ADDITIONAL_DETAILS_IFRAME widget property for your tenant id with the iframe path being the layout template id and the iframe query params being whatever params the layout template may need. 
 
 
 # Example
