@@ -15,7 +15,7 @@ This page will walk through a customization example using SCIS production to cre
 # Goal 
 We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new meter chart widget to show groupings of days of supply inventory.  Our data query is not advanced, as the purpose is to show Widget Definition creation.  This example uses the exact same data query as in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  
 
-![image](https://media.github.ibm.com/user/34759/files/fa382e00-4cff-11ec-806a-43b5c9a6be15)  
+![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart1.png)  
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -628,7 +628,7 @@ Note: Layouts are user specific. So if your Postman user is different from your 
 
 Test on https://www.supply-chain.ibm.com  
 
-![image](https://media.github.ibm.com/user/34759/files/73835100-4cff-11ec-9291-bbdb1ddc4af6)
+![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart2.png)  
 
 ### Note: Carbon Chart interfaces 
 For all carbon charts, the widget definition can pass through data directly.  In the above example, you can specify a `legendOrder`.  The widget definition property would look like:  
