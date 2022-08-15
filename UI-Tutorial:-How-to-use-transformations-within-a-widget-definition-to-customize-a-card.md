@@ -1,7 +1,9 @@
 # Overview
-1. [Create a transformation within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Process)
-1. [Create a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Creating-a-data-template)
-1. [Example 1](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Example-walkthrough)
+1. [Create a transformation within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#create-a-transformation-within-a-widget-definition)
+1. [Create a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#creating-a-data-template)
+1. [Example 1: Calculating a value](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#example-1-calculating-a-value)
+1. [Example 2: Summary metric card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#example-2-summary-metric-card)
+1. [Example 3: Grid details card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#example-3-grid-details-card)
 1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#widget-type-specifications)
 1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Special-case-multiple-queries-with-dependencies)
 
