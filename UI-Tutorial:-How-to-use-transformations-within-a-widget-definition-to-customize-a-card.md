@@ -5,7 +5,7 @@
 1. [Example 2: Summary metric card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#example-2-summary-metric-card)
 1. [Example 3: Grid details card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#example-3-grid-details-card)
 1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#widget-type-specifications)
-1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Special-case-multiple-queries-with-dependencies)
+1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#special-case-multiple-queries-with-dependencies)
 
 
 ## Prerequisite steps
