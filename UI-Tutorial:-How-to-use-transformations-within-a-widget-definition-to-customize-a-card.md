@@ -2,7 +2,7 @@
 1. [Create a transformation within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Process)
 1. [Create a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Creating-a-data-template)
 1. [Example 1](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Example-walkthrough)
-1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Widget-type-specifications)
+1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card#widget-type-specifications)
 1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Special-case-multiple-queries-with-dependencies)
 
 
