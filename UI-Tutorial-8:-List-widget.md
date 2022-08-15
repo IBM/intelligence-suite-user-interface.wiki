@@ -10,7 +10,7 @@ This tutorial will walk through a customization example using SCIS production to
 # Goal 
 To add new View All screen with a more verbose inventory widget.  The inventory widget will simply add a few new columns and support paging.  
 
-![image](https://media.github.ibm.com/user/34759/files/0a797b80-52b3-11ec-978d-9f3cc378e944)
+![List widget](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_list1.png)
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -430,7 +430,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 Now login to https://www.supply-chain.ibm.com/ and visit the custom dashboard. Clicking the number showing on the table widget you created should link you to the following URL: `https://www.supply-chain.ibm.com/supply-chain-intelligence/dashboard?cuiURL=%2Ftemplate%2FCUSTOM_DASHBOARD_INVENTORY_VIEW_ALL_LAYOUT_TEMPLATE`  
  
 Once you verify the new screen works, we can move on to step 5.  
-![image](https://media.github.ibm.com/user/34759/files/46054d00-5295-11ec-9c09-0489f72946be)  
+![List widget](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_list2.png)
 
 ## Step 5: Tweak the widget definition 
 
