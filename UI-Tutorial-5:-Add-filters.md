@@ -13,7 +13,7 @@ This page will walk through a customization example using SCIS production to **a
 # Goal 
 We are going to use the donut widget created in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2), and we will **add a filter to the query**.  In this case, we will add a `location` filter.   The dashboard we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1) contains a filter widget.  We carried this dashboard through all the rest of the examples without mentioning.  We do not recommend using the same filter on 2 dashboards (more on that later).  
 
-![image](https://media.github.ibm.com/user/34759/files/4db67600-4d18-11ec-975f-06f0a24ed2ed)
+![Add filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addFilter1.png)
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -459,9 +459,9 @@ Simply refresh the browser window to ensure the application gets fully reloaded.
 
 1 Filter:  
 
-![image](https://media.github.ibm.com/user/34759/files/bbc47100-4ddc-11ec-957d-06560dce7219)
+![Add filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addFilter2.png)
 
 
 vs 2 Filers selected: 
 
-![image](https://media.github.ibm.com/user/34759/files/abac9180-4ddc-11ec-8281-dd83f3e5e4b7)
+![Add filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addFilter3.png)
