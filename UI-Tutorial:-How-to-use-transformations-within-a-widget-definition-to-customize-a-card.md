@@ -716,6 +716,7 @@ The quantity attribute is available and can be displayed in the grid details wid
 # Widget type specifications
 
 Data table widgets: For header values, use {{ totalCount }} instead of {{ metadata.totalCount}} in order for the header to show up properly.
+
 Summary (metrics-v2) widgets: When you make a transformation, the “name” matches the items item[X] name.
 
 
