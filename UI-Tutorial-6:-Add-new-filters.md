@@ -10,7 +10,7 @@ This page will walk through a customization example using SCIS to **add a new fi
 # Goal 
 To add new filters to a dashboard and have our existing widgets subscribe to filter changes.  We are going to remove the existing widget filters from our dashboard and create a new filter widgets.  We will describe updating the donut widget to use the new filters.  
 
-![image](https://media.github.ibm.com/user/34759/files/77b6df00-51d5-11ec-8052-b2e0a5ed34a4)
+![Add new filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addNewFilter1.png)
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -143,8 +143,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 ## Step 3: Create a new filter widget (CUSTOM_DASHBOARD_FILTER)
 First we will start with a visual of the filter widget.   
 
-![image](https://media.github.ibm.com/user/34759/files/87342900-51d1-11ec-9dfc-3ef23897ccf2)
-
+![Add new filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addNewFilter2.png)
 
 
 This filter widget is a little more difficult to write because for each category in the widget, there is an underlying query.  The queries are simple, but there are several.  When text is typed into the search filter, 1 query for each category is executed.  For our dashboard, several of these categories do not make sense, so we will remove some filters.  Then we will add a new filter.  In this case, inventory managers are used to finding inventory locations by city and our existing filters do not support that.  In our example we:  
