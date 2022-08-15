@@ -10,7 +10,7 @@ Picking up from [Example 2](https://github.ibm.com/SC-Shared-Services/planning-U
 # Goal 
 We will add a simple bar chart to our screen.  The fundamental different with the bar chart from the donut chart, is that we will create the bar chart using an aggregation query when fetching data.
 
-![image](https://media.github.ibm.com/user/34759/files/60a64900-4c39-11ec-9727-123e746ef65e)
+![Bar chart 1](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_barChart1.png)
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -699,6 +699,5 @@ Test on https://www.supply-chain.ibm.com
 
 
 **The chart should look similar to:**  
-![image](https://media.github.ibm.com/user/34759/files/520c6180-4c3a-11ec-91fe-70aa2b14ed40)  
-
+![Bar chart 2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_barChart2.png)
 
