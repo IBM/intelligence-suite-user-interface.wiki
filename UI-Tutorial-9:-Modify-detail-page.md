@@ -9,8 +9,7 @@ This tutorial will walk through a customization example using SCIS production to
 
 # Goal 
 To make the Inventory unit table clickable and load 2 other widgets based on the data row you selected.   
-
-![image](https://media.github.ibm.com/user/34759/files/e3a47c00-544f-11ec-89bb-8785070f2425)
+![Modify detail page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_modifyDetail1.png)
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
