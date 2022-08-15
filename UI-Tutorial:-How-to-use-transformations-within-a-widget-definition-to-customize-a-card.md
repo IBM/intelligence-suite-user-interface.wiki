@@ -1,9 +1,9 @@
 # Overview
-1. [Create a transformation within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Process)
-1. [Create a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Creating-a-data-template)
-1. [Example](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Example-walkthrough)
-1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Widget-type-specifications)
-1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies)
+1. [Create a transformation within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Process)
+1. [Create a data template](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Creating-a-data-template)
+1. [Example 1](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Example-walkthrough)
+1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Widget-type-specifications)
+1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition-to-customize-a-card#Special-case-multiple-queries-with-dependencies)
 
 
 ## Prerequisite steps
@@ -57,7 +57,7 @@ When the widget definition's query[0].fields and transformation attribute are up
 You are using the [select transform npm library](https://selecttransform.github.io/site/transform.html) to customize the output from infohub queries. To make a transformation, you need to provide a data template. This template is applied to the data that comes back from infohub to create transformed data output. Here you can [test out your templates](https://selecttransform.github.io/playground/).
 
 
-# Example 1
+# Example 1: Calculating a value
 
 
 Scenario example: The value for the "Days" column needs to be calculated by `{{now}}-expirationDate` to display Days between now and expirationDate for ICT_INVENTORY_EXPIRED widget.
@@ -383,7 +383,7 @@ Scenario example: If you want to have a data table widget on your page that show
 Once you provide a query and transformation, you need to determine which attributes from the query you want to show in the data table. 
 * For example, if "product.partNumber" is one of the values you want to show you select it. 
 
-# Example 2
+# Example 2: Summary metric card
 
 Present a situation where you would do the following commands: 
 * Define a query
@@ -499,6 +499,217 @@ A transformed response is made:
 ```
 
 The pastDueDeliveries attribute is available and can be displayed in the summary metric widget.
+
+
+# Example 3: Grid details card
+
+Scenario example: If you want to have a grid details widget on your page that shows  quantity, orderType, requestedDelliveryDate, etc. data for your tenant, you will first need: 
+	•	A query to get the data to display.
+	•	A transformation needs to be applied to the data to make it appear the way you want it to.
+
+Once you provide a query and transformation, you need to determine which attributes from the query you want to show on the grid details widget. 
+	•	For example, if " quantity" is one of the values you want to show in the grid details widget.
+
+Query currently used for the widget - OrderDetailAccordion:
+
+```
+
+{
+      "name": "queries[0].fields",
+      "values": [
+        "query OrderDetailAccordion($tenantId: String, $orderId: String) {orderDetails: businessObjects(hint: {viewId: "graph"}simpleFilter: {tenantId: $tenantId, type: Order}advancedFilter: {AND: [{EQUALS: [{SELECT: "orderType", type: STRING}, {VALUE: "INBOUND", type: STRING}]}, {EQUALS: [{SELECT: "id", type: STRING}, {VALUE: $orderId, type: STRING}]}]}) {edges {object {... on Order {orderIdentifierbuyer {idnameorganizationIdentifier}vendor {idnameorganizationIdentifier}shipFromInstructionLocation {locationNamelocationIdentifier}shipToLocation {locationNamelocationIdentifier}orderTypeorderStatusdeliveryStatusByDateshipmentStatusByDatecreatedDaterequestedShipDateplannedShipDatelineCountrequestedDeliveryDatequantityplannedDeliveryDelayestimatedDeliveryDelayquantityUnitstotalValueactualDeliveredDelayorderValueCurrencyrequestedShipDatesourceLinktotalShippedQuantityactualShipDelay}}}}}
+"
+      ],
+      "metaInformation": "infohub.fields"
+    },
+
+This sample output  is an example of what comes back from the infohub query:
+
+{
+  "data": {
+    "orderDetails": {
+      "edges": [
+        {
+          "object": {
+            "orderIdentifier": "123",
+            "buyer": {
+              "id": "abc",
+              "name": "LightTree",
+              "organizationIdentifier": "LightTree",
+              "__typename": "Organization"
+            },
+            "vendor": {
+              "id": "xyz
+              "name": "Hardy Industries",
+              "organizationIdentifier": "Hardy",
+              "__typename": "Organization"
+            },
+            "shipFromInstructionLocation": {
+              "locationName": "Hardy Industries - Salina",
+              "locationIdentifier": "Hardy - Salina",
+              "__typename": "Location"
+            },
+            "shipToLocation": {
+              "locationName": "LightTree Plant 1 Birmingham",
+              "locationIdentifier": "LT-1",
+              "__typename": "Location"
+            },
+            "orderType": "INBOUND",
+            "orderStatus": "Placed",
+            "deliveryStatusByDate": "NOT_DELIVERED",
+            "shipmentStatusByDate": "NOT_SHIPPED",
+            "createdDate": "2021-07-15T00:00:00.000Z",
+            "requestedShipDate": "2021-07-22T00:00:00.000Z",
+            "plannedShipDate": "2021-07-24T00:00:00.000Z",
+            "lineCount": 1,
+            "requestedDeliveryDate": "2021-07-26T00:00:00.000Z",
+            "quantity": 44,
+            "plannedDeliveryDelay": null,
+            "estimatedDeliveryDelay": null,
+            "quantityUnits": "EA",
+            "totalValue": 1056,
+            "actualDeliveredDelay": null,
+            "orderValueCurrency": "USD",
+            "sourceLink": "http://lighttree.com/1000567460",
+            "totalShippedQuantity": null,
+            "actualShipDelay": null,
+            "__typename": "Order"
+          },
+          "__typename": "BusinessObjectEdge"
+        }
+      ],
+      "__typename": "BusinessObjectsCursor"
+    }
+  },
+  "loading": false,
+  "networkStatus": 7
+}
+
+```
+
+Grid Details widgets: When you make a transformation, the “name” matches the items item[X] name.
+This template gives the transformed data which is expected. Note the quantity.
+
+```
+
+var template = {
+   "errors":"{{#? this.errors}}",
+   "results":{
+      "{{#each data.orderDetails.edges}}":{
+         "orderIdentifier":"{{this.object.orderIdentifier}}",
+         "lineCount":"{{this.object.lineCount}}",
+         "quantityUnits":"{{this.object.quantityUnits}}",
+         "shipToLocation":"{{this.object.shipToLocation.locationName}}",
+         "estimatedDeliveryDelay":"{{this.object.estimatedDeliveryDelay}}",
+         "requestedDeliveryDate":"{{this.object.requestedDeliveryDate}}",
+         "orderType":"{{this.object.orderType}}",
+         "deliveryStatusByDate":"{{this.object.deliveryStatusByDate}}",
+         "totalValue":"{{this.object.totalValue}}",
+         "createdDate":"{{this.object.createdDate}}",
+         "actualDeliveredDelay":"{{this.object.actualDeliveredDelay}}",
+         "orderValueCurrency":"{{this.object.orderValueCurrency}}",
+         "requestedShipDate":"{{this.object.requestedShipDate}}",
+         "sourceLink":"{{this.object.sourceLink }}",
+         "quantity":"{{this.object.quantity }}",
+         "totalShippedQuantity":"{{this.object.totalShippedQuantity}}",
+         "actualShipDelay":"{{this.object.actualShipDelay}}",
+         "shipmentStatusByDate":"{{this.object.shipmentStatusByDate}}",
+         "plannedDeliveryDelay":"{{this.object.plannedDeliveryDelay}}",
+         "shipFromLocation":"{{this.object.shipFromInstructionLocation.locationName}}",
+         "customerId":"{{#? this.object.buyer.id }}",
+         "customerTemplateLink":"DEFAULT_CUSTOMER_DETAIL_LAYOUT_TEMPLATE",
+         "supplierTemplateLink":"DEFAULT_SUPPLIER_DETAIL_LAYOUT_TEMPLATE",
+         "supplierId":"{{#? this.object.vendor.id}}",
+         "Customer":[
+            {
+               "{{#if (this.object.buyer.organizationIdentifier && this.object.buyer.name)}}":"{{this.object.buyer.organizationIdentifier}}, {{this.object.buyer.name}}"
+            },
+            {
+               "{{#elseif this.object.buyer.organizationIdentifier}}":"{{this.object.buyer.organizationIdentifier}}"
+            },
+            {
+               "{{#elseif this.buyer.name}}":"{{this.object.buyer.name}}"
+            },
+            {
+               "{{#else}}":"--"
+            }
+         ],
+         "Supplier":[
+            {
+               "{{#if (this.object.vendor.organizationIdentifier && this.object.vendor.name)}}":"{{this.object.vendor.organizationIdentifier}}, {{this.object.vendor.name}}"
+            },
+            {
+               "{{#elseif this.object.vendor.organizationIdentifier}}":"{{this.object.vendor.organizationIdentifier}}"
+            },
+            {
+               "{{#elseif this.object.vendor.name}}":"{{this.object.vendor.name}}"
+            },
+            {
+               "{{#else}}":"--"
+            }
+         ],
+         "Supplier":[
+            {
+               "{{#if (this.object.vendor.organizationIdentifier && this.object.vendor.name)}}":"{{this.object.vendor.organizationIdentifier}}, {{this.object.vendor.name}}"
+            },
+            {
+               "{{#elseif this.object.vendor.organizationIdentifier}}":"{{this.object.vendor.organizationIdentifier}}"
+            },
+            {
+               "{{#elseif this.object.vendor.name}}":"{{this.object.vendor.name}}"
+            },
+            {
+               "{{#else}}":"--"
+            }
+         ]
+      }
+   }
+}
+
+```
+
+
+A transformed response is made:
+
+```
+
+{
+	"results": [
+		{
+			"orderIdentifier": "123",
+			"lineCount": 1,
+			"quantityUnits": "EA",
+			"shipToLocation": "LightTree Plant 1 Birmingham",
+			"estimatedDeliveryDelay": null,
+			"requestedDeliveryDate": "2021-07-26T00:00:00.000Z",
+			"orderType": "INBOUND",
+			"deliveryStatusByDate": "NOT_DELIVERED",
+			"totalValue": 1056,
+			"createdDate": "2021-07-15T00:00:00.000Z",
+			"actualDeliveredDelay": null,
+			"orderValueCurrency": "USD",
+			"requestedShipDate": "2021-07-22T00:00:00.000Z",
+			"sourceLink": "http://lighttree.com/1000567460",
+			"quantity": 44,
+			"totalShippedQuantity": null,
+			"actualShipDelay": null,
+			"shipmentStatusByDate": "NOT_SHIPPED",
+			"plannedDeliveryDelay": null,
+			"shipFromLocation": "Hardy Industries - Salina",
+			"customerId": "abc",
+			"customerTemplateLink": "DEFAULT_CUSTOMER_DETAIL_LAYOUT_TEMPLATE",
+			"supplierTemplateLink": "DEFAULT_SUPPLIER_DETAIL_LAYOUT_TEMPLATE",
+			"supplierId": "xyz
+			"Customer": "LightTree, LightTree",
+			"Supplier": "Hardy, Hardy Industries"
+		}
+	]
+}
+
+```
+
+The quantity attribute is available and can be displayed in the grid details widget.
+
 
 # Widget type specifications
 
