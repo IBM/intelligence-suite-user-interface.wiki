@@ -37,7 +37,7 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 
 # Data explorer content
 * [Data explorer extensibility](Data-explorer-extensibility)
-* [Data explorer queries](Queries:-Data-explorer)
+* [Data explorer queries](Queries%3-Data-explorer)
 
 # UIHub and WMS documentation
 * [Customizing widgets](Customizing-widgets)
