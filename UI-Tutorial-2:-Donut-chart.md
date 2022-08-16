@@ -14,7 +14,7 @@ This page will walk through a customization example using SCIS production to cre
 # Goal 
 We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new donut chart widget to show groupings of days of supply inventory.  Our query is not advanced, as the purpose is to show Widget Definition creation.  
 
-![example 2 goal](https://media.github.ibm.com/user/34759/files/bf04ad80-486e-11ec-9a40-436c084edb8f)
+![Donut chart outcome](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart1.png)
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -161,7 +161,7 @@ In this step we are going to create a data transform template to convert the dat
 
 The SelectTransform playground will help you create transformations:  https://selecttransform.github.io/playground/.  You can manually enter the data result in the top left.  The bottom left is the transformation we will create below. 
 
-![select transform](https://media.github.ibm.com/user/34759/files/bad89000-486e-11ec-93b5-949a71659303)
+![Transformation](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart2.png)
 
 Earlier we constructed the query to have 3 data points.  The transformation of results creates an array of 3 with a single data point and label.  The result of the transformation has a `totalCount` value which is important because this value is used in the donut chart to calculate the percentage value in the middle.  The WidgetDefinition specifis a `chart.options.highlightValue` parameter to specify the group.  In our example `chart.options.highlightValue` is set to the group `1-10` which has a value of 19.  `totalCount` has a value of 61.  31% = 19 / 61.  
 
@@ -1090,4 +1090,4 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 </details>  
 
 It should look like:  
-![image](https://media.github.ibm.com/user/34759/files/b8823000-4886-11ec-87ce-dd9b29d00152)
+![Donut chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart3.png)
