@@ -19,19 +19,18 @@ At the end of this tutorial, you will have learned:
 https://mybrowseraddon.com/modify-header-value.html or any other of your choice
 #### 4. Set the following headers for your requests to the above GraphiQL endpoint : 
 
-![image](https://media.github.ibm.com/user/217555/files/d8cbbe00-7156-11ec-85a4-3685c5bfe468)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH1.png)
  - `x-ibm-client-id` is your IH tenant Id
  - `Authorization` is the bearer token that you can extract from your browser by logging into your org using your credentials. Once logged in open the developer tools in your browser by opening the developer tools :
 
-![image](https://media.github.ibm.com/user/217555/files/a02ee300-715c-11ec-96fb-5a7f52e6fd86)
-
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH2.png)
 It will open up a panel like this, where you need to navigate to the Network tab and search for `graph`:
 
-![image](https://media.github.ibm.com/user/217555/files/d751c400-715d-11ec-8536-68f396a4dbf9)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH3.png)
 
 Click on the graph requests and look for `authorization` request header to capture Bearer token:
 
-![image](https://media.github.ibm.com/user/217555/files/0832f880-7160-11ec-99ed-56b4007fa892)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH4.png)
 
 Use this authorization token (valid for 15mins) to update your header.
 
@@ -85,7 +84,7 @@ query {
 } 
 ```
 #### 6. Click the run button on the left-top side of the editor. This will run the query and retrieve the results stored for this query. 
-![image](https://media.github.ibm.com/user/217555/files/1da42480-7158-11ec-8fd7-6837743c61d5)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH5.png)
 
 The response shows the following result on the right side of the editor:
 ```
@@ -156,23 +155,23 @@ _NOTE: this is a live system.  The exact response you see may vary from the abov
 #### 7. Next, let's grab a query for a particular KPI/Metric/widget/filter and try to troubleshoot in case it is showing incorrect results.
 For this let's consider the following `Estimated Late Inbound Shipment` metric and grab its network call.
 
-![image](https://media.github.ibm.com/user/217555/files/9dd08700-7164-11ec-8f73-7c249f965b76)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH6.png)
 
 #### 8. Go to the `Payload` tab to grab the query by right-clicking and selecting `copy string contents` and paste this query in the left side of the grapiQL editor.
 
-![image](https://media.github.ibm.com/user/217555/files/14ba4f80-7166-11ec-89c6-90e790003810)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH7.png)
 
 Also, copy the variables by clicking on the `copy object` option. Then paste it in the `Query variables` section in your graphiQL.
 
-![image](https://media.github.ibm.com/user/217555/files/6c0cef80-7167-11ec-82ec-830f0bae3a37)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH8.png)
 
 Once you follow the above steps your editor would look like this :
 
-![image](https://media.github.ibm.com/user/217555/files/1a189980-7168-11ec-8365-9892bfa5ebfd)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH9.png)
 
 #### 9. Click on the run button to execute the query and check the results.
 
-![image](https://media.github.ibm.com/user/217555/files/4cc29200-7168-11ec-9791-bf2217a6b683)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/troubleShootIH10.png)
 
 #### 10. You may now go ahead and modify/update the extracted query or variables in the graphiQL editor to perform your problem analysis/troubleshoot. Once you have identified the issue in a particular query for a widget, you can update your widget definition with the new query or you may alternately report it to SCIS team in case it is one of the out of box experience widgets. 
 
