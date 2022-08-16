@@ -20,7 +20,15 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
-* [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
+* [UI Tutorial: Customizing value format within a widget](UI-Tutorial%3A-Customizing-value-format-within-widget)
+* [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
+* [UI Tutorial: How to center map widget on a different location](UI-Tutorial%3A-How-to-center-map-widget-on-a-different-location)
+* [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution page](UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page)
+* [UI Tutorial: How to remove a widget from a page](UI-Tutorial%3A-How-to-remove-a-widget-from-a-page)
+* [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
+* [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
+* [UI Tutorial: Using alternate data sources in a widget](UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
+* [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
 
 
 # Builder content
@@ -33,10 +41,12 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 
 # UIHub and WMS documentation
 * [Customizing widgets](Customizing-widgets)
+* [Layout optional features](Layout-optional-features)
 * [Terminology and Concepts](Terminology-and-Concepts)
 * [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
 * [User management](User-management)
 * [Widget Definition Properties](Widget-Definition-Properties)
+* [Widget and Layout States](Widget-and-Layout-States)
 * [Widget Management API](Widget-Management-API)
 * [Widget Types](Widget-Types)
 
