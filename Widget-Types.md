@@ -24,45 +24,46 @@
 
 Data table
 
-![image](https://user-images.githubusercontent.com/6119806/176462402-db088851-7506-4c9d-ac66-e16510ef9426.png)
+![Data table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_table.png)
 
 Metrics
 
-![image](https://user-images.githubusercontent.com/6119806/176471169-a57f3cc3-0170-4836-ae01-61ac7a1229bd.png)
+![metrics](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_metrics.png)
 
 Grid details 
 
-![image](https://user-images.githubusercontent.com/6119806/176471183-9bafca85-c67d-4dff-bd08-8a5fef41d7aa.png)
+![Grid details](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_gridDetails.png)
 
 Active filters
-![image](https://user-images.githubusercontent.com/6119806/176471216-77f744b2-208b-4dc4-8a34-3847b94c4f30.png)
+
+![Active Filters](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_activeFilters.png)
 
 Filter options
 
-![image](https://user-images.githubusercontent.com/6119806/176471732-9335bff1-ccdf-4ad1-8bbb-08d4ffd35288.png)
+![filter options](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_filterOptions.png)
 
 
 tab panel
 
-![image](https://user-images.githubusercontent.com/6119806/176471349-b7ce0f2b-dbbf-4ba5-8574-17e61c052081.png)
+![tab panel](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_tabPanel.png)
 
 
 time series
 
-![image](https://user-images.githubusercontent.com/6119806/176471388-a603ce6d-670b-4fc7-b1dc-570ef1fc7aa7.png)
+![time series](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_timeSeries.png)
 
 map
 
-![image](https://user-images.githubusercontent.com/6119806/176471426-74610248-1a4b-4649-9e75-1edeb67cb34d.png)
+![map](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_map.png)
 
 
 starred work queues
 
-![image](https://user-images.githubusercontent.com/6119806/176471453-fa4379f7-8e64-4c0f-9035-ec8ba14ea122.png)
+![starred work queues](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_starredWorkQueues.png)
 
 bar chart
 
-![image](https://user-images.githubusercontent.com/6119806/176471477-b3b22616-e3e7-4b4a-87a5-c2a353646e2c.png)
+![bar chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_barChart.png)
 
 meter chart
 
@@ -74,7 +75,7 @@ donut chart
 
 time phased table
 
-![image](https://user-images.githubusercontent.com/6119806/176471511-715ef309-c07f-484b-90ca-6c9f63b42459.png)
+![Time phased table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_timePhasedTable.png)
 
 processor
 
@@ -82,4 +83,4 @@ The processor widget is hidden and does not show up on the page.
 
 Title 
 
-![image](https://user-images.githubusercontent.com/6119806/176471613-8d15a480-1e1d-4176-add1-5ca6297b60e5.png)
+![title](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_titleWidget.png)
