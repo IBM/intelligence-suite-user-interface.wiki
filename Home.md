@@ -1,14 +1,11 @@
 Welcome to the intelligence-suite-user-interface wiki! The intention of this wiki is to provide you with tutorials on how to construct the different UI pages and widgets that are available. 
 
-
 # Overview
 
 A dashboard is a page that displays a variety of information and UI components, which we refer to as widgets, to users. There are several different types of _widgets_ that display information in various forms such as a data table, chart widget, and so on. These dashboards will present in the UI as tabs. For example, in the screenshot below, you will see several different dashboards: Overview, Supply, Inventory and Shipments. They are based on _layout templates_ that can be created or modified via API calls. You can customize the layout template’s definition in order to specify what the user sees when they access the dashboard. 
 
 For a dashboard, once the user accesses the tab for the first time, a personal user _layout_ is created based on the layout template. This layout holds information such as where the widgets are placed on the page. When creating a detail page or any other page that does not show up as a tab, no user layout is created. Instead, there will just be a layout template. For a more in depth explanation on the concepts involved, please visit this wiki page on [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts). 
 ![Overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/home1.png)
-
-
 
 # Tutorial content
 * [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
@@ -22,15 +19,26 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial 9: Modify detail page](UI-Tutorial-9%3A-Modify-detail-page)
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
+* [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
+* [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
+
 
 # Builder content
 * [Card builder](Card-builder)
 * [Dashboard builder](Dashboard-builder)
 
+# Data explorer content
+* [Data explorer extensibility](Data-explorer-extensibility)
+* [Data explorer queries](Queries:-Data-explorer)
+
 # UIHub and WMS documentation
+* [Customizing widgets](Customizing-widgets)
+* [Terminology and Concepts](Terminology-and-Concepts)
+* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
+* [User management](User-management)
 * [Widget Definition Properties](Widget-Definition-Properties)
 * [Widget Management API](Widget-Management-API)
-
+* [Widget Types](Widget-Types)
 
 # Related Topics
 
