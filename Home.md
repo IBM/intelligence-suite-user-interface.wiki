@@ -23,6 +23,9 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 
+# Builder content
+* [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
+
 # UIHub and WMS documentation
 * [Widget Definition Properties](Widget-Definition-Properties)
 * [Widget Management API](Widget-Management-API)
