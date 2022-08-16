@@ -5,7 +5,8 @@
 1. [Override Method](#override-method)
 
 There may be times when a user would like to make a small change to an out-of-the-box widget definition for their particular tenant. For example, they would like to change a column name on a data table to another string. These are the options the user has: 
-![Screen Shot 2022-05-23 at 1 51 02 PM](https://user-images.githubusercontent.com/6119806/169878284-c612d4b1-32df-46d7-89ff-5c2875215bef.png)
+
+![customizing widgets flow chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/customizingWidgets1.png)
 
 
 # Grab Widget Definition Information
