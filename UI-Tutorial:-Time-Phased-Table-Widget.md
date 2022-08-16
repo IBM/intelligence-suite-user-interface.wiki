@@ -1,8 +1,7 @@
 ## Time phased Table Widget
 
 This widget is the replacement for the time series data table. 
-
-![time phase data table](https://user-images.githubusercontent.com/4793962/174109960-c33a9be8-50ca-423a-9be4-8b4f99986280.png)
+![Time phased table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_timePhasedTable1.png)
 
 <details>
   <summary>Sample widget configuration</summary>
