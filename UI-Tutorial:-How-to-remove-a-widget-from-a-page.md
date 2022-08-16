@@ -31,13 +31,14 @@
 
 Before:
 
-![Screen Shot 2022-08-15 at 9 45 28 AM](https://user-images.githubusercontent.com/6119806/184647855-fadb3c0a-af79-427f-ac4d-ddf11dbae1b3.png)
+![Remove widget from page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_removeWidgetFromPage1.png)
 
 
 
 After:
 
-![Screen Shot 2022-08-15 at 9 45 50 AM](https://user-images.githubusercontent.com/6119806/184647859-c6132366-cda6-4164-b54b-366567768795.png)
+
+![Remove widget from page 2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_removeWidgetFromPage2.png)
 
 
 
