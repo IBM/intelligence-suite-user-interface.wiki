@@ -116,7 +116,7 @@ which means that the shelfLifeRisk work queue has an override for the property `
 
 The following diagram shows the order in which overrides are applied. The subscription overrides from all-tenants are automatically included for specific tenants. However, since tenant-specific overrides take precedence, if there are any properties with the same name, then the tenant-specific value will be used. 
 
-![Subscription override order of application](https://media.github.ibm.com/user/110770/files/12ea3180-ebc7-11ec-8b6c-8f7fc2cf3419)
+![Subscription override order of application](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/overridingWorkQueueWidgets1.png)
 
 
 ***
