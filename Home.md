@@ -24,7 +24,8 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 
 # Builder content
-* [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
+* [Card builder](Card-builder)
+* [Dashboard builder](Dashboard-builder)
 
 # UIHub and WMS documentation
 * [Widget Definition Properties](Widget-Definition-Properties)
