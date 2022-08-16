@@ -44,8 +44,6 @@ A new attribute must be added to the widget definition. The widget definition ne
         }
 ```
 
-![Update/ add transformation property](https://media.github.ibm.com/user/110770/files/5060d280-67bb-11eb-8d4a-bc3d9626b49d)
-
 Depending on the query and transformation, update any data mapping. See "Example walkthrough" section for more details. 
 
 ![Update data mapping if needed](https://media.github.ibm.com/user/110770/files/5bb3fe00-67bb-11eb-9db3-dc1513322ed8)
