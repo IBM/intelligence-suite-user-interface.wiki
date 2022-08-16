@@ -1,4 +1,4 @@
-![image](https://media.github.ibm.com/user/113810/files/9d191a80-fe7c-11eb-91bf-f2c51432fa19)
+![Layout empty state](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_widgetLayoutStates1.png)
 
 
 Currently 2 different types of states are supported, layout states and widget states. The states follow the guidelines outlined in https://carbondesignsystem.com/patterns/empty-states-pattern/
@@ -25,7 +25,8 @@ with `"metaInformation": "widgetOption"` for widgets and `"metaInformation": "la
 
 ### Empty State Example
 For example, following widget empty state would have this configuration
-![image](https://media.github.ibm.com/user/113810/files/16b10880-fe7d-11eb-864d-596d6486b3c6)
+![Widget empty state](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_widgetLayoutStates2.png)
+
 
 
 ```
