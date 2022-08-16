@@ -367,7 +367,7 @@ The Days attribute is available and can be displayed in the table.
 
 When the widget definition is updated, you can see your new column with the correct data: 
 
-![new column with data](https://media.github.ibm.com/user/110770/files/162d3000-3ef2-11eb-9b67-7ce30fcc3089)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_useTransformations1.png)
 
 Part B. Present a situation where you would do the following commands: 
 * Define a query.
