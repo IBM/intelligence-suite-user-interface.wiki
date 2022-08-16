@@ -6,7 +6,7 @@ By default, any date/time information displayed by a widget is shown in terms of
 
 Some widgets in UIHub use the current date and time to display data by passing a variable called "now" in their widget definitions. At runtime, the core UI will determine the date/time and apply it to any expressions where `now` needs to be evaluated. For testing or demo purposes, it may be desirable to explicitly set the current date. This can be accomplished by defining a key called `UIHub_now` in the session storage of your browser and setting its value to a **valid ISO-formatted string** representing the desired date. The key should be added under the same domain as the site hosting UIHub (e.g. `https://www-supply-chain.ibm.com`). After setting the key, a browser refresh will be required for the value to take effect.
 
-![image.png](https://zenhub.ibm.com/images/5abcf80138ab452e8ba369d3/a8b39770-90d0-4f3f-b786-60879abe28c6)
+![Date time network traffic](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_workingWithDateTime1.png)
 
 Accessing session storage may vary slightly depending on your browser, thought it's typically found in the browser's developer tools.
 
