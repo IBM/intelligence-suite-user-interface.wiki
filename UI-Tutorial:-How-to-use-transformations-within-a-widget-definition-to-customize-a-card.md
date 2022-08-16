@@ -46,8 +46,6 @@ A new attribute must be added to the widget definition. The widget definition ne
 
 Depending on the query and transformation, update any data mapping. See "Example walkthrough" section for more details. 
 
-![Update data mapping if needed](https://media.github.ibm.com/user/110770/files/5bb3fe00-67bb-11eb-9db3-dc1513322ed8)
-
 When the widget definition's query[0].fields and transformation attribute are updated and processing, the UIhub logic checks for the transformation attribute. If it is there, it applies the transformation to the data that comes back from infohub before it displays the result.
 
 
