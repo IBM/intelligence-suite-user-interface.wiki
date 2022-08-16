@@ -131,8 +131,7 @@ An expression to be satisfied in order for the resource request to be made. Cond
 ```
 
 ### On Success and On Failure Callbacks
-
-![](https://media.github.ibm.com/user/348174/files/fdc4fc00-9963-11ec-8f4e-c2bb6df14725)
+![on success](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_alternateSources1.png)
 
 Whenever a resource request is completed it will either return with a successful response, or a non-successful response (depending on what happened. Error, unavailable service, etc). In the widget definition, you can define additional events to fire upon a successful or unsuccessful response. Each event can be supplied with a payload in order to customize the output. In the example on the bottom of the wiki, we can fire an event to show the gui banner.
 
@@ -568,18 +567,18 @@ The params that append to the request. The params can be specified via one or mu
 ```
 </details>
 
-![](https://media.github.ibm.com/user/348174/files/c30f9380-9964-11ec-81c0-0431ef7c5e94)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_alternateSources2.png)
 
 on click: 
 
-![](https://media.github.ibm.com/user/348174/files/e3d7e900-9964-11ec-9bb2-410da4eecce9)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_alternateSources3.png)
 
 [Link to demo video](https://ibm.box.com/s/qtp2ucxbx3jr0ic55kvtg35nh7swq33a)
 
 
 ### Example of a button that makes a GraphQL mutation, and features a footer: 
 
-<img width="223" alt="image" src="https://media.github.ibm.com/user/348174/files/69e18380-bbe3-11ec-9e75-b295fc1ac1fa">
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_alternateSources4.png)
 
 <details>
   <summary>Click to expand!</summary>
