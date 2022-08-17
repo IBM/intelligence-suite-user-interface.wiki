@@ -22,11 +22,11 @@ This page is a work in progress
 
 # Search by id
 
- To conduct a search by id, the user must place the entire ID string in the search box and then select either “Search <ID> in Order IDs” or “Search <ID> in Shipment IDs”. This will start an exact match string against either the Order/Orderline objects or the Shipment objects. After selecting either option, the user will see any relevant results.
+ To conduct a search by id, the user must place the entire ID string in the search box and then select either “Search <ID> in Order IDs” or “Search <ID> in Shipment IDs”. This will start an exact match string against either the Order/Orderline objects or the Shipment objects. After selecting either option, the user will see any relevant results. To remove a search, a user can click on the X within the search box or clear all the text within the search box and hit "ENTER".
 
 # Search by term  
 
-To conduct a search by term, the user can start typing in the search box. This kind of search is supported by typeahead and searches across all the object types. Once the text matches certain results, they will show up underneath the search box. The user can then select the result that matches what they’re looking for. Once selected, the user will see any object types (tabs) that have matches.  
+To conduct a search by term, the user can start typing in the search box. This kind of search is supported by typeahead and searches across all the object types. Once the text matches certain results, they will show up underneath the search box. The user can then select the result that matches what they’re looking for. Once selected, the user will see any object types (tabs) that have matches.  To remove a search, a user can click on the X within the search box or clear all the text within the search box and hit "ENTER".
 
 # View detail pages
 
