@@ -38,7 +38,7 @@
   * [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API)
   * [Widget Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Types)
 
-#### Data explorer
+#### [Data explorer](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer)
   * [Data explorer extensibility](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer-extensibility)
   * [Data explorer queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Queries%3A-Data-explorer)
 
