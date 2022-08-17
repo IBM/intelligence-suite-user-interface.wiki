@@ -1,5 +1,3 @@
-This page is a work in progress
-
 # Overview 
 
 1. [What is Data Explorer?](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer#what-is-data-explorer)
@@ -12,22 +10,36 @@ This page is a work in progress
 
   Data explorer gives the user the ability to view all their data in one place by business object type. Once the user navigates to it via the left navigation panel under “Control Tower”, they will see a search bar and several tabs showing the data for this tenant. The user can filter on any individual tab, drill down on an id to view a detail page, and search for specific data on this page.
 
-![Card builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_overview.png)
+![Overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_overview.png)
 
 # Filter data
 
- ![Create new card](https://github.com/IBM/intelligence-suite-user-interface/blob/main/image/card_builder_create_card.png)
+![Select filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_select_filter.png)
 
   A user can filter on any tab by selecting the filter icon on the top right of the data table. Here, the user can search for a term to filter on or open up any of the categories to see up to 50 options at a time. Once the user has selected the filters they want, they can click “apply” and see the currently active filters right above the data table for that tab. Note that these filters only affect the currently selected tab. 
+
+![Filters applied](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_filters_applied.png)
 
 # Search by id
 
  To conduct a search by id, the user must place the entire ID string in the search box and then select either “Search <ID> in Order IDs” or “Search <ID> in Shipment IDs”. This will start an exact match string against either the Order/Orderline objects or the Shipment objects. After selecting either option, the user will see any relevant results. To remove a search, a user can click on the X within the search box or clear all the text within the search box and hit "ENTER".
 
+![search by id order dropdown](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_search_dropdown_id.png)
+
+![Order id search](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_order_id_search.png)
+
+![Shipment id search](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_shipment_id_search.png)
+
 # Search by term  
 
 To conduct a search by term, the user can start typing in the search box. This kind of search is supported by typeahead and searches across all the object types. Once the text matches certain results, they will show up underneath the search box. The user can then select the result that matches what they’re looking for. Once selected, the user will see any object types (tabs) that have matches.  To remove a search, a user can click on the X within the search box or clear all the text within the search box and hit "ENTER".
 
+![search typeahead](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_search_typeahead.png)
+
+![search term results](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_search_term_results.png)
+
 # View detail pages
 
  If the user desires to see more information for a particular row in the data table, the user can click on the link in the id column of any tab. This will take the user to a detail page specific to that object type. 
+
+![View detail page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_detail_page.png)
