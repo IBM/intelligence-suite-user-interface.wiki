@@ -23,3 +23,35 @@ Simply include the following in your map widget definition:
 ```
 
 For an example of a map widget definition, see [plantLocationsDetailMap](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/renewable-energy-management/ui-dashboard-widgets/widget-plantLocationDetailsMap.json).
+
+
+
+Furthermore, you can dynamically set the map center by substituting the values above to values provided by transformations just like any other widgets.
+
+Say we have a transformation: 
+
+```
+"{"errors":"{{#? this.errors}}","totalCount":"{{this.data.businessObjects.totalCount}}","results": {"latitude": "{{this.object.locationCoordinates?.split(',')?.[1]}}", "longitude": "{{this.object.locationCoordinates?.split(',')?.[0]}}"}}}}"
+
+```
+then you can apply the values into the map settings like:
+
+```
+
+        {
+            "name": "mapCenter.latitude",
+            "values": [
+                "{{latitude}}"
+            ],
+            "metaInformation": "widgetOption"
+        },
+        {
+            "name": "mapCenter.longitude",
+            "values": [
+                "{{longitude}}"
+            ],
+            "metaInformation": "widgetOption"
+        },
+
+
+```
