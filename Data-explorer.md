@@ -14,13 +14,13 @@ This page is a work in progress
 
 ![Card builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_overview.png)
 
- # Filter data
+# Filter data
 
  ![Create new card](https://github.com/IBM/intelligence-suite-user-interface/blob/main/image/card_builder_create_card.png)
 
   A user can filter on any tab by selecting the filter icon on the top right of the data table. Here, the user can search for a term to filter on or open up any of the categories to see up to 50 options at a time. Once the user has selected the filters they want, they can click “apply” and see the currently active filters right above the data table for that tab. Note that these filters only affect the currently selected tab. 
 
- # Search by id
+# Search by id
 
  To conduct a search by id, the user must place the entire ID string in the search box and then select either “Search <ID> in Order IDs” or “Search <ID> in Shipment IDs”. This will start an exact match string against either the Order/Orderline objects or the Shipment objects. After selecting either option, the user will see any relevant results.
 
