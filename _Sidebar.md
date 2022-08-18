@@ -42,6 +42,6 @@
   * [Data explorer extensibility](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer-extensibility)
   * [Data explorer queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Queries%3A-Data-explorer)
 
-#### [Work queues] (https://github.com/IBM/intelligence-suite/wiki/Extending-and-creating-custom-work-queues)
+#### [Work queues](https://github.com/IBM/intelligence-suite/wiki/Extending-and-creating-custom-work-queues)
   * [Overriding work queue widgets](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Widgets)
   * [Work queues queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Queries%3A-Work-queues)
