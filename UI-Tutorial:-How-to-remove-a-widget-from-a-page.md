@@ -1,5 +1,6 @@
 # Overview
-
+1. [Approach A: Remove via subscription override](#part-1-understanding-data-explorer-setup)
+1. [Approach B: Remove via layout template update](#part-2-making-tenant-level-changes-to-widgets)
 
 # Approach A: Remove via subscription override
 
