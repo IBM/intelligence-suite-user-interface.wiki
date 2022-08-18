@@ -1,7 +1,7 @@
 # Overview
 
 
-# Process: Remove via subscription override
+# Approach A: Remove via subscription override
 
 1. Get layout template id (can grab from url after template). For example, if the url is `https://www.supply-chain.ibm.com/supply-chain-intelligence/dashboard?cuiURL=%2Ftemplate%2FDEFAULT_INVENTORY_DETAIL_LAYOUT_TEMPLATE%3FinventoryId%3Df66d5d8b-c484-41ca-95e8-a2f0a9d7c0` then the template is `DEFAULT_INVENTORY_DETAIL_LAYOUT_TEMPLATE`. 
 
@@ -90,6 +90,46 @@ After:
 
 ***
 
+# Approach B: Remove via layout template update
+
+1. Make a request to `GET {{API_URL}}/api/v1/wms/layout_templates/<LAYOUT_TEMPLATE_ID>/widgets` and find the widget definition id of the widget to be removed, copy that id (not the widgetDefinitionId, just id). 
+
+example:
+
+```
+
+        {
+            "offeringId": "SCO",
+            "tenantId": "<TENANT_ID>",
+            "id": "3d0d4baa-1f11-11ed-86c9-eb481207b12d", <--- this is the id of the widget
+            "layoutId": "<LAYOUT_TEMPLATE_ID>",
+            "sequence": 6.0,
+            "widgetDefinitionId": "<WIDGET_DEFINITION_ID>",
+            "name": "Widget name",
+            "creator": "Creator_Id",
+            "createdDate": "2022-08-18T16:17:21.754Z",
+            "parentWidgetId": null,
+            "widgetProperties": {},
+            "displayProperties": {
+                "colSpan": "3",
+                "rowSpan": "30",
+                "xPos": "0",
+                "yPos": "0",
+                "chartType": "carbon_chart",
+                "fullBodyWidget": "false",
+                "enabled": "true",
+                "section": "widget_section"
+            }
+        }
+
+```
+
+2. Then `DELETE {{API_URL}}/api/v1/wms/layout_templates/DEFAULT_INVENTORY_DETAIL_LAYOUT_TEMPLATE_test/widgets/<widget_id>`
+
+3. Refreshing the layout template should show that the widget has been removed completely.
+
+
+***
 
 # Related Topics
 
