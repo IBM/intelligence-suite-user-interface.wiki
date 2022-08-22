@@ -48,7 +48,7 @@ instead of just:
 This is due to the fact that the custom template formatter requires both the type of template and data to apply it on in order to work. For more information on using subscription overrides, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets#override-method). 
 
 
-### Available custom templates
+## Available custom templates
 
 - [textTpl](#textTpl)
 - [currencyTpl](#currencyTpl)
