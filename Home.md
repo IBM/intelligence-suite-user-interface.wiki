@@ -40,7 +40,8 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [Data explorer queries](Queries%3A-Data-explorer)
 
 # Work queues content
-* [Overriding work queue widgets](Overriding-Work-Queue-Widgets)
+* [Overriding work queue widgets for Standard Work Queues](Overriding-Work-Queue-Widgets-for-Standard-Work-Queues)
+* [Overriding work queue widgets for Lightweight Work Queues](Overriding-Work-Queue-Widgets-for-Lightweight-Work-Queues)
 * [Work queues queries](Queries%3A-Work-queues)
 
 # UIHub and WMS documentation
