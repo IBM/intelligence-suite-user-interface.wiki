@@ -1,14 +1,14 @@
 # Overview
 
-1. [Use case](#use-case)
-1. [Make customizations to a work queue related widget on tabs page](#my-cards---create-new-card)
-1. [About Queries section](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-queries-section)
+1. [Use case](#use-case---#lightweight-work-queue)
+1. [Work items tabs page widgets with overrides](#my-cards---create-new-card)
+1. [Work item resolutions page widgets with overrides](#work-queue-resolutions-page-widgets-with-subscription-overrides)
 1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-columns-section)
 1. [Samples - create card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#samples---create-card-from-sample)
 
-# Use case
+# Use case: Lightweight work queue
 
-If we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. 
+In this case, a "lightweight" work queue refers to a work queue that is *not* based on a business object (i.e. "Inventory", "Shipment", etc.). A lightweight work queue will always have work items associated to every row of the table on the tabs page. The information needed for the work item lives within the additionalInfo field. For this type of work queue, if we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. For more information on subscription overrides in general, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets#override-method).
 
 To start with, we need to know what our work queue definition looks like for this work queue. For our example, let's say our work queue definition (details can be fetched with this infohub query) is:
 
@@ -130,13 +130,13 @@ The following diagram shows the order in which overrides are applied. The subscr
 ***
 
 
-# Make customizations to a work queue related widget on tabs page
+# Work items tabs page widgets with overrides
 
-For example, a BTS work queue does not have an associated business object, just work items, so we need to make changes in order to work with our generalized work queues layout templates (`OPEN_WORK_ITEMS_LAYOUT_TEMPLATE` for the open tab on the tabs page, `CLOSED_WORK_ITEMS_LAYOUT_TEMPLATE` for the closed tab,  and `WORK_ITEM_DETAILS_LAYOUT_TEMPLATE` for the resolutions page). 
+For example, some work queues may not have an associated business object, just work items, so we need to make changes in order to work with our generalized work queues layout templates (`OPEN_WORK_ITEMS_LAYOUT_TEMPLATE` for the open tab on the tabs page, `CLOSED_WORK_ITEMS_LAYOUT_TEMPLATE` for the closed tab,  and `WORK_ITEM_DETAILS_LAYOUT_TEMPLATE` for the resolutions page). 
 
 ## Overriding the open tab on work queue items tabs page
 
-Now, let's override the open tab for the tabs page first. The widget definition for the open tab is `OPEN_WORK_QUEUE_ITEMS_V2` so we will be creating a subscription for `OPEN_WORK_QUEUE_ITEMS_subscription.json` for our tenantId. 
+The widget definition for the open tab is `OPEN_WORK_QUEUE_ITEMS_V2` so a subscription for `OPEN_WORK_QUEUE_ITEMS_subscription.json` is needed for our tenantId. 
 
 
 **STEP 1: CREATE TENANT-SPECIFIC SUBSCRIPTION FOR WIDGET IF NONE ALREADY EXISTS**
@@ -184,7 +184,7 @@ The defaultFieldsForSelect are the columns we want to show in each of our tabs s
 
 ```
 
-For more information on transformations, please see Widget Transformation Property. Remember that we always should include errors, pageInfo and totalCount even if we're not directly using them. For work items, we also include workItemId and workQueueId so that our linking to the resolutions page works correctly (they are passed as url params for that page). 
+For more information on transformations, please see [Widget Transformation property](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card). Remember that we always should include `errors`, `pageInfo` and `totalCount` even if they are not directly being used. For work items, we also include `workItemId` and `workQueueId` so that our linking to the resolutions page works correctly (they are passed as url params for that page). 
 
 
 So our transformation will look like:
@@ -327,7 +327,7 @@ If you ever need to confirm, simply look at the url to grab the layout template 
 
 ***
 
-# Make customizations to a work queue related widget on resolution page
+# Work item resolutions page widgets with overrides
 
 ## Overriding the work item resolutions page
 
