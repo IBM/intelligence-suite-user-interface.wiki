@@ -315,7 +315,7 @@ Note: If I wanted to hide a column entirely, I could set the hidden property to 
 
 Then it will no longer show up as a column.
 
-These changes will need to be made for each tab's widget definition's subscriptions - Open and Closed. In the future, we will move to only two tabs. The id of the widget definitions for each tab are as follows currently:
+These changes will need to be made for each tab's widget definition's subscriptions - Open and Closed. The id of the widget definitions for each tab are as follows currently:
 
 * Open - OPEN_WORK_QUEUE_ITEMS_V2
 * Closed - CLOSED_WORK_QUEUE_ITEMS_V2
