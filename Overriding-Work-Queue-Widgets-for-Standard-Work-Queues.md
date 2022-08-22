@@ -5,6 +5,9 @@ This page is a work in progress.
 1. [Use case](#use-case-standard-work-queue)
 1. [Work items tabs page widgets with overrides](#work-items-tabs-page-widgets-with-overrides)
 1. [Work item resolutions page widgets with overrides](#work-item-resolutions-page-widgets-with-overrides)
+1. [Use case: Hiding a widget from the resolutions page](#use-case-hiding-a-widget-from-the-resolutions-page)
+1. [Use case: Changing the layout template shown under "Additional Details"](#use-case-hiding-a-widget-from-the-resolutions-page)
+1. [Use case: Changing the labels on the work item header widget](#use-case-hiding-a-widget-from-the-resolutions-page)
 
 # Use case: Standard work queue
 
@@ -259,7 +262,7 @@ Because this is the only widget within that accordion section, disabling the res
 
 For more information, see [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution Page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page). 
 
-### Changing the labels on the work item header widget 
+### Use case: Changing the labels on the work item header widget 
 
 To change a label on the work item header widget, a few subscription overrides need to be added. For example, if the product Id value should be changed to "Test", then we need to change the `WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR` 's transformation like so:
 
