@@ -266,7 +266,7 @@ For more information, see [UI Tutorial: How to change layout template under Addi
 
 To change a label on the work item header widget, a few subscription overrides need to be added and the path for what attributes should be shown should be understood. For example, if the product Id label should be changed to "Test" (so that it shows Test then the product id in the header at the top of the page), then we need to change the `WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR` 's transformation like so, making sure to include any other attributes with certain labels that we want to include and the defaultFieldsForSelect in `WORK_ITEM_HEADER`.
 
-WORK_ITEM_HEADER override:
+**WORK_ITEM_HEADER override**
 
 ```
         {
@@ -277,7 +277,9 @@ WORK_ITEM_HEADER override:
 ```
 
 
-WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR override - note that we do not need to explicitly include "quantity" and "quantityUnits" for the value to appear correctly because those paths are identical to the label (Inventory.quantity, Inventory.quantityUnits). For values like "locationID", there is no Inventory.locationID so we must include it in this transformation for the mapping to work:
+**WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR override**
+
+Note that we do not need to explicitly include "quantity" and "quantityUnits" for the value to appear correctly because those paths are identical to the label (Inventory.quantity, Inventory.quantityUnits). For values like "locationID", there is no Inventory.locationID so we must include it in this transformation for the mapping to work:
 
 ```
               {
@@ -286,3 +288,5 @@ WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR override - note that we do not need 
         }
 
 ```
+
+![Screen Shot 2022-08-22 at 1 50 30 PM](https://user-images.githubusercontent.com/6119806/185986664-4b571782-d58c-463f-9928-023fbb23e637.png)
