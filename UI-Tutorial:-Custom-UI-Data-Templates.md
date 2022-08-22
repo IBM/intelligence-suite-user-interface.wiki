@@ -48,24 +48,22 @@ instead of just:
 This is due to the fact that the custom template formatter requires both the type of template and data to apply it on in order to work. For more information on using subscription overrides, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets#override-method). 
 
 
-
-
 ### Available custom templates
 
 - [textTpl](#textTpl)
 - [currencyTpl](#currencyTpl)
 - [dateTpl](#dateTpl)
-- [numberTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#numberTpl)
-- [percentTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#percentTpl)
-- [linkTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#linkTpl)
-- [multilinkTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#multilinkTpl)
-- [iconTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#iconTpl)
-- [priorityTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#priorityTpl)
-- [assigneeTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#assigneeTpl)
+- [numberTpl](#numberTpl)
+- [percentTpl](#percentTpl)
+- [linkTpl](#linkTpl)
+- [multilinkTpl](#multilinkTpl)
+- [iconTpl](#iconTpl)
+- [priorityTpl](#priorityTpl)
+- [assigneeTpl](#assigneeTpl)
 
 ### Further customization 
 
-- [customtemplatekey and customtemplateoptions](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#user-content-customtemplatekey-and-customtemplateoptions)
+- [customtemplatekey and customtemplateoptions](#user-content-customtemplatekey-and-customtemplateoptions)
 
 ## textTpl
 
