@@ -1,6 +1,6 @@
 # Overview
 
-1. [Use case](#use-case---#lightweight-work-queue)
+1. [Use case](#use-case-lightweight-work-queue)
 1. [Work items tabs page widgets with overrides](#my-cards---create-new-card)
 1. [Work item resolutions page widgets with overrides](#work-queue-resolutions-page-widgets-with-subscription-overrides)
 1. [About Columns section](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-columns-section)
