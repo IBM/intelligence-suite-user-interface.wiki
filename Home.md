@@ -29,7 +29,7 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
 * [UI Tutorial: Using alternate data sources in a widget](UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
 * [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
-
+* [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
 
 # Builder content
 * [Card builder](Card-builder)
