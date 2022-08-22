@@ -7,7 +7,7 @@ This page is a work in progress.
 1. [Work item resolutions page widgets with overrides](#work-item-resolutions-page-widgets-with-overrides)
 1. [Use case: Hiding a widget from the resolutions page](#use-case-hiding-a-widget-from-the-resolutions-page)
 1. [Use case: Changing the layout template shown under "Additional Details"](#use-case-changing-the-layout-template-shown-under-additional-details)
-1. [Use case: Changing the labels on the work item header widget](#use-case-hiding-a-widget-from-the-resolutions-page)
+1. [Use case: Changing the labels on the work item header widget](#use-case-changing-the-labels-on-the-work-item-header-widget)
 
 # Use case: Standard work queue
 
