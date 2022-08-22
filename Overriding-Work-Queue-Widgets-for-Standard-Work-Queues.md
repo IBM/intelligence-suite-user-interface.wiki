@@ -233,7 +233,27 @@ Similarly, the work item resolution page can be customized with subscription ove
 
 ### Use case: Hiding a widget from the resolutions page
 
+To hide a widget on this page, a subscription config that sets the widget's "enabled" property to false is needed. For example, if the research assistant widget needs to be hidden, the following subscription will suffice:
 
+```
+
+{
+  "id": "RESEARCH_ASSISTANT_subscription",
+  "tenantId": "<TENANT_ID>",
+  "widgetDefinitionId": "RESEARCH_ASSISTANT",
+  "offeringId": "SCO",
+  "state": "ACTIVE",
+  "subscriptionConfig": [
+    {
+      "name": "inventoryApproachingOutOfStockCopy1.enabled",
+      "value": "false"
+    }
+  ]
+}
+
+```
+
+Because this is the only widget within that accordion section, disabling the research assistant will hide the entire accordion section.
 
 ### Use case: Changing the layout template shown under "Additional Details"
 
