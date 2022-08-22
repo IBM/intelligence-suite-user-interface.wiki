@@ -1,4 +1,9 @@
-## Use case
+# Overview
+1. [Use case: Include with widget definition](#grab-widget-definition-information)
+1. [Use case: With subscription overrides](#update-tenant-widget-definition-method)
+1. [Available custom templates](#available-custom-templates)
+
+## Use case: Include with widget definition
 
 A user might want their data to appear in different ways on the UI while writing up a widget definition. Custom templates is a way for CUI to allow users to customize the appearance of their widget by passing template specific properties. These properties are consumed by a UI component called `Custom View Parser` that is responsible to render the correct template.
 
@@ -15,11 +20,41 @@ An example of customTemplate usage:
 ]
 ```
 
+## Use case: With subscription overrides
+
+If there is a case where there should be a tenant-level override for a widget definition that requires the use of a custom template, then it's important to note that both the customTemplate and the original attribute value must be included. For example, if I want to override the 11th column's formatting, I would need to have the following properties in my subscriptionConfig:
+
+```
+
+ {
+            "name": "columns[11].cell.customTemplate",
+            "value": "dateTpl"
+        },
+                {
+            "name": "columns[11].cell.label",
+            "value": "{{ updateReceived }}"
+        }
+```
+instead of just:
+
+```
+        {
+            "name": "columns[11].cell.customTemplate",
+            "value": "dateTpl"
+        }
+
+``` 
+
+This is due to the fact that the custom template formatter requires both the type of template and data to apply it on in order to work. For more information on using subscription overrides, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets#override-method). 
+
+
+
+
 ### Available custom templates
 
-- [textTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#textTpl)
-- [currencyTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#currencyTpl)
-- [dateTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#dateTpl)
+- [textTpl](#textTpl)
+- [currencyTpl](#currencyTpl)
+- [dateTpl](#dateTpl)
 - [numberTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#numberTpl)
 - [percentTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#percentTpl)
 - [linkTpl](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/Custom-UI-templates-(using-Custom-View-Parser)#linkTpl)
