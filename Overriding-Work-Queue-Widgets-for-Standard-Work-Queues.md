@@ -289,4 +289,4 @@ Note that we do not need to explicitly include "quantity" and "quantityUnits" fo
 
 ```
 
-![Screen Shot 2022-08-22 at 1 50 30 PM](https://user-images.githubusercontent.com/6119806/185986664-4b571782-d58c-463f-9928-023fbb23e637.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/overriding_work_queues_standard1.png)
