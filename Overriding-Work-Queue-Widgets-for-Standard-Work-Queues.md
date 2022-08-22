@@ -172,44 +172,72 @@ If we want to, we can create a subscription now with no overrides for the curren
 
 In the case where you want to change a value of a column **without** overriding a transformation, you can access all "regular" (non-work item) fields with the business object type in front of the attribute. For example, if I want to access the first global identifier and the work queue is of type "Product", I can add the following to my subscriptionConfig:
 
+```
+
      {
             "name": "inventoryApproachingOutOfStockCopy1.columns[1].cell.label",
             "value": "{{ Inventory.globalIdentifiers[0].value }}"
-        },
-
-
-**STEP 2: TRANSFORMATION**
-
-The defaultFieldsForSelect are the columns we want to show in each of our tabs so we will need to ensure they are included in our transformation properly. You can use the shelfLifeRisk.transformation as a basis and make changes for your particular work queue. For our defaultFieldsForSelect in this example, we are interested in showing these columns:
-
+      },
 ```
 
-              "WorkItem.additionalInfo[name=Product ID].value",
-              "WorkItem.additionalInfo[name=Event Count].value",
-              "WorkItem.additionalInfo[name=Rule].value",
-              "WorkItem.userAssigned",
-              "WorkItem.status"
-
-```
-
-For more information on transformations, please see [Widget Transformation property](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card). Remember that we always should include `errors`, `pageInfo` and `totalCount` even if they are not directly being used. For work items, we also include `workItemId` and `workQueueId` so that our linking to the resolutions page works correctly (they are passed as url params for that page). 
-
-
-So our transformation will look like:
-
-<details>
-<summary> transformation: </summary>
-
-```
-    {
-      "name": "dataQualityProductMasterMissing.transformation",
-      "value": "[{ \"errors\": \"{{ #? this.errors }}\", \"pageInfo\": \"{{ this.data.workItemsOpens.pageInfo }}\", \"totalCount\": \"{{ this.data.workItemsOpens.totalCount }}\", \"workItemsIds\": \"{{ this.data.workItemsOpens.edges.map(edge => edge.object.id) }}\", \"results\": { \"{{ #each this.data.workItemsOpens.edges }}\": { \"productId\": \"{{this.object.additionalInfo?.find(element => element.name === 'Product ID')?.value || '' }}\", \"eventCount\": \"{{this.object.additionalInfo?.find(element => element.name === 'Event Count')?.value || '' }}\", \"firstEvent\": \"{{ new Date(this.object.additionalInfo?.find(element => element.name === 'First event')?.value).toLocaleString('en-GB', {month: 'long', day: 'numeric', year: 'numeric'}) || '' }}\", \"latestEvent\": \"{{ new Date(this.object.additionalInfo?.find(element => element.name === 'Latest event')?.value).toLocaleString('en-GB', {month: 'long', day: 'numeric', year: 'numeric'}) || '' }}\", \"recommendedResolution\": \"{{this.object.additionalInfo?.find(element => element.name === 'Recommended Resolution')?.value || '' }}\",  \"workItemId\": \"{{this.object.id}}\", \"additionalInfo\": \"{{this.object.additionalInfo}}\", \"userAssigned\": \"{{this.object.userAssigned}}\", \"status\": \"{{this.object.status}}\", \"workQueueId\": \"{{this.object.sourceId}}\"} } }, { \"errors\": \"{{ #? $root.prevResults.errors }}\", \"pageInfo\": \"{{ $root.prevResults.pageInfo }}\", \"totalCount\": \"{{ $root.prevResults.totalCount }}\", \"results\": \"{{ $root.prevResults.results.map(prevRes => ({...prevRes, status: this.data.workItemsStatuses.edges.find(edge => edge.object.id === prevRes.workItemId)?.object?.status, userAssigned: this.data.workItemsStatuses.edges.find(edge => edge.object.id === prevRes.workItemId)?.object?.userAssigned })) }}\"}]"
-    },
-```
-
-</details>
 
 **Important note**: For any attribute that is overwritten to enable sorting on, there needs to be confirmation that the attribute is actually sortable in infohub by running the query with that attribute as sortBy first. If there is an error or if the items are not sorted accordingly afterward, then Infohub should be consulted to see if sorting can be enabled on that particular column.
 
 
-**STEP 3: COLUMNS**
+**STEP 2: COLUMNS**
+
+Because this work queue is based on a business object, the column headers and values are based off of the work queue's defaultFieldsForSelect and the data comes from the business object data. Any part of the table can be overwritten just as with any other widget definition. For example, the first column's name can be overwritten like so:
+
+<details>
+<summary> First column </summary>
+
+```
+{
+  "name": "inventoryApproachingOutOfStockCopy1.columns[0].header.label",
+  "value": "Test"
+}
+
+```
+
+</details>
+
+
+Note: If I wanted to hide a column entirely, I could set the hidden property to true like so:
+
+```
+
+{
+  "name": "inventoryApproachingOutOfStockCopy1.columns[4].hidden",
+  "value": "true"
+}
+
+```
+
+Then it will no longer show up as a column.
+
+These changes will need to be made for each tab's widget definition's subscriptions - Open and Closed. The id of the widget definitions for each tab are as follows currently:
+
+* Open - OPEN_WORK_QUEUE_ITEMS_V2
+* Closed - CLOSED_WORK_QUEUE_ITEMS_V2
+
+If you ever need to confirm, simply look at the url to grab the layout template id. Look up the template with a GET request to `/api/v1/wms/layout_templates/<layout_template_id>`. Under widgets, you can see the widgetDefinitionId of each widget on the page. 
+
+***
+
+# Work item resolutions page widgets with overrides
+
+## Overriding the work item resolutions page
+
+Similarly, the work item resolution page can be customized with subscription overrides by adding tenant-level subscriptions to any widget that needs customizing. There are a few use cases that are common which will be described below:
+
+
+### Use case: Hiding a widget from the resolutions page
+
+
+
+### Use case: Changing the layout template shown under "Additional Details"
+
+For more information, see [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution Page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page). 
+
+### Changing the labels on the work item header widget 
+
