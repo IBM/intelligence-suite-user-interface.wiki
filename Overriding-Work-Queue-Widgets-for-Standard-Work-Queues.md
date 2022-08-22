@@ -264,34 +264,25 @@ For more information, see [UI Tutorial: How to change layout template under Addi
 
 ### Use case: Changing the labels on the work item header widget 
 
-To change a label on the work item header widget, a few subscription overrides need to be added. For example, if the product Id value should be changed to "Test", then we need to change the `WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR` 's transformation like so:
+To change a label on the work item header widget, a few subscription overrides need to be added and the path for what attributes should be shown should be understood. For example, if the product Id label should be changed to "Test" (so that it shows Test then the product id in the header at the top of the page), then we need to change the `WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR` 's transformation like so, making sure to include any other attributes with certain labels that we want to include and the defaultFieldsForSelect in `WORK_ITEM_HEADER`.
+
+WORK_ITEM_HEADER override:
 
 ```
-{
-            "name": "dqPocProductOriginUntraceable.transformation",
-            "value": "{\"errors\":\"{{#? this.errors}}\", \"pageInfo\":\"{{this.data.businessObjectItem.pageInfo}}\", \"totalCount\":\"{{this.data.businessObjectItem.totalCount}}\", \"results\":{\"{{#each this.data.businessObjectItem.edges}}\": { \"{{ #merge }}\": [ \"{{this.object}}\", {\"test\": \"{{this.object.partNumber}}\", \"visibleEvents\": \"{{this.object.customAttributes.visibleEventCountInt}}\",  \"visibleEpcs\": \"{{this.object.customAttributes.visibleEpcCountInt}}\", \"firstEvent\": \"{{this.object.customAttributes.firstEventTimeString}}\", \"latestEvent\": \"{{this.object.customAttributes.latestEventTimeString}}\"}]}}}"
+        {
+            "name": "inventoryApproachingOutOfStockCopy1.defaultFieldsForSelect",
+            "value": "[\"test\", \"productName\", \"status\", \"userAssigned\", \"locationID\", \"locationName\", \"quantity\", \"quantityUnits\"]"
         }
 
 ```
 
-The default fields for select for this work queue will need to change in `WORK_ITEM_HEADER` 's subscription to refer to test instead of productID:
+
+WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR override - note that we do not need to explicitly include "quantity" and "quantityUnits" for the value to appear correctly because those paths are identical to the label (Inventory.quantity, Inventory.quantityUnits). For values like "locationID", there is no Inventory.locationID so we must include it in this transformation for the mapping to work:
 
 ```
-
-{
-            "name": "dqPocProductOriginUntraceable.defaultFieldsForSelect",
-            "value": "[\"test\", \"visibleEvents\", \"visibleEpcs\", \"firstEvent\", \"latestEvent\", \"WorkItem.userAssigned\", \"WorkItem.status\"]"
-        }
-
-```
-
-And finally, the transformation for the `WORK_ITEM_RESOLUTIONS_PROCESSOR` will need to be updated since status and assignee were overwritten:
-
-```
-
- {
-            "name": "dqPocProductOriginUntraceable.transformation",
-            "value": "{ \"errors\": \"{{ #? this.errors }}\", \"pageInfo\": \"{{ this.data.workItem.pageInfo }}\", \"totalCount\": \"{{ this.data.workItem.totalCount }}\",  \"results\": { \"{{ #each this.data.workItem.edges }}\": { \"id\": \"{{this.object.id}}\", \"actionDefinition\": \"{{this.object.actionDefinition }}\", \"actionsTaken\": \"{{this.object.actionsTaken }}\", \"workItemId\": \"{{this.object.id}}\", \"additionalInfo\": \"{{this.object.additionalInfo}}\", \"userAssigned\": \"{{this.object.userAssigned}}\", \"status\": \"{{this.object.status}}\"  } } }"
+              {
+            "name": "inventoryApproachingOutOfStockCopy1.transformation",
+            "value": "{\"errors\":\"{{#? this.errors}}\", \"pageInfo\":\"{{this.data.businessObjectItem.pageInfo}}\", \"totalCount\":\"{{this.data.businessObjectItem.totalCount}}\", \"results\":{\"{{#each this.data.businessObjectItem.edges}}\": { \"{{ #merge }}\": [ \"{{this.object}}\", {\"test\": \"{{this.object.product.partNumber}}\", \"locationID\": \"{{this.object.location.locationIdentifier}}\", \"locationName\": \"{{this.object.location.locationName}}\",\"productName\": \"{{this.object.product.name}}\"}]}}}"
         }
 
 ```
