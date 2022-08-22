@@ -73,31 +73,40 @@ variables:
       "totalCount": 1,
       "pageInfo": {
         "hasNextPage": false,
-        "endCursor": "MTc5MjczNjg="
+        "endCursor": "MjI4MDY4ODM="
       },
       "edges": [
         {
-          "cursor": "MTc5MjczNjg=",
+          "cursor": "MjI4MDY4ODM=",
           "object": {
-            "id": "<id>",
-            "logicalName": "dataQualityProductMasterMissing",
-            "name": "Data Quality : Product Master Data missing",
-            "priority": 40,
-            "description": "Data compliance for events with Product master data missing.",
-            "simpleFilter": null,
-            "advancedFilter": null,
+            "id": "d4c364f3-6ad0-4a19-b96f-e31fba636f53",
+            "logicalName": "inventoryApproachingOutOfStockCopy1",
+            "name": "Inventory approaching out of stock - copy",
+            "priority": 100,
+            "description": "Inventory with a minimal amount of remaining stock.",
+            "simpleFilter": "{\"type\":\"Inventory\"}",
+            "advancedFilter": "{\"AND\":[{\"GREATER_THAN\":[{\"SELECT\":\"quantityBelowLowerThreshold\",\"type\":\"FLOAT\"},{\"VALUE\":\"0\",\"type\":\"FLOAT\"}]},{\"GREATER_THAN\":[{\"SELECT\":\"quantity\",\"type\":\"FLOAT\"},{\"VALUE\":\"0\",\"type\":\"FLOAT\"}]},{\"EQUALS\":[{\"SELECT\":\"inventoryType\",\"type\":\"STRING\"},{\"VALUE\":\"PRODUCT\",\"type\":\"STRING\"}]}]}",
             "hint": "{\"viewId\":\"graph\"}",
             "primaryBusinessObjectTypes": [
-              "InventoryLot"
+              "Inventory"
             ],
             "defaultFieldsForSelect": [
-              "WorkItem.additionalInfo[name=Product ID].value",
-              "WorkItem.additionalInfo[name=Event Count].value",
-              "WorkItem.additionalInfo[name=Rule].value",
+              "Inventory.product.partNumber",
+              "Inventory.product.name",
+              "WorkItem.status",
               "WorkItem.userAssigned",
-              "WorkItem.status"
+              "Inventory.location.locationIdentifier",
+              "Inventory.location.locationName",
+              "Inventory.quantity",
+              "Inventory.quantityUnits",
+              "Inventory.quantityBelowLowerThreshold",
+              "Inventory.quantityLowerThreshold",
+              "Inventory.product.category.name",
+              "Inventory.plannerCode",
+              "Inventory.product.plannerCode",
+              "WorkItem.updateReceived"
             ],
-            "defaultCursorParams": "{\"sort\":[{\"fieldPath\":\"additionalInfo[name=Product].value\",\"order\":\"ASC\"}],\"first\":20}"
+            "defaultCursorParams": "{\"first\":20,\"sort\":[{\"fieldPath\":\"quantityBelowLowerThreshold\",\"order\":\"DESC\"}]}"
           }
         }
       ]
@@ -113,13 +122,13 @@ variables:
 
 ```
 {
-  "name": "inventoryApproachingOutOfStock.columns[0].cell.label",
+  "name": "inventoryApproachingOutOfStockCopy1.columns[0].cell.label",
   "value": "{{ Test }}"
 },
 ```
 
 
-which means that the inventoryApproachingOutOfStock work queue has an override for the property `columns[0].cell.label` on this widget definition. 
+which means that the inventoryApproachingOutOfStockCopy1 work queue has an override for the property `columns[0].cell.label` on this widget definition. 
 
 
 The following diagram shows the order in which overrides are applied. The subscription overrides from all-tenants are automatically included for specific tenants. However, since tenant-specific overrides take precedence, if there are any properties with the same name, then the tenant-specific value will be used. 
@@ -164,7 +173,7 @@ If we want to, we can create a subscription now with no overrides for the curren
 In the case where you want to change a value of a column **without** overriding a transformation, you can access all "regular" (non-work item) fields with the business object type in front of the attribute. For example, if I want to access the first global identifier and the work queue is of type "Product", I can add the following to my subscriptionConfig:
 
      {
-            "name": "inventoryApproachingApproachingOutOfStock.columns[1].cell.label",
+            "name": "inventoryApproachingOutOfStockCopy1.columns[1].cell.label",
             "value": "{{ Inventory.globalIdentifiers[0].value }}"
         },
 
