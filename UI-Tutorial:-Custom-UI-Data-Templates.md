@@ -1,6 +1,6 @@
 # Overview
-1. [Use case: Include with widget definition](#grab-widget-definition-information)
-1. [Use case: With subscription overrides](#update-tenant-widget-definition-method)
+1. [Use case: Include with widget definition](#use-case-include-with-widget-definition)
+1. [Use case: With subscription overrides](#use-case-with-subscription-overrides)
 1. [Available custom templates](#available-custom-templates)
 
 ## Use case: Include with widget definition
