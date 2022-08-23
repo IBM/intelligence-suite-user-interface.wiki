@@ -30,6 +30,7 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial: Using alternate data sources in a widget](UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
 * [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
 * [UI Tutorial: Export table widget data as CSV file](UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
+* [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
 
 # Builder content
 * [Card builder](Card-builder)
