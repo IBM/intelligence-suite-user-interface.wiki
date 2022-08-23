@@ -1,5 +1,3 @@
-This page is a work in progress. 
-
 # Overview
 
 1. [Use case](#use-case-standard-work-queue)
