@@ -832,8 +832,8 @@ Only the id is being used but both the inventory id and inventory.product.partNu
 
 Final result
 
-![Screen Shot 2022-08-18 at 4 20 41 PM](https://media.github.ibm.com/user/110770/files/cfd37400-1f11-11ed-8e87-086836420205)
-![Screen Shot 2022-08-18 at 4 20 51 PM](https://media.github.ibm.com/user/110770/files/cfd37400-1f11-11ed-855e-cd51e2ffc3b1)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_data_table_iframe_interaction1.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_data_table_iframe_interaction2.png)
 
 
 # Related Topics
