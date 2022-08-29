@@ -29,7 +29,7 @@
   * [UI Tutorial: Data table and iframe card interaction](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Data-table-and-iframe-card-interaction)
 
 #### Understanding
-  * [Customizing widgets](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets)
+  * [Customizing cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards)
   * [Layout optional features](https://github.com/IBM/intelligence-suite-user-interface/wiki/Layout-optional-features)
   * [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts)
   * [Troubleshooting IH queries from UI](https://github.com/IBM/intelligence-suite-user-interface/wiki/Troubleshooting-IH-queries-from-UI)
