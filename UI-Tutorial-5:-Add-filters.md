@@ -1,17 +1,19 @@
-This page will walk through a customization example using SCIS production to **add a filter** to a dashboard widget.   
+# Overview
+
+This page will walk through a customization example using SCIS production to **add a filter** to a dashboard.   
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
-* [Example 2](UI-Tutorial-2%3A-Donut-chart) - widget we will modify
+* [Example 2](UI-Tutorial-2%3A-Donut-chart) - card we will modify
 * [Carbon chart types](https://www.carbondesignsystem.com/data-visualization/chart-types/)  
 * [carbon donut chart](https://charts.carbondesignsystem.com/angular/?path=/story/simple-charts-donut--donut)
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
 * [jsontostring.com](https://jsontostring.com/)
 
 # Goal 
-We are going to use the donut widget created in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2), and we will **add a filter to the query**.  In this case, we will add a `location` filter.   The dashboard we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1) contains a filter widget.  We carried this dashboard through all the rest of the examples without mentioning.  We do not recommend using the same filter on 2 dashboards (more on that later).  
+We are going to use the donut card created in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2), and we will **add a filter to the query**.  In this case, we will add a `location` filter.   The dashboard we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1) contains a filter widget.  We carried this dashboard through all the rest of the examples without mentioning.  We do not recommend using the same filter on 2 dashboards (more on that later).  
 
 ![Add filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addFilter1.png)
 
@@ -143,7 +145,7 @@ Obviously you do not want to leave a hard coded value of `LightTree Plant 2 Tusc
 }
 ```  
 
-How did we determine that `Location` was the correct variable?  We peaked at the filter widget that we include on our Custom dashboard.  You can find it with a get query: 
+How did we determine that `Location` was the correct variable?  We peeked at the filter card that we include on our Custom dashboard.  You can find it with a get query: 
 ```  
 curl --location --request GET 'https://api.ibm.com/supplychainui/run/na/api/v1/wms/widget_definitions/SCO_ICT_DASHBOARD_FILTER' \
 --header 'Accept: application/json' \
@@ -182,7 +184,7 @@ Your Widget Definition also needs a state subscription to listen to filter event
         }
 ```  
 
-**Important Note**:  One last note on the applied filter.  What we have done is not a good practice.  If you noticed, we tie into the inventory filter.  We listen to the `inventory.appliedFilters` being changed and our location filter is based on `inventory.appliedFilters.Location.ids`.  We subscribed to the `inventory` state because we defined our Layout Template to to use the filter widget SCO_ICT_DASHBOARD_FILTER.  The implication to this is that our new `Custom` dashboard will share the same state as the `Inventory` dashboard and both dashboards may be confused when switching between.  What we really should do is add a new filter widget on the custom dashboard.  
+**Important Note**:  One last note on the applied filter.  What we have done is not a good practice.  If you noticed, we tie into the inventory filter.  We listen to the `inventory.appliedFilters` being changed and our location filter is based on `inventory.appliedFilters.Location.ids`.  We subscribed to the `inventory` state because we defined our Layout Template to to use the filter widget SCO_ICT_DASHBOARD_FILTER.  The implication to this is that our new `Custom` dashboard will share the same state as the `Inventory` dashboard and both dashboards may be confused when switching between.  What we really should do is add a new filter card on the custom dashboard.  
 
 
 ## Step 2: Update our Widget Definition  
@@ -455,7 +457,7 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 
 ### Step 3: Test the changes 
 
-Simply refresh the browser window to ensure the application gets fully reloaded.  You should see your widget changed based on a location filter now.  
+Simply refresh the browser window to ensure the application gets fully reloaded.  You should see your card changed based on a location filter now.  
 
 1 Filter:  
 
