@@ -1,4 +1,4 @@
-Lets say that you have a list widget and you'd like to create a search bar in order to filter through a specific attribute. In this case, the search will be used to find EXACT matches with the data you've uploaded. 
+Let's say that you have a list widget and you'd like to create a search bar in order to filter through a specific attribute. In this case, the search will be used to find EXACT matches with the data you've uploaded. 
 
 By now, you should know how to add widgets to a layout and update widgets through our public endpoints.
 
