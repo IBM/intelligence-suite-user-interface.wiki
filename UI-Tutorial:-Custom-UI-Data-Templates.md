@@ -5,9 +5,9 @@
 
 ## Use case: Include with widget definition
 
-A user might want their data to appear in different ways on the UI while writing up a widget definition. Custom templates is a way for CUI to allow users to customize the appearance of their widget by passing template specific properties. These properties are consumed by a UI component called `Custom View Parser` that is responsible to render the correct template.
+A user might want their data to appear in different ways on the UI while writing up a widget definition. Custom templates is a way for CUI to allow users to customize the appearance of their card by passing template specific properties. These properties are consumed by a UI component called `Custom View Parser` that is responsible to render the correct template.
 
-Various sections of a widget can benefit from custom templates. Example widget header, footer, table cell, etc. Instead of using `label` property to set plain text, a user can use `customTemplate` property to use any of the following templates. Each template requires user to pass in specific set of properties for it to work.
+Various sections of a card can benefit from custom templates. Example widget header, footer, table cell, etc. Instead of using `label` property to set plain text, a user can use `customTemplate` property to use any of the following templates. Each template requires user to pass in specific set of properties for it to work.
 
 An example of customTemplate usage: 
 ```
