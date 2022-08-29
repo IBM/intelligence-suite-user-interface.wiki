@@ -34,7 +34,7 @@ The meter chart card is not yet available on the Card builder page so it must be
 In the following examples, you need to make suitable replacements for the following: `<INSERT_YOUR_ORG_ID_HERE>`, `<INSERT_YOUR_TENANT_ID_HERE>`, `<redacted>`
 
 ## Step 1: Create a query to fetch data and transformation
-1. This step is needed for all widgets, but in this case we will use the query from [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  They look like:
+1. This step is needed for all cards, but in this case we will use the query from [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  They look like:
 
 ```  
 query daysOfSupplyBreakdown($tenantId: String) {
@@ -375,9 +375,9 @@ curl --location --request DELETE 'https://api.ibm.com/supplychainui/run/na/api/v
 --header 'Authorization: Bearer <redacted>'
 ```  
 
-3  We simply need to add the card to the template using JSON as in the following example.  We have 5 widgets, so we sequence this as 6.0.  
+3  We simply need to add the card to the template using JSON as in the following example.  We have 5 cards, so we sequence this as 6.0.  
 
-**Note**:  The grid system is 4 `colSpan` wide.  Our previous template has widgets of colSpan=2, so we will keep this pattern.  Each `rowSpan` is 16 pixels high, so we will use the value of 24 to make our widgets equal the same high to look uniform on the screen.    
+**Note**:  The grid system is 4 `colSpan` wide.  Our previous template has cards of colSpan=2, so we will keep this pattern.  Each `rowSpan` is 16 pixels high, so we will use the value of 24 to make our cards equal the same high to look uniform on the screen.    
 
 ```  
 {
