@@ -2,10 +2,37 @@ Welcome to the intelligence-suite-user-interface wiki! The intention of this wik
 
 # Overview
 
-A dashboard is a page that displays a variety of information and UI components, which we refer to as widgets, to users. There are several different types of _widgets_ that display information in various forms such as a data table, chart widget, and so on. These dashboards will present in the UI as tabs. For example, in the screenshot below, you will see several different dashboards: Overview, Supply, Inventory and Shipments. They are based on _layout templates_ that can be created or modified via API calls. You can customize the layout template’s definition in order to specify what the user sees when they access the dashboard. 
+Data is visualized to users in cards. There are several different types of cards that display information in various forms such as a table, chart, and so on. Cards can be created using the Card Builder (LINK). In the screenshot below, a bar chart card (“Past due order line value by supplier”), a grid details card (“Shipments in transit” and “Supply order lines due for receipt today”), and data table cards (“Supply inventory with excess stock”, “Supply inventory approaching out of stock”) are shown.  
+Cards are grouped and arranged in layout templates which then appear in the application as dashboard tabs or as detail pages within the data explorer or work queue details. Layout templates can be designed to display as a dashboard tab using the Dashboard builder. 
 
-For a dashboard, once the user accesses the tab for the first time, a personal user _layout_ is created based on the layout template. This layout holds information such as where the widgets are placed on the page. When creating a detail page or any other page that does not show up as a tab, no user layout is created. Instead, there will just be a layout template. For a more in depth explanation on the concepts involved, please visit this wiki page on [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts). 
+In addition to the functionality surfaced in builders, advanced capabilities are available to developers through the WMS APIs.For a more in depth explanation on the concepts involved, please visit this wiki page on Terminology and Concepts.
+
 ![Overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/home1.png)
+
+# Builder content
+* [Card builder](Card-builder)
+* [Dashboard builder](Dashboard-builder)
+
+# Data explorer content
+* [Data explorer overview](Data-explorer)
+* [Data explorer extensibility](Data-explorer-extensibility)
+* [Data explorer queries](Queries%3A-Data-explorer)
+
+# Work queues content
+* [Overriding work queue widgets for Standard Work Queues](Overriding-Work-Queue-Widgets-for-Standard-Work-Queues)
+* [Overriding work queue widgets for Lightweight Work Queues](Overriding-Work-Queue-Widgets-for-Lightweight-Work-Queues)
+* [Work queues queries](Queries%3A-Work-queues)
+
+# Understanding
+* [Customizing widgets](Customizing-widgets)
+* [Layout optional features](Layout-optional-features)
+* [Terminology and Concepts](Terminology-and-Concepts)
+* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
+* [User management](User-management)
+* [Widget Definition Properties](Widget-Definition-Properties)
+* [Widget and Layout States](Widget-and-Layout-States)
+* [Widget Management API](Widget-Management-API)
+* [Widget Types](Widget-Types)
 
 # Tutorial content
 * [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
@@ -31,30 +58,6 @@ For a dashboard, once the user accesses the tab for the first time, a personal u
 * [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
 * [UI Tutorial: Export table widget data as CSV file](UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
 * [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
-
-# Builder content
-* [Card builder](Card-builder)
-* [Dashboard builder](Dashboard-builder)
-
-# Data explorer content
-* [Data explorer extensibility](Data-explorer-extensibility)
-* [Data explorer queries](Queries%3A-Data-explorer)
-
-# Work queues content
-* [Overriding work queue widgets for Standard Work Queues](Overriding-Work-Queue-Widgets-for-Standard-Work-Queues)
-* [Overriding work queue widgets for Lightweight Work Queues](Overriding-Work-Queue-Widgets-for-Lightweight-Work-Queues)
-* [Work queues queries](Queries%3A-Work-queues)
-
-# UIHub and WMS documentation
-* [Customizing widgets](Customizing-widgets)
-* [Layout optional features](Layout-optional-features)
-* [Terminology and Concepts](Terminology-and-Concepts)
-* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
-* [User management](User-management)
-* [Widget Definition Properties](Widget-Definition-Properties)
-* [Widget and Layout States](Widget-and-Layout-States)
-* [Widget Management API](Widget-Management-API)
-* [Widget Types](Widget-Types)
 
 # Related Topics
 
