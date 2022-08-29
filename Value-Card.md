@@ -1,8 +1,8 @@
 # Overview
-1. [What is a Value Card?](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder#what-is-a-value-card?)
-1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder#my-dashboards---create-new-dashboard)
-1. [Samples - create value card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder#samples---create-dashboard-from-sample)
-1. [Value card properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder#samples---create-dashboard-from-sample)
+1. [What is a Value Card?](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#what-is-a-value-card?)
+1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#my-cards---create-new-card)
+1. [Samples - create value card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#samples---create-value-card-from-sample)
+1. [Required value card properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#Required-Value-card-properties)
 
 # What is a Value Card?
 
