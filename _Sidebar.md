@@ -18,7 +18,7 @@
   * [UI Tutorial: Add links to Ids](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Add-links-to-Ids)
   * [UI Tutorial: Custom UI Data Templates](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Custom-UI-Data-Templates)
   * [UI Tutorial: Customizing value format within a widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Customizing-value-format-within-widget)
-  * [UI Tutorial: How to center map widget on a different location](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-center-map-widget-on-a-different-location)
+  * [UI Tutorial: How to center map card on a different location](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-center-map-card-on-a-different-location)
   * [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page)
   * [UI Tutorial: How to remove a card from a page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-remove-a-card-from-a-page)
   * [UI Tutorial: How to use transformations within a widget definition to customize a card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
