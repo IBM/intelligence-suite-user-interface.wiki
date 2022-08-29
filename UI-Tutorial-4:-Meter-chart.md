@@ -1,5 +1,3 @@
-This page will walk through a customization example using SCIS production to create a **meter widget**.   It builds based on [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).
-
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
