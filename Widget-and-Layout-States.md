@@ -1,7 +1,7 @@
 ![Layout empty state](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_widgetLayoutStates1.png)
 
 
-Currently 2 different types of states are supported, layout states and widget states. The states follow the guidelines outlined in https://carbondesignsystem.com/patterns/empty-states-pattern/
+Currently 2 different types of states are supported, layout states and card states. The states follow the guidelines outlined in https://carbondesignsystem.com/patterns/empty-states-pattern/
 
 ### State Options
 
@@ -16,15 +16,15 @@ See https://carbondesignsystem.com/patterns/empty-states-pattern/#anatomy
 
 ### Implementing states
 
-States can be implemented on a widget or layout by specifying the state properties as part of the widgets `devConfigurations` for a widget or `properties` for a layout following the pattern of
+States can be implemented on a card or layout by specifying the state properties as part of the widgets `devConfigurations` for a card or `properties` for a layout following the pattern of
 ```
 state.[state type].[state option]
 ```
-with `"metaInformation": "widgetOption"` for widgets and `"metaInformation": "layoutOption"` for layouts. State options can be seen below.
+with `"metaInformation": "widgetOption"` for cards and `"metaInformation": "layoutOption"` for layouts. State options can be seen below.
 
 
 ### Empty State Example
-For example, following widget empty state would have this configuration
+For example, the following card empty state would have this configuration
 ![Widget empty state](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_widgetLayoutStates2.png)
 
 
@@ -48,7 +48,7 @@ For example, following widget empty state would have this configuration
 ```
 
 ### Error State Example
-Similarly, for a widget error state we could do the following:
+Similarly, for a card error state we could do the following:
 ```
     {
       "name": "state.error.title",
@@ -68,14 +68,14 @@ Similarly, for a widget error state we could do the following:
 ```
 
 
-# Widget States
+# Card States
 
-Each widget implements its own mechanism for displaying the corresponding states. There is no standard mechanism that all widgets follow in order to determine when to display each corresponding state, since the method by which this would happen is different for each widget.
+Each card implements its own mechanism for displaying the corresponding states. There is no standard mechanism that all widgets follow in order to determine when to display each corresponding state, since the method by which this would happen is different for each card.
 
 ### Supported states
 | State | Description |
 |-------|-------------|
-| empty | when a widget has no data |
+| empty | when a card has no data |
 | error | when a failure has occurred |
 
 
@@ -87,7 +87,7 @@ Layout states are configured based on the state set in the `dashboardContext` st
 ### Supported states
 | State | Description |
 |-------|-------------|
-| empty | when a widget has no data |
+| empty | when a card has no data |
 | error | when a failure has occurred |
 | configure | when a layout needs additional actions to be performed, ie. apply a filter |
 
@@ -96,8 +96,8 @@ Layout states are configured based on the state set in the `dashboardContext` st
 The empty state for a layout is currently uses the `totalCount` returned from all widgets in the layout to determine when to enable the state. Since it is not enforced that all widgets _must_ return the `totalCount` as part of their transformation, it is possible to have a scenario where in a layout we have:
 
 
-- Widget A which returns totalCount of 0
-- Widget B which has results, but does not include totalCount as part of the transformation
+- Card A which returns totalCount of 0
+- Card B which has results, but does not include totalCount as part of the transformation
 
 
 Where we will show the empty state since all widgets that have totalCount included as part of the transformation is 0.
