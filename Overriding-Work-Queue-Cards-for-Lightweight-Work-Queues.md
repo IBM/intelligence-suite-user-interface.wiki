@@ -1,12 +1,12 @@
 # Overview
 
 1. [Use case](#use-case-lightweight-work-queue)
-1. [Work items tabs page widgets with overrides](#work-items-tabs-page-widgets-with-overrides)
-1. [Work item resolutions page widgets with overrides](#work-item-resolutions-page-widgets-with-overrides)
+1. [Work items tabs page cards with overrides](#work-items-tabs-page-cards-with-overrides)
+1. [Work item resolutions page cards with overrides](#work-item-resolutions-page-cards-with-overrides)
 
 # Use case: Lightweight work queue
 
-In this case, a "lightweight" work queue refers to a work queue that is *not* based on a business object (i.e. "Inventory", "Shipment", etc.). A lightweight work queue will always have work items associated to every row of the table on the tabs page. The information needed for the work item lives within the additionalInfo field. For this type of work queue, if we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. For more information on subscription overrides in general, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets#override-method).
+In this case, a "lightweight" work queue refers to a work queue that is *not* based on a business object (i.e. "Inventory", "Shipment", etc.). A lightweight work queue will always have work items associated to every row of the table on the tabs page. The information needed for the work item lives within the additionalInfo field. For this type of work queue, if we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. For more information on subscription overrides in general, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards#override-method).
 
 To start with, we need to know what our work queue definition looks like for this work queue. For our example, let's say our work queue definition (details can be fetched with this infohub query) is:
 
@@ -117,7 +117,7 @@ variables:
 ```
 
 
-which means that the shelfLifeRisk work queue has an override for the property `columns[0].cell.label` on this widget definition. 
+which means that the shelfLifeRisk work queue has an override for the property `columns[0].cell.label` on this card's widget definition. 
 
 
 The following diagram shows the order in which overrides are applied. The subscription overrides from all-tenants are automatically included for specific tenants. However, since tenant-specific overrides take precedence, if there are any properties with the same name, then the tenant-specific value will be used. 
@@ -128,7 +128,7 @@ The following diagram shows the order in which overrides are applied. The subscr
 ***
 
 
-# Work items tabs page widgets with overrides
+# Work items tabs page cards with overrides
 
 For example, some work queues may not have an associated business object, just work items, so we need to make changes in order to work with our generalized work queues layout templates (`OPEN_WORK_ITEMS_LAYOUT_TEMPLATE` for the open tab on the tabs page, `CLOSED_WORK_ITEMS_LAYOUT_TEMPLATE` for the closed tab,  and `WORK_ITEM_DETAILS_LAYOUT_TEMPLATE` for the resolutions page). 
 
@@ -137,7 +137,7 @@ For example, some work queues may not have an associated business object, just w
 The widget definition for the open tab is `OPEN_WORK_QUEUE_ITEMS_V2` so a subscription for `OPEN_WORK_QUEUE_ITEMS_subscription.json` is needed for our tenantId. 
 
 
-**STEP 1: CREATE TENANT-SPECIFIC SUBSCRIPTION FOR WIDGET IF NONE ALREADY EXISTS**
+**STEP 1: CREATE TENANT-SPECIFIC SUBSCRIPTION FOR CARD IF NONE ALREADY EXISTS**
 
 TO GET ALL SUBSCRIPTIONS: `GET {{API_URL}}/api/v1/wms/subscriptions?tenantId=<MY_TENANT_ID>`
 
@@ -320,20 +320,20 @@ These changes will need to be made for each tab's widget definition's subscripti
 * Open - OPEN_WORK_QUEUE_ITEMS_V2
 * Closed - CLOSED_WORK_QUEUE_ITEMS_V2
 
-If you ever need to confirm, simply look at the url to grab the layout template id. Look up the template with a GET request to `/api/v1/wms/layout_templates/<layout_template_id>`. Under widgets, you can see the widgetDefinitionId of each widget on the page. 
+If you ever need to confirm, simply look at the url to grab the layout template id. Look up the template with a GET request to `/api/v1/wms/layout_templates/<layout_template_id>`. Under widgets, you can see the widgetDefinitionId of each card on the page. 
 
 
 ***
 
-# Work item resolutions page widgets with overrides
+# Work item resolutions page cards with overrides
 
 ## Overriding the work item resolutions page
 
 Now that we have overwritten the closed tab and it links to the resolutions page, we can navigate there and see that there are some issues with this work queue since it is missing business object information. We can fix these with more subscription overrides. 
 
-**RESOLUTIONS PROCESSOR WIDGET (WORK_ITEM_RESOLUTIONS_PROCESSOR)**
+**RESOLUTIONS PROCESSOR CARD (WORK_ITEM_RESOLUTIONS_PROCESSOR)**
 
-We should always start on resolution page by overriding some attributes of the PROCESSOR widget. This widget makes the call to WorkItem and gets the attributes we need to show. The query is the same as shelf life risk's because we're getting a work item. We also set the same header type and title as shelf life risk. Note that for the transformation, we are setting attributes in camel case (like "productId") because we will not be sorting on these attributes on this page. Also, the header widget that we will fix next expects all attributes in this case. 
+We should always start on resolution page by overriding some attributes of the PROCESSOR card. This card makes the call to WorkItem and gets the attributes we need to show. The query is the same as shelf life risk's because we're getting a work item. We also set the same header type and title as shelf life risk. Note that for the transformation, we are setting attributes in camel case (like "productId") because we will not be sorting on these attributes on this page. Also, the header card that we will fix next expects all attributes in this case. 
 
 
 <details>
@@ -350,15 +350,15 @@ We should always start on resolution page by overriding some attributes of the P
 
 </details>
 
-note: Overriding header.type and header.title for resolutions processor widget is no longer needed so it's been removed from this wiki.
+note: Overriding header.type and header.title for resolutions processor card is no longer needed so it's been removed from this wiki.
 
 
-**HEADER WIDGET (WORK_ITEM_HEADER)**
+**HEADER CARD (WORK_ITEM_HEADER)**
 
-Now that that's done we can fix the header widget. We can see the labels but not the values. The header widget's widget definition id is WORK_ITEM_HEADER. For the generalized work item header, we are getting defaultFieldsForSelect dynamically based on the business object type. Because of this, we need to specify it in the subscription override.
+Now that that's done we can fix the header card. We can see the labels but not the values. The header card's widget definition id is WORK_ITEM_HEADER. For the generalized work item header, we are getting defaultFieldsForSelect dynamically based on the business object type. Because of this, we need to specify it in the subscription override.
 
 
-The only thing we need to change here is to specify our defaultFieldsForSelect, making sure they match up with the transformation. As mentioned in the previous step, the attributes we are displaying (like Event Count) need to be in camelcase for the header widget (eventCount)
+The only thing we need to change here is to specify our defaultFieldsForSelect, making sure they match up with the transformation. As mentioned in the previous step, the attributes we are displaying (like Event Count) need to be in camelcase for the header card (eventCount)
 
 ```
 
@@ -370,9 +370,9 @@ The only thing we need to change here is to specify our defaultFieldsForSelect, 
 ```
 
 
-**NOTES WIDGET (WORK_ITEM_DETAILS_NOTES)** 
+**NOTES CARD (WORK_ITEM_DETAILS_NOTES)** 
 
-For the notes widget, the subheader is usually derived from the business object type, so we need the same override that we have for shelf life risk. However, we will make a small adjustment to match our transformation (productId instead of just product). The rest can be the same as shelfLifeRisk.
+For the notes card, the subheader is usually derived from the business object type, so we need the same override that we have for shelf life risk. However, we will make a small adjustment to match our transformation (productId instead of just product). The rest can be the same as shelfLifeRisk.
 
 <details>
 
@@ -394,9 +394,9 @@ For the notes widget, the subheader is usually derived from the business object 
 </details>
 
 
-**ADDITIONAL DETAILS IFRAME WIDGET (WORK_ITEM_ADDITIONAL_DETAILS_IFRAME)**
+**ADDITIONAL DETAILS IFRAME CARD (WORK_ITEM_ADDITIONAL_DETAILS_IFRAME)**
 
-For the additional details widget, we need to make similar changes to the iframe path and queryparams since the generalized widget creates the path and params based off of businessObject. We change the iframe path to whatever layout template we want to show. The query params may also change depending on what that layout template expects. In this example, we set the query params to each of the attributes from additional info. 
+For the additional details widget, we need to make similar changes to the iframe path and queryparams since the generalized card creates the path and params based off of businessObject. We change the iframe path to whatever layout template we want to show. The query params may also change depending on what that layout template expects. In this example, we set the query params to each of the attributes from additional info. 
 
 
 
@@ -419,9 +419,9 @@ For the additional details widget, we need to make similar changes to the iframe
 
 </details>
 
-**RESOLUTIONS WIDGET (WORK_ITEM_RESOLUTION)** 
+**RESOLUTIONS CARD (WORK_ITEM_RESOLUTION)** 
 
-The resolution widget grabs header information from the businessObject and includes the businessObject in its iframe queryParams. For BTS work queues, we will remove businessObject from the query params and fix the header titile to show the attribute we want (in this case, we'll show productId). 
+The resolution card grabs header information from the businessObject and includes the businessObject in its iframe queryParams. For BTS work queues, we will remove businessObject from the query params and fix the header titile to show the attribute we want (in this case, we'll show productId). 
 
 
 <details>
@@ -448,13 +448,13 @@ The resolution widget grabs header information from the businessObject and inclu
 </details>
 
 
-**DISABLING ANY UNNECESSARY WIDGETS** 
+**DISABLING ANY UNNECESSARY CARDS** 
 
 research widget, activity log, business object processor
 (WORK_ITEM_RESEARCH, WORK_ITEM_ACTIVITY_LOG, WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR)
 
 
-For all widgets that we do not want to show on this page, we need to make the same change we made for shelfLifeRisk and set enabled to false. 
+For all cards that we do not want to show on this page, we need to make the same change we made for shelfLifeRisk and set enabled to false. 
 
 ```
 
