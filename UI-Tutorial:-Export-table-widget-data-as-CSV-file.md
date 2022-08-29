@@ -1,4 +1,4 @@
-### Summary
+### Overview
 
 An export feature can be enabled on a table widget to generate a CSV file with the widget's current data. 
 
