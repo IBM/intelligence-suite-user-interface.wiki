@@ -45,5 +45,5 @@
 
 #### [Work queues](https://github.com/IBM/intelligence-suite/wiki/Extending-and-creating-custom-work-queues)
   * [Overriding work queue cards for standard work queues](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Cards-for-Standard-Work-Queues)
-  * [Overriding work queue widgets for lightweight work queues](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Widgets-for-Lightweight-Work-Queues)
+  * [Overriding work queue cards for lightweight work queues](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
   * [Work queues queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Queries%3A-Work-queues)
