@@ -22,7 +22,7 @@
   * [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page)
   * [UI Tutorial: How to remove a card from a page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-remove-a-card-from-a-page)
   * [UI Tutorial: How to use transformations within a widget definition to customize a card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
-  * [UI Tutorial: Time Phased Table Widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Time-Phased-Table-Widget)
+  * [UI Tutorial: Time Phased Table Card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Time-Phased-Table-Card)
   * [UI Tutorial: Using alternate data sources in a widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
   * [UI Tutorial: Working with date and time information](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Working-with-Date-and-Time-Information)
   * [UI Tutorial: Export table widget data as CSV file](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
