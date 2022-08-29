@@ -258,7 +258,37 @@ Because this is the only card within that accordion section, disabling the resea
 
 ### Use case: Changing the layout template shown under "Additional Details"
 
-For more information, see [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution Page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page). 
+The layout template rendered under the "Additional Details" section of the Work Item Resolution page is by default the detail page of the associated business object of that work queue. For example, a work queue of type Inventory would render the Inventory detail page there. To change this to a different page, the following steps can be done:
+
+1. Get layout template id of page to be shown there
+2. Override the WORK_ITEM_ADDITIONAL_DETAILS_IFRAME widget property for your tenant id with the iframe path being the layout template id and the iframe query params being whatever params the layout template may need. 
+
+
+# Example
+
+For a tenant id, the additional details iframe will load the SEVERE_WEATHER_DETAILS_LAYOUT_TEMPLATE instead of the default one for the business object. 
+
+```
+
+POST {{API_URL}}/api/v1/wms/subscriptions/subscribe
+
+{
+    "tenantId": "<TENANT_ID>",
+    "widgetDefinitionId": "WORK_ITEM_ADDITIONAL_DETAILS_IFRAME",
+    "state": "ACTIVE",
+    "subscriptionConfig": [
+        {
+            "name": "emergencyMaterialPlanning.iframe.path",
+            "value": "/template/SEVERE_WEATHER_DETAILS_LAYOUT_TEMPLATE"
+        },
+        {
+            "name": "emergencyMaterialPlanning.iframe.queryParams",
+            "value": "weatherId={{ businessObjectId }}&disabledLayoutFeatures=ivAssistantEnabled,timestampEnabled"
+        }
+    ]
+}
+
+```
 
 ### Use case: Changing the labels on the work item header card
 
