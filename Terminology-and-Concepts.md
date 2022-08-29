@@ -1,7 +1,7 @@
 # Overview
 1. [Layout template](#Layout-template)
 1. [Layout](#Layout)
-1. [Widget](#Widget)
+1. [Card/Widget](#Widget)
 1. [Subscription](#Subscription)
 1. [Entitlement](#Entitlement)
 1. [Widget Management Server](#Widget-Management-Server)
@@ -29,7 +29,7 @@ To begin development, it is important to know that each page is based off of a l
 
 
 <details>
-<summary> Example configuration of the Inventory tab with 1 widget </summary>
+<summary> Example configuration of the Inventory tab with one card </summary>
 
 ```
 {
@@ -253,11 +253,11 @@ All other layout template types such as "View_All_Layout" will not show up as ta
 
 # Layout
 
-A layout refers to the user-specific configurations of a page based off of a layout template. For example, on the Dashboards left navigation tab, each tab is a user layout ("Overview", "Inventory", etc.) so that, if a user moves the widgets there around, they will see that specific widget placement persisted for themselves alone. 
+A layout refers to the user-specific configurations of a page based off of a layout template. For example, on the Dashboards left navigation tab, each tab is a user layout ("Overview", "Inventory", etc.) so that, if a user moves the widgets there around, they will see that specific card placement persisted for themselves alone. 
 
 # Widget
 
-Each page is made up of one or more widgets. These widgets display information to the user in a variety of different formats. Each widget is based off of a widget definition config file, which outlines what the properties of a widget are. The main properties of a widget definition are:
+Each page is made up of one or more cards, which are referred to on the backend as a "widget". These cards display information to the user in a variety of different formats. Each card is based off of a widget definition config file, which outlines what the properties of a card are. The main properties of a widget definition are:
 
 1. offeringId the widget definition is under (_offeringId_)
 1. widget definition id of this widget (_id_)
@@ -278,9 +278,9 @@ Each page is made up of one or more widgets. These widgets display information t
 1. type of widget (userConfigurations - _chartType_)
 1. any adminConfigurations, not currently being used (_adminConfigurations_)
 
-The type of devConfigurations for a widget depends on its chartType. For more information on widget display properties, see [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties).
+The type of devConfigurations for a card depends on its chartType. For more information on card display properties, see [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties).
 
-An example widget definition for the widget INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
+An example widget definition for the table card INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
 
 <details>
 
@@ -972,7 +972,7 @@ A subscription is the concept that ties widget definitions to a specific tenantI
 1. what tenantId is subscribing to the widget definition (_tenantId_)
 1. what overrides, if any, we want to apply to this widget definition for our tenantId (_subscriptionConfig_)
 
-An example subscription file for the widget INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
+An example subscription file for the table card INVENTORY_APPROACHING_OOS_VIEW_ALL is as follows:
 
 ```
 {
