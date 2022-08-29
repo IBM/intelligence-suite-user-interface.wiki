@@ -24,9 +24,9 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Work queues queries](Queries%3A-Work-queues)
 
 # Walkthrough: Creating cards through Builders
+* [Value card](Value-card)
 * [Metric](UI-Tutorial-7%3A-Metric-widget)
 * [Table](UI-Tutorial-8%3A-List-widget)
-* [Value card]
 * [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
 
 # Walkthrough: Creating cards through API
