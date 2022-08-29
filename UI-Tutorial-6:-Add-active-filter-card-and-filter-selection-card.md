@@ -1,4 +1,4 @@
-This page will walk through a customization example using SCIS to **add a new filter** to our custom dashboard.   An **active** filters widget and a **filter** widget will both be added to the dashboard and we will configure 1 card to observe filter changes.  
+This page will walk through a customization example using SCIS to **add a new filter** to our custom dashboard. An **active** filters card and a **filter** card will both be added to the dashboard and we will configure 1 card to observe filter changes.  
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
@@ -8,7 +8,7 @@ This page will walk through a customization example using SCIS to **add a new fi
 * [jsontostring.com](https://jsontostring.com/)
 
 # Goal 
-To add new filters to a dashboard and have our existing cards subscribe to filter changes.  We are going to remove the existing widget filters from our dashboard and create a new filter cards.  We will describe updating the donut card to use the new filters.  
+To add new filters to a dashboard and have our existing cards subscribe to filter changes.  We are going to remove the existing filter cards from our dashboard and create new filter cards.  We will describe updating the donut card to use the new filters.  
 
 ![Add new filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addNewFilter1.png)
 
@@ -19,11 +19,11 @@ To add new filters to a dashboard and have our existing cards subscribe to filte
 
 # Steps  
 1. Gather data
-2. Create a new active filter widget (CUSTOM_DASHBOARD_ACTIVE_FILTERS)
-3. Create a new filter widget (CUSTOM_DASHBOARD_FILTER)
+2. Create a new active filter card (CUSTOM_DASHBOARD_ACTIVE_FILTERS)
+3. Create a new filter card (CUSTOM_DASHBOARD_FILTER)
 4. Create 2 widget definition subscriptions
 5. Update our Custom Layout Template  
-6. Update the donut widget   
+6. Update the donut chart card   
 7. Delete existing user layouts and test  
 
 ## Note:  
@@ -77,9 +77,9 @@ curl --location --request GET 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 
 
 
-## Step 2: Create a new active filter widget (CUSTOM_DASHBOARD_ACTIVE_FILTERS)
+## Step 2: Create a new active filter card (CUSTOM_DASHBOARD_ACTIVE_FILTERS)
 
-The active filter is simply a storage bucket that displays all selected filters for the tab.  This widget is super simple.  We are going to call our dashboard scope `custom`.  The data scope and state subscriptions are important because this is the location in memory when these filters are applied.  All widgets on the tab listen to state subscription events when fired.  
+The active filter is simply a storage bucket that displays all selected filters for the tab.  This card is super simple.  We are going to call our dashboard scope `custom`.  The data scope and state subscriptions are important because this is the location in memory when these filters are applied.  All cards on the tab listen to state subscription events when fired.  
 
 <details>
   <summary>POST Active Filter Widget Definition</summary>    
@@ -140,13 +140,13 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 </details>  
 
-## Step 3: Create a new filter widget (CUSTOM_DASHBOARD_FILTER)
-First we will start with a visual of the filter widget.   
+## Step 3: Create a new filter selection card (CUSTOM_DASHBOARD_FILTER)
+First we will start with a visual of the filter selection widget.   
 
 ![Add new filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addNewFilter2.png)
 
 
-This filter widget is a little more difficult to write because for each category in the widget, there is an underlying query.  The queries are simple, but there are several.  When text is typed into the search filter, 1 query for each category is executed.  For our dashboard, several of these categories do not make sense, so we will remove some filters.  Then we will add a new filter.  In this case, inventory managers are used to finding inventory locations by city and our existing filters do not support that.  In our example we:  
+This filter selection card is a little more difficult to write because for each category in the widget, there is an underlying query.  The queries are simple, but there are several.  When text is typed into the search filter, 1 query for each category is executed.  For our dashboard, several of these categories do not make sense, so we will remove some filters.  Then we will add a new filter.  In this case, inventory managers are used to finding inventory locations by city and our existing filters do not support that.  In our example we:  
 
 1. Remove all queries we do not need
 2. We add a new query called `LocationByCity`  
@@ -408,7 +408,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 ## Step 5: Update the custom layout template  
 
-We will now update the Custom template that we created in earlier tutorials with the new filter and active filter widgets.  Delete the template and post a new one.  
+We will now update the Custom template that we created in earlier tutorials with the new filter and active filter cards.  Delete the template and post a new one.  
 
 <details>
   <summary>POST Update Layout Template</summary>    
@@ -613,8 +613,8 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 </details>  
 
-## Step 6: Update the donut widget   
-In this step we will simply update the donut widget to listen and query by the new filter.  We need to do 3 things:
+## Step 6: Update the donut chart card   
+In this step we will simply update the donut chart card to listen and query by the new filter.  We need to do 3 things:
 1. Change the applied filters listener from `inventory.appliedFilters` to `custom.appliedFilters`.  All our query filters should change as well.  
 2. Add a new `queries[0].variables.locationCityFilter` property to filter inventory by locaiton cities.  
 3. Update the graph query to accept the filter.  
