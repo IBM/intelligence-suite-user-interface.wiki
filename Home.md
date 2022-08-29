@@ -29,7 +29,6 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
 
 # Walkthrough: Creating cards through API
-* [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
 * [UI Tutorial 2: Donut chart](UI-Tutorial-2%3A-Donut-chart)
 * [UI Tutorial 3: Bar chart](UI-Tutorial-3%3A-Bar-chart)
 * [UI Tutorial 4: Meter chart](UI-Tutorial-4%3A-Meter-chart)
