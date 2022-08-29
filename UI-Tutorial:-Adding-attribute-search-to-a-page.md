@@ -1,6 +1,6 @@
-Let's say that you have a list widget and you'd like to create a search bar in order to filter through a specific attribute. In this case, the search will be used to find EXACT matches with the data you've uploaded. 
+Let's say that you have a table card and you'd like to create a search bar in order to filter through a specific attribute. In this case, the search will be used to find EXACT matches with the data you've uploaded. 
 
-By now, you should know how to add widgets to a layout and update widgets through our public endpoints.
+By now, you should know how to add cards to a layout and update cards through our public endpoints.
 
 ### Here are your next steps:
 1. Create a generic UIhub combo search box.
@@ -13,7 +13,7 @@ Luckily, UIhub makes this easy once you've gone through the steps.
 
 ## Step 1: combo search box
 
-As a general rule, it's safe to use existing widgets as a base for new ones - and from there we will tweak the definition for our purposes. For this tutorial, I grabbed the base combo search widget from `GET https://api.ibm.com/supplychainui/run/na/api/v1/wms/widget_definitions/COMBO_BOX_SEARCH`
+As a general rule, it's safe to use existing cards as a base for new ones - and from there we will tweak the definition for our purposes. For this tutorial, I grabbed the base combo search widget from `GET https://api.ibm.com/supplychainui/run/na/api/v1/wms/widget_definitions/COMBO_BOX_SEARCH`
 
 Be sure to change the ID of the widget definition, and create a new subscription as usual. 
 
