@@ -23,20 +23,9 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Overriding work queue cards for Lightweight Work Queues](Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
 * [Work queues queries](Queries%3A-Work-queues)
 
-# Overall Understanding
-* [Customizing widgets](Customizing-cards)
-* [Layout optional features](Layout-optional-features)
-* [Terminology and Concepts](Terminology-and-Concepts)
-* [Widget Definition Properties](Widget-Definition-Properties)
-* [Card and Layout States](Card-and-Layout-States)
-* [Widget Management API](Widget-Management-API)
-* [Card Types](Card-Types)
-* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
-* [User management](User-management)
-
 # Walkthrough: Creating cards through Builders
-* [UI Tutorial 7: Metric widget](UI-Tutorial-7%3A-Metric-widget)
-* [UI Tutorial 8: List widget](UI-Tutorial-8%3A-List-widget)
+* [Metric](UI-Tutorial-7%3A-Metric-widget)
+* [Table](UI-Tutorial-8%3A-List-widget)
 * [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
 
 # Walkthrough: Creating cards through API
@@ -48,6 +37,18 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial 6: Add new filters](UI-Tutorial-6%3A-Add-new-filters)
 * [UI Tutorial 9: Modify detail page](UI-Tutorial-9%3A-Modify-detail-page)
 * [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
+
+
+# Overall Understanding
+* [Customizing widgets](Customizing-cards)
+* [Layout optional features](Layout-optional-features)
+* [Terminology and Concepts](Terminology-and-Concepts)
+* [Widget Definition Properties](Widget-Definition-Properties)
+* [Card and Layout States](Card-and-Layout-States)
+* [Widget Management API](Widget-Management-API)
+* [Card Types](Card-Types)
+* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
+* [User management](User-management)
 
 # Advanced Tutorials
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
