@@ -1,4 +1,4 @@
-This tutorial will walk through a customization example using SCIS production to add 2 widgets and **understand events**.  An **event** is some action and bit of data thrown up in the air.  All widgets on the screen see the event and can act on it. In this tutorial, we will make the table clickable.  And when a row is clicked, we will have 2 other widgets that respond to the event and refresh their data.  
+This tutorial will walk through a customization example using SCIS production to add two cards and **understand events**.  An **event** is some action and bit of data thrown up in the air.  All cards on the screen see the event and can act on it. In this tutorial, we will make the table clickable.  And when a row is clicked, we will have two other cards that respond to the event and refresh their data.  
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
@@ -8,7 +8,7 @@ This tutorial will walk through a customization example using SCIS production to
 * [jsontostring.com](https://jsontostring.com/)
 
 # Goal 
-To make the Inventory unit table clickable and load 2 other widgets based on the data row you selected.   
+To make the Inventory unit table clickable and load two other cards based on the data row you selected.   
 ![Modify detail page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_modifyDetail1.png)
 
 # Prerequisite  
@@ -17,9 +17,9 @@ To make the Inventory unit table clickable and load 2 other widgets based on the
 3. Gather your instance clientId and orgId.  Your administrator should have this information.
 
 # Steps 
-1. Update the existing widget
-2. Add a location details widget 
-3. Add a inventory details widget
+1. Update the existing card
+2. Add a location details table card
+3. Add a inventory details card
 4. Add widget subscriptions
 5. Update the view all template
 6. Test
@@ -28,16 +28,16 @@ To make the Inventory unit table clickable and load 2 other widgets based on the
 ## Note:  
 In the following examples, you need to make suitable replacements for the following: `<INSERT_YOUR_ORG_ID_HERE>`, `<INSERT_YOUR_TENANT_ID_HERE>`, `<redacted>`
 
-## Step 1: Update the existing widget  
+## Step 1: Update the existing card  
 
-In [tutorial 8](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-8) we create the widget definition `CUSTOM_DASHBOARD_INVENTORY_TABLE_VIEW_ALL`.  In this tutorial we will update the widget in the following ways: 
+In [tutorial 8](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-8) we create the widget definition `CUSTOM_DASHBOARD_INVENTORY_TABLE_VIEW_ALL`.  In this tutorial we will update the card in the following ways: 
 * We make it unmovable
 * We will auto resize to the inner content
 * We will make the rows selectable 
 * We will automatically select the first row on load 
 * We will fire an event when a row is clicked 
 
-To make the widget not movable, we remove the definition property: 
+To make the card immoveable, we remove the definition property: 
 ```  
 {
 	"name": "draggable",
@@ -94,7 +94,7 @@ To auto select the first row of the table, we add the definition:
 }
 ```   
 
-To fire an event when a row is clicked we simply create the namespace `inventoryPositionListRow.row` and create a state scope for the `rowClicked` event.  A stateScope will essentially emit an event to the web browser for all other widgets to listen to.  And the whole rows data object is stored at `inventoryPositionListRow.row`.  
+To fire an event when a row is clicked we simply create the namespace `inventoryPositionListRow.row` and create a state scope for the `rowClicked` event.  A stateScope will essentially emit an event to the web browser for all other cards to listen to.  And the whole rows data object is stored at `inventoryPositionListRow.row`.  
 
 ```  
 {
@@ -450,9 +450,9 @@ curl --location --request PUT 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 
 </details> 
 
-## Step 2: Add a location details widget 
+## Step 2: Add a location details table card
 
-This widget is super simple. It will query a location object based on the selected row in the previous query.  The trick here is that the widget needs to listen to an event.  To do this we simply add the following lines:
+This cad is super simple. It will query a location object based on the selected row in the previous query.  The trick here is that the card needs to listen to an event.  To do this we simply add the following lines:
 ```  
 {
 	"name": "inventoryPositionListRow.row",
@@ -461,7 +461,7 @@ This widget is super simple. It will query a location object based on the select
 }
 ```   
 
-Now this widget waits for the data to change in the namespace `inventoryPositionListRow.row`.  When this data is changed, the widget needs to fire its query to load data about a location.  This widget will not issue the exact same query, so we need to fetch the data object (the selected row) at location `inventoryPositionListRow.row` in memory and fetch the `location.id`.  We use the following property to read the new location id from the event memory and set a new parameter on our query.  Changing the query will cause a new query to fire.  
+Now this card waits for the data to change in the namespace `inventoryPositionListRow.row`.  When this data is changed, the card needs to fire its query to load data about a location.  This card will not issue the exact same query, so we need to fetch the data object (the selected row) at location `inventoryPositionListRow.row` in memory and fetch the `location.id`.  We use the following property to read the new location id from the event memory and set a new parameter on our query.  Changing the query will cause a new query to fire.  
 
 ```  
 {
@@ -626,10 +626,10 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 </details> 
 
 
-## Step 3: Add a inventory details widget  
-This widget is almost a copy of the previous.  Adding 2 widget listeners simply shows that multiple listeners can act on the same event.  This widget listens to the same event at `inventoryPositionListRow.row`, but queries for an inventory object instead of a location object.  As an alternative, we could have had 1 widget make 2 queries.  As long as the state of a widget query `infohub.variable.dynamic` changes, the query will fire.  
+## Step 3: Add a inventory details table card 
+This card is almost a copy of the previous.  Adding two card listeners simply shows that multiple listeners can act on the same event.  This card listens to the same event at `inventoryPositionListRow.row`, but queries for an inventory object instead of a location object.  As an alternative, we could have had one card make two queries.  As long as the state of a card query `infohub.variable.dynamic` changes, the query will fire.  
 
-Additionally we made these 2 widgets moveable by setting:  
+Additionally we made these 2 cards moveable by setting:  
 ```  
 {
 	"name": "draggable",
@@ -764,7 +764,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 ## Step 4: Add widget subscriptions  
 
-Now we simply add 2 subscriptions for our 2 new widgets.  
+Now we simply add 2 subscriptions for our 2 new cards.  
 
 ```  
 curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/wms/subscriptions/subscribe' \
@@ -794,7 +794,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 ## Step 5: Update the view all template
 
-We will update the template to include the 2 new widgets and resize them to fit side by side.  First delete the View All template before inserting the new one.   
+We will update the template to include the two new cards and resize them to fit side by side.  First delete the View All template before inserting the new one.   
 
 ```  
 curl --location --request DELETE 'https://api.ibm.com/supplychainui/run/na/api/v1/wms/layout_templates/CUSTOM_DASHBOARD_INVENTORY_VIEW_ALL_LAYOUT_TEMPLATE' \
@@ -928,13 +928,13 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 
 ## Step 6: Test
-Visit https://www.supply-chain.ibm.com/ to test your changes.  As you click each row, the 2 other widgets will reload data instantly.  If you click the same row twice, the data does not reload because it is in memory already.  
+Visit https://www.supply-chain.ibm.com/ to test your changes.  As you click each row, the two other cards will reload data instantly.  If you click the same row twice, the data does not reload because it is in memory already.  
 
 ## Step 7: Notes about events and state stores.  
 
-When you create a namespace such as `inventoryPositionListRow.row` in this example, it persists in memory through the users session.  If you noticed, on the dashboard you might have filtered results.  The filters are kept in memory and recalled from your widget on the View All page.  If you have 2 different pages, you may want your namespaces to be named differently.  
+When you create a namespace such as `inventoryPositionListRow.row` in this example, it persists in memory through the users session.  If you noticed, on the dashboard you might have filtered results.  The filters are kept in memory and recalled from your card on the View All page.  If you have 2 different pages, you may want your namespaces to be named differently.  
 
-The following are names of all events supported by the framework.  Each event can be fired by an action from another widget or component.  
+The following are names of all events supported by the framework.  Each event can be fired by an action from another card or component.  
 
 * widgetInitialized
 * widgetDestroyed
