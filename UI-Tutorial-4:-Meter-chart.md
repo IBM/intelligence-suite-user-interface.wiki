@@ -1,3 +1,6 @@
+# Overview
+The meter chart card is not yet available on the Card builder page so it must be created via WMS API calls.
+
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
@@ -10,7 +13,7 @@
 
 
 # Goal 
-We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new meter chart card to show groupings of days of supply inventory.  Our data query is not advanced, as the purpose is to show Widget Definition creation.  This example uses the exact same data query as in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  
+ We will add a new meter chart card to show groupings of days of supply inventory.  Our data query is not advanced, as the purpose is to show Widget Definition creation.  
 
 ![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart1.png)  
 
