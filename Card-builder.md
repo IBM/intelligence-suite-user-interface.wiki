@@ -7,7 +7,7 @@
 
 # What is Card builder?
 
-Card builder gives the user the ability to create widgets through the UI instead of by making backend calls. To create cards via API calls, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API). It can be found under “Builder” on the left navigation. Once navigated to, you are taking to the Card library which shows you any cards you’ve already created (under “My cards”) or any samples available to you from which you can create cards from (“Samples”). Cards are meant to be placed on Dashboards and so are a part of [Dashboard builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder).
+Card builder gives the user the ability to create cards through the UI instead of by making backend calls. To create cards via API calls, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API). It can be found under “Builder” on the left navigation. Once navigated to, you are taking to the Card library which shows you any cards you’ve already created (under “My cards”) or any samples available to you from which you can create cards from (“Samples”). Cards are meant to be placed on Dashboards and so are a part of [Dashboard builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder).
 
 ![Card builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_overview.png)
 
@@ -24,7 +24,7 @@ To create a new card, a user can select the option. The user is then taken to a 
 - Add a card id (will not be visible on the card) - required
 - Description (will not be visible on the card)
 - Change type (table card, value card, etc.)
-- Change width/height or allow widget to resize the content
+- Change width/height or allow card to resize the content
 
 The second tab allows the user to:
 
