@@ -1,3 +1,6 @@
+# Overview
+The bar chart card is not yet available on the Card builder page so it must be created via WMS API calls.
+
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
