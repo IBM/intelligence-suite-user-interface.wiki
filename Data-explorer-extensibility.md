@@ -1,9 +1,9 @@
-Each tab of Data Explorer is now a user layout, which allows for user level extensibility. An admin user can still update widgets on a per-tenant level as they would on any other page. Data explorer widgets are extensible on a per-tenant basis at the layout template/ widget definition level. Just like any other page, the widgets that the user sees are from the all-tenants id _unless_ there is a widget of the same widgetDefinitionId with the tenantId specific to that user. This wiki will explain how to extend on both levels. 
+Each tab of Data Explorer is now a user layout, which allows for user level extensibility. An admin user can still update cards on a per-tenant level as they would on any other page. Data explorer cards are extensible on a per-tenant basis at the layout template/ widget definition level. Just like any other page, the cards that the user sees are from the all-tenants id _unless_ there is a card of the same widgetDefinitionId with the tenantId specific to that user. This wiki will explain how to extend on both levels. 
 
 # Overview
 1. [Understanding Data explorer setup](#part-1-understanding-data-explorer-setup)
-1. [Making tenant level changes to widgets](#part-2-making-tenant-level-changes-to-widgets)
-1. [Make user level changes to widgets via layout overrides](#part-3-make-user-level-changes-to-widgets-via-layout-overrides)
+1. [Making tenant level changes to cards](#part-2-making-tenant-level-changes-to-cards)
+1. [Make user level changes to cards via layout overrides](#part-3-make-user-level-changes-to-cards-via-layout-overrides)
 1. [Make tenant level changes to tabs](#part-4-make-tenant-level-changes-to-tabs)
 1. [Make user level changes to a tab](#part-5-make-user-level-changes-to-a-tab)
 1. [How to add another tab](#part-6-how-to-add-another-tab)
@@ -12,7 +12,7 @@ Each tab of Data Explorer is now a user layout, which allows for user level exte
 
 Data explorer has 8 layout templates (which become 8 user layouts on initial load) of type "Explorer" - 1 for each tab that represents the 8 different object types.
 
-| Business Object | Layout template id | widgets on layout template | referenced filter id
+| Business Object | Layout template id | cards on layout template | referenced filter id
 | ------------- | ------------- |  ------------- | ------------- |
 | OrderLine | EXPLORER_ORDER_LINE_LAYOUT_TEMPLATE |  EXPLORER_ORDER_LINE_TABLE | ORDER_LINE_FILTER
 | DemandPlan | EXPLORER_DEMAND_PLAN_LAYOUT_TEMPLATE  |  EXPLORER_DEMAND_PLAN_TABLE | DEMAND_PLAN_FILTER
@@ -24,17 +24,17 @@ Data explorer has 8 layout templates (which become 8 user layouts on initial loa
 | Organization | EXPLORER_ORGANIZATION_LAYOUT_TEMPLATE |  EXPLORER_ORGANIZATION_TABLE | ORGANIZATION_FILTER
 
 
-# Part 2: Making tenant level changes to widgets
+# Part 2: Making tenant level changes to cards
 
-If I am an admin user and want to make tenant level changes to the table widgets or filter widgets listed above, I could do this in two different ways. 
+If I am an admin user and want to make tenant level changes to the table cards or filter cards listed above, I could do this in two different ways. 
 
 ## Approach 1: Make tenant-level changes via widget subscription overrides
 
 **When to use:**
-- when you want to make a change to a widget without branching off completely from the current widget definition
+- when you want to make a change to a card without branching off completely from the current card's widget definition
 
 **What can be changed:**
-- any visual widget property can be overwritten (column name, column value, etc.)
+- any visual card property can be overwritten (column name, column value, etc.)
 - transformation can be overwritten
 - query can be overwritten
 
@@ -48,24 +48,24 @@ If I am an admin user and want to make tenant level changes to the table widgets
 ## Approach 2: Make tenant level changes via widget definition with tenant id
 
 **When to use:**
-- when you want to make extensive changes to a widget and want to branch off completely
+- when you want to make extensive changes to a card and want to branch off completely
 
 **What can be changed:**
 - all properties can be changed
 
 **How to use:**
-- simply create a new widget definition with the same widget definition id and your tenant id as the tenantid. This will cause this widget definition to come back instead of all-tenants
+- simply create a new widget definition with the same widget definition id and your tenant id as the tenantid. This will cause this card's widget definition to come back instead of all-tenants
 
 
-# Part 3: Make user level changes to widgets via layout overrides
+# Part 3: Make user level changes to cards via layout overrides
 
-Because each tab is now a user layout, we can have user level changes to widgets via layout overrides. 
+Because each tab is now a user layout, we can have user level changes to cards via layout overrides. 
 
 **When to use:**
-- when you want to make extensive changes to a widget on a user level
+- when you want to make extensive changes to a card on a user level
 
 **What can be changed:**
-- any visual widget property can be overwritten (column name, column value, etc.)
+- any visual card property can be overwritten (column name, column value, etc.)
 - transformation can be overwritten
 - query can be overwritten
 
@@ -230,8 +230,8 @@ Note: this will blow away any user level changes the user has made.
 - when you want to make template level changes to a tab on a tenant level (all users on the same tenantId will see it)
 
 **What can be changed:**
-- what widgets show up on the tab
-- sizing of widgets on the tab
+- what cards show up on the tab
+- sizing of cards on the tab
 - any other page-level changes
 
 **How to use:**
@@ -244,8 +244,8 @@ Note: this will blow away any user level changes the user has made.
 - when you want to make template level changes to a tab on a user level (only for the logged in user)
 
 **What can be changed:**
-- what widgets show up on the tab
-- sizing of widgets on the tab
+- what cards show up on the tab
+- sizing of cards on the tab
 - any other page-level changes
 
 **How to use:**
@@ -265,8 +265,8 @@ When to use:
 
 What can be changed:
 
-- what widgets show up on the tab
-- sizing of widgets on the tab
+- what cards show up on the tab
+- sizing of cards on the tab
 - any other page-level changes
 
 How to use:
