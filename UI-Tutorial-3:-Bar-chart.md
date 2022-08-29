@@ -1,5 +1,3 @@
-Picking up from [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2), we are going to create a **simple bar chart** widget.
-
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
