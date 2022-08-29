@@ -2,7 +2,6 @@
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
-* [Example 2](UI-Tutorial-2%3A-Donut-chart) - add a donut widget
 * [Carbon chart types](https://www.carbondesignsystem.com/data-visualization/chart-types/)  
 * [Carbon meter chart](https://www.carbondesignsystem.com/data-visualization/simple-charts/#meter)
 * [Carbon chart interfaces](https://charts.carbondesignsystem.com/documentation/modules/_interfaces_charts_.html)  
@@ -11,7 +10,7 @@
 
 
 # Goal 
-We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new meter chart widget to show groupings of days of supply inventory.  Our data query is not advanced, as the purpose is to show Widget Definition creation.  This example uses the exact same data query as in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  
+We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new meter chart card to show groupings of days of supply inventory.  Our data query is not advanced, as the purpose is to show Widget Definition creation.  This example uses the exact same data query as in [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  
 
 ![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart1.png)  
 
@@ -364,7 +363,7 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 }'
 ```  
 
-2. We need to update a layout template to include the new widget.  Pull any existing dashboard template you want to add the widget to.  In our case we will add the widget to a dashboard called `custom_data_inventory`.  For simplicity, we will delete the layout template:
+2. We need to update a layout template to include the new card.  Pull any existing dashboard template you want to add the card to.  In our case we will add the card to a dashboard called `custom_data_inventory`.  For simplicity, we will delete the layout template:
 
 ```  
 curl --location --request DELETE 'https://api.ibm.com/supplychainui/run/na/api/v1/wms/layout_templates/custom_data_inventory' \
@@ -373,7 +372,7 @@ curl --location --request DELETE 'https://api.ibm.com/supplychainui/run/na/api/v
 --header 'Authorization: Bearer <redacted>'
 ```  
 
-3  We simply need to add the widget to the template using JSON as in the following example.  We have 5 widgets, so we sequence this as 6.0.  
+3  We simply need to add the card to the template using JSON as in the following example.  We have 5 widgets, so we sequence this as 6.0.  
 
 **Note**:  The grid system is 4 `colSpan` wide.  Our previous template has widgets of colSpan=2, so we will keep this pattern.  Each `rowSpan` is 16 pixels high, so we will use the value of 24 to make our widgets equal the same high to look uniform on the screen.    
 
