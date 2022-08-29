@@ -5,7 +5,7 @@ Welcome to the intelligence-suite-user-interface wiki! The intention of this wik
 Data is visualized to users in cards. There are several different types of cards that display information in various forms such as a table, chart, and so on. Cards can be created using the Card Builder (LINK). In the screenshot below, a bar chart card (“Past due order line value by supplier”), a grid details card (“Shipments in transit” and “Supply order lines due for receipt today”), and data table cards (“Supply inventory with excess stock”, “Supply inventory approaching out of stock”) are shown.  
 Cards are grouped and arranged in layout templates which then appear in the application as dashboard tabs or as detail pages within the data explorer or work queue details. Layout templates can be designed to display as a dashboard tab using the Dashboard builder. 
 
-In addition to the functionality surfaced in builders, advanced capabilities are available to developers through the WMS APIs.For a more in depth explanation on the concepts involved, please visit this wiki page on Terminology and Concepts.
+In addition to the functionality surfaced in builders, advanced capabilities are available to developers through the WMS APIs.For a more in depth explanation on the concepts involved, please visit this wiki page on [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts).
 
 ![Overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/home1.png)
 
