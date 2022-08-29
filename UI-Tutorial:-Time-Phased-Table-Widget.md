@@ -1,10 +1,10 @@
-## Time phased Table Widget
+## Time phased Table card
 
-This widget is the replacement for the time series data table. 
+This card is the replacement for the time series data table. 
 ![Time phased table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_timePhasedTable1.png)
 
 <details>
-  <summary>Sample widget configuration</summary>
+  <summary>Sample card widget configuration</summary>
 
 ```json
     {
@@ -146,7 +146,7 @@ With the second transformation, we transformed data into something like this:
 ```
 </details>
 
-This is essentially the same configuration of the data table widget. You can add more in the column transformation as needed, 
+This is essentially the same configuration of the data table card. You can add more in the column transformation as needed. 
 <details>
   <summary>More column configurations</summary>
 
