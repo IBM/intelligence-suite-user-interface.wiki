@@ -1,8 +1,8 @@
 ### Overview
 
-In the case where a layout template includes a data table widget and an iframe widget, it is possible for the iframe widget to update its query params depending on which row is selected. 
+In the case where a layout template includes a data table card and an iframe card, it is possible for the iframe card to update its query params depending on which row is selected. 
 
-To enable this, certain configurations are needed on the data table and iframe widgets.
+To enable this, certain configurations are needed on the data table and iframe card.
 
 ### Configurations for data table
 
@@ -23,7 +23,7 @@ To enable this, certain configurations are needed on the data table and iframe w
 
 This option will persist the `id` of the clicked row to `subscribable.$shared.selectedRowData` (could be something other than selectedRowData if specified) in our store. For this option to work we need an `id` for every row (needs to be set in the transformation).
 
-to clear the state when the widget is destroyed:
+to clear the state when the card is destroyed:
 
 ```
 {
@@ -56,7 +56,7 @@ it will be stored in state in the following structure:
 
 ```
 
-### Configurations for iframe widget
+### Configurations for iframe card
 
 ```
 
@@ -122,7 +122,7 @@ it will be stored in state in the following structure:
 
 Clicking on any row within the data table will update the query param passed to the iframe widget. 
 
-### Example: Data table with iframe widget
+### Example: Data table with iframe card
 
 **Data table: Out of stock inventory**
 
