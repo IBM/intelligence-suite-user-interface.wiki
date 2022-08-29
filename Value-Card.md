@@ -7,6 +7,8 @@
 # What is a Value Card?
 
 A value card displays data in multiple columns without a table setup. It can be used when the user wants to highlight certain counts and take the user to a detail page to see more information .
+![](https://media.github.ibm.com/user/110770/files/5eb37c80-27ad-11ed-879f-0930e1e293bd)
+
 
 # My cards - create new card
 
@@ -21,4 +23,87 @@ From the Samples tab, press the "Copy" button on the right for any card that has
 
 ![](https://media.github.ibm.com/user/110770/files/d59c4580-27ac-11ed-99a9-d40f32fae42a)
 
-# Value card properties
+# Required Value card properties
+
+The required properties for the creation of a Value card are:
+
+- Card name - same as any other card (the name that appears in the card library)
+- Query
+- Values
+- Dimensions - same as any other card (width/height)
+
+# Value card property: Queries
+
+**QUERY**
+
+For a value card, any attribute coming back from a query can be displayed. However, "totalCount" is commonly the number to be displayed. 
+
+Example query:
+
+<details>
+
+```
+query dashboardMetrics($tenantId: String, $customerFilter: BooleanExp = {CONSTANT_VALUE: true}, $supplierFilter: BooleanExp = {CONSTANT_VALUE: true}, $originFilter: BooleanExp = {CONSTANT_VALUE: true}, $destinationFilter: BooleanExp = {CONSTANT_VALUE: true}) {
+  openSalesOrder: businessObjects(
+    advancedFilter: {AND: [{EQUALS: [{SELECT: "shipmentStatusByDate", type: STRING}, {type: STRING, VALUE: "NOT_SHIPPED"}]}, {EQUALS: [{SELECT: "orderType", type: STRING}, {type: STRING, VALUE: "OUTBOUND"}]}, $customerFilter, $supplierFilter, $originFilter, $destinationFilter]}
+    cursorParams: {first: 0}
+    hint: {viewId: "graph"}
+    simpleFilter: {tenantId: $tenantId, type: Order}
+  ) {
+    totalCount
+  }
+}
+
+
+```
+
+</details>
+
+Example query variables:
+
+<details>
+
+```
+
+{
+  "tenantId": "{{ tenantId }}",
+  "customerFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"buyer.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Customer.ids }}, \"type\": \"STRING\" } ] }",
+  "supplierFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"vendor.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Supplier.ids }}, \"type\": \"STRING\" } ] }",
+  "originFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"shipFromLocation.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Origin.ids }}, \"type\": \"STRING\" } ] }",
+  "destinationFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"shipToLocation.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Destination.ids }}, \"type\": \"STRING\" } ] }"
+}
+
+```
+
+</details>
+
+![Screen Shot 2022-08-29 at 3 20 35 PM](https://user-images.githubusercontent.com/6119806/187281551-a6cac8c8-1524-4efe-bacf-60d6f07c6927.png)
+
+**TRANSFORMATION**
+
+The transformation can be simple for this type of card. The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Values" section. Any calculation can be done on the data coming back at this point. In the following example, 100 is added to the value coming back from the query.
+
+Example transformation:
+
+```
+
+{
+	"errors": "{{#? this.errors}}",
+	"pageInfo": "{}",
+	"totalCount": [
+		"{{this.data.openSalesOrder.totalCount}}"
+	],
+	"results": [
+		{
+			"openSalesOrdersCount": "{{this.data.openSalesOrder.totalCount + 100}}"
+		}
+	]
+}
+
+```
+
+# Value card property: Values
+
+The values of the Value card property determines what gets displayed on the widget. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
+
+![Screen Shot 2022-08-29 at 3 22 16 PM](https://user-images.githubusercontent.com/6119806/187281552-eb7e7554-f76d-4b6e-84e8-354055b9ebe9.png)
