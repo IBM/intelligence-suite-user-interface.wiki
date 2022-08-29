@@ -1,5 +1,3 @@
-This page will walk through a customization example using SCIS production to **add a table widget** to our custom dashboard.   
-
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
