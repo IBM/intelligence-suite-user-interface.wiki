@@ -37,7 +37,7 @@
   * [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties)
   * [Card and Layout States](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-and-Layout-States)
   * [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API)
-  * [Card Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Types)
+  * [Card Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-Types)
 
 #### [Data explorer](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer)
   * [Data explorer extensibility](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer-extensibility)
