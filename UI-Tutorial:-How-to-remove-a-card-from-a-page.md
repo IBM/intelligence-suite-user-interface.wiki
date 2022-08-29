@@ -8,7 +8,7 @@
 
 2. Make GET request on layout template. Example: `GET https://api.ibm.com/supplychainui/run/na/api/v1/wms/layout_templates/DEFAULT_INVENTORY_DETAIL_LAYOUT_TEMPLATE`.
 
-3. Find widget definition id of widget you want to hide. For example, let's say I want to hide the "Inbound number of open orders summary widget". It's widget definition id is `INVENTORY_DETAILS_INBOUND_NUMBER_OF_OPEN_ORDERS_KPI`. 
+3. Find widget definition id of the card you want to hide. For example, let's say I want to hide the "Inbound number of open orders summary widget". Its widget definition id is `INVENTORY_DETAILS_INBOUND_NUMBER_OF_OPEN_ORDERS_KPI`. 
 
 4. Create subscription for your tenant id for this widget. Make an api call: `POST https://api.ibm.com/supplychainui/run/na/api/v1/wms/subscriptions/subscribe` with the following body:
 
@@ -75,11 +75,11 @@ C.) Make the request `PUT {{API_URL}}/api/v1/wms/subscriptions/<SUBSCRIPTION_ID>
 
 ```
 
-6. Refresh the page and the widget should no longer show up on the page for any users of this tenant. 
+6. Refresh the page and the card should no longer show up on the page for any users of this tenant. 
 
 Before:
 
-![Remove widget from page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_removeWidgetFromPage1.png)
+![Remove card from page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_removeWidgetFromPage1.png)
 
 
 
@@ -93,7 +93,7 @@ After:
 
 # Approach B: Remove via layout template update
 
-1. Make a request to `GET {{API_URL}}/api/v1/wms/layout_templates/<LAYOUT_TEMPLATE_ID>/widgets` and find the widget definition id of the widget to be removed, copy that id (not the widgetDefinitionId, just id). 
+1. Make a request to `GET {{API_URL}}/api/v1/wms/layout_templates/<LAYOUT_TEMPLATE_ID>/widgets` and find the widget definition id of the card to be removed, copy that id (not the widgetDefinitionId, just id). 
 
 example:
 
@@ -127,7 +127,7 @@ example:
 
 2. Then `DELETE {{API_URL}}/api/v1/wms/layout_templates/DEFAULT_INVENTORY_DETAIL_LAYOUT_TEMPLATE_test/widgets/<widget_id>`
 
-3. Refreshing the layout template should show that the widget has been removed completely.
+3. Refreshing the layout template should show that the card has been removed completely.
 
 
 ***
