@@ -1,10 +1,9 @@
-This page will walk through a customization example using SCIS production to create a **donut widget**.   
+This page will walk through a customization example using SCIS production to create a **donut chart card**. The donut chart card is not yet available on the Card builder page so it must be created via WMS API calls.   
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
 * [Widget Management Service APIs](Widget-Management-API)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
-* [Example 1](UI-Tutorial-1%3A-New-tab) - add a tab and widget
 * [Carbon chart types](https://www.carbondesignsystem.com/data-visualization/chart-types/)  
 * [carbon donut chart](https://charts.carbondesignsystem.com/angular/?path=/story/simple-charts-donut--donut)
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
@@ -12,7 +11,7 @@ This page will walk through a customization example using SCIS production to cre
 
 
 # Goal 
-We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new donut chart widget to show groupings of days of supply inventory.  Our query is not advanced, as the purpose is to show Widget Definition creation.  
+We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new donut chart card to show groupings of days of supply inventory.  Our query is not advanced, as the purpose is to show card creation.  
 
 ![Donut chart outcome](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart1.png)
 
@@ -157,13 +156,13 @@ In this step we are going to create a data transform template to convert the dat
     "results":  []
 }
 ```
-**IMPORTANT**: **make sure to apply proper spacing in transformation. For example, missing a space between `"{{#?this.errors}}"` will cause the transformation to unable to parse `errors`, causing widgets fail to render and hard to debug. Make sure its `{{#? this.errors}}`.**
+**IMPORTANT**: **make sure to apply proper spacing in transformation. For example, missing a space between `"{{#?this.errors}}"` will cause the transformation to unable to parse `errors`, causing cards to fail to render and hard to debug. Make sure it's `{{#? this.errors}}`.**
 
 The SelectTransform playground will help you create transformations:  https://selecttransform.github.io/playground/.  You can manually enter the data result in the top left.  The bottom left is the transformation we will create below. 
 
 ![Transformation](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart2.png)
 
-Earlier we constructed the query to have 3 data points.  The transformation of results creates an array of 3 with a single data point and label.  The result of the transformation has a `totalCount` value which is important because this value is used in the donut chart to calculate the percentage value in the middle.  The WidgetDefinition specifis a `chart.options.highlightValue` parameter to specify the group.  In our example `chart.options.highlightValue` is set to the group `1-10` which has a value of 19.  `totalCount` has a value of 61.  31% = 19 / 61.  
+Earlier we constructed the query to have 3 data points.  The transformation of results creates an array of 3 with a single data point and label.  The result of the transformation has a `totalCount` value which is important because this value is used in the donut chart to calculate the percentage value in the middle.  The WidgetDefinition specifies a `chart.options.highlightValue` parameter to specify the group.  In our example `chart.options.highlightValue` is set to the group `1-10` which has a value of 19.  `totalCount` has a value of 61.  31% = 19 / 61.  
 
 The transformation can also introduce new attributes such as `legendOrder` and `colorScale`.  Both those attributes will be used in the Widget Definition.  It is not necessary to select specific colors, but you might want to. The recommended color palette can be found [here](https://www.carbondesignsystem.com/data-visualization/color-palettes/).  
 
@@ -643,7 +642,8 @@ curl --location --request GET 'https://api.ibm.com/supplychainui/run/na/api/v1/w
 --header 'Authorization: Bearer <redacted>'  
 ```  
 
-We simply need to add the widget to the template using JSON such as:  
+We simply need to add the card to the template using JSON such as:  
+
 ```json
         {
             "offeringId": "SCO",
@@ -880,7 +880,7 @@ This is the fun part.  We can tweak the Widget definition to try new configurati
 
 1. Our colors are all wrong.  1-10 should be red (#9f1853), 10-20 should be yellow (#b28600) and 20-30 should be green (#005d5d).  
 2. Lets make `chart.options.legend.clickable` equal true, so we can click on the legend directly.  
-3. Since we made our widget 2 columns in width, the donut is floating in the center.  Lets set `chart.options.donut.alignment` to `left`. 
+3. Since we made our card 2 columns in width, the donut is floating in the center.  Lets set `chart.options.donut.alignment` to `left`. 
 4. Lets add a View All link to the bottom of the widget.  We will point at a random page for this example.  Set `showFooter` to true and add the following lines:  
 
 ```json
