@@ -23,16 +23,16 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Overriding work queue cards for Lightweight Work Queues](Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
 * [Work queues queries](Queries%3A-Work-queues)
 
-# Understanding
+# Overall Understanding
 * [Customizing widgets](Customizing-cards)
 * [Layout optional features](Layout-optional-features)
 * [Terminology and Concepts](Terminology-and-Concepts)
-* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
-* [User management](User-management)
 * [Widget Definition Properties](Widget-Definition-Properties)
 * [Card and Layout States](Card-and-Layout-States)
 * [Widget Management API](Widget-Management-API)
 * [Card Types](Card-Types)
+* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
+* [User management](User-management)
 
 # Walkthrough: Creating cards through Builders
 * [UI Tutorial 7: Metric widget](UI-Tutorial-7%3A-Metric-widget)
