@@ -35,9 +35,9 @@
   * [Troubleshooting IH queries from UI](https://github.com/IBM/intelligence-suite-user-interface/wiki/Troubleshooting-IH-queries-from-UI)
   * [User management](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management)
   * [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties)
-  * [Widget and Layout States](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-and-Layout-States)
+  * [Card and Layout States](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-and-Layout-States)
   * [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API)
-  * [Widget Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Types)
+  * [Card Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Types)
 
 #### [Data explorer](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer)
   * [Data explorer extensibility](https://github.com/IBM/intelligence-suite-user-interface/wiki/Data-explorer-extensibility)
