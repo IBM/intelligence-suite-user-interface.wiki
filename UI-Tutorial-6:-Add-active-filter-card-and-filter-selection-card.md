@@ -1,4 +1,4 @@
-This page will walk through a customization example using SCIS to **add a new filter** to our custom dashboard.   An **active** filters widget and a **filter** widget will both be added to the dashboard and we will configure 1 widget to observe filter changes.  
+This page will walk through a customization example using SCIS to **add a new filter** to our custom dashboard.   An **active** filters widget and a **filter** widget will both be added to the dashboard and we will configure 1 card to observe filter changes.  
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
@@ -8,7 +8,7 @@ This page will walk through a customization example using SCIS to **add a new fi
 * [jsontostring.com](https://jsontostring.com/)
 
 # Goal 
-To add new filters to a dashboard and have our existing widgets subscribe to filter changes.  We are going to remove the existing widget filters from our dashboard and create a new filter widgets.  We will describe updating the donut widget to use the new filters.  
+To add new filters to a dashboard and have our existing cards subscribe to filter changes.  We are going to remove the existing widget filters from our dashboard and create a new filter cards.  We will describe updating the donut card to use the new filters.  
 
 ![Add new filter](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_addNewFilter1.png)
 
