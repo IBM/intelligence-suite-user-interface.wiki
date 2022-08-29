@@ -1,7 +1,7 @@
 
 | Type | Chart type | Value format | Link to example |
 | --- | --- | --- | --- |
-| Data table / List | `data_table` | `columns` | [List widget tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-8:-List-widget) |
+| Data table / List | `data_table` | `columns` | [Table card tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-8:-List-widget) |
 | Metrics | `summary` | `item` | [Inventory dashboard summary](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-dashboardMetricsSummaryWidget.json) |
 | Grid details | `grid_details` | `item` | [Plant location grid details widget](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/renewable-energy-management/ui-dashboard-widgets/widget-plantLocationGridDetailsWidget.json) |
 | Active filters | `active_filters` | N/A | [Add new filters tutorial](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-6:-Add-new-filters#step-2-create-a-new-active-filter-widget-custom_dashboard_active_filters) |
@@ -17,10 +17,8 @@
 | Processor | `processor` | N/A | [Inventory detail processor](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-inventoryDetailProcessorWidget.json) |
 | Title | `page_title` | `title` | [Shipment title header](https://github.com/IBM/intelligence-suite-supply-chain-solutions/blob/main/supply-chain-use-cases/inventory/stockout/ui-dashboard-widgets/widget-shipmentTitleHeaderWidget.json) |
 
-# Common Properties
 
-
-# Widget Screenshots
+# Card Screenshots
 
 Data table
 
@@ -79,7 +77,7 @@ time phased table
 
 processor
 
-The processor widget is hidden and does not show up on the page.
+The processor card is hidden and does not show up on the page.
 
 Title 
 
