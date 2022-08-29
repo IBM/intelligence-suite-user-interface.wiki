@@ -3,6 +3,8 @@
 1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#my-cards---create-new-card)
 1. [Samples - create value card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#samples---create-value-card-from-sample)
 1. [Required value card properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#Required-Value-card-properties)
+1. [Value card property: Queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#value-card-property-queries)
+1. [Value card property: Values](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card#value-card-property-values)
 
 # What is a Value Card?
 
