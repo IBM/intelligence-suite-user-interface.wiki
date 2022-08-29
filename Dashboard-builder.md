@@ -27,7 +27,7 @@ The first page asks for the following information about the dashboard to be crea
 ![Dashboard builder create new 2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/dashboard_builder_create_new_2.png)
 
 
-The second screen shows a card selection page. A "card" is also referred to as a "widget", which is a representation of the user's data. The user selects which cards to display on the dashboard by hovering over the card on the right hand side list and clicking the plus icon (+) to add an existing card. Clicking the + on the top of the right hand side list will take the user to the card builder. For more information on card builder, see [Card builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder). Cards can also be made via backend API calls, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API).
+The second screen shows a card selection page. A "card" is a representation of the user's data. The user selects which cards to display on the dashboard by hovering over the card on the right hand side list and clicking the plus icon (+) to add an existing card. Clicking the + on the top of the right hand side list will take the user to the card builder. For more information on card builder, see [Card builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder). Cards can also be made via backend API calls, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API).
 
 ![Dashboard builder create new 3](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/dashboard_builder_create_new_3.png)
 
