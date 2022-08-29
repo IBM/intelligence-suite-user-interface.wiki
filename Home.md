@@ -19,45 +19,50 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Data explorer queries](Queries%3A-Data-explorer)
 
 # Work queues content
-* [Overriding work queue widgets for Standard Work Queues](Overriding-Work-Queue-Widgets-for-Standard-Work-Queues)
-* [Overriding work queue widgets for Lightweight Work Queues](Overriding-Work-Queue-Widgets-for-Lightweight-Work-Queues)
+* [Overriding work queue cards for Standard Work Queues](Overriding-Work-Queue-Cards-for-Standard-Work-Queues)
+* [Overriding work queue cards for Lightweight Work Queues](Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
 * [Work queues queries](Queries%3A-Work-queues)
 
 # Understanding
-* [Customizing widgets](Customizing-widgets)
+* [Customizing widgets](Customizing-cards)
 * [Layout optional features](Layout-optional-features)
 * [Terminology and Concepts](Terminology-and-Concepts)
 * [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
 * [User management](User-management)
 * [Widget Definition Properties](Widget-Definition-Properties)
-* [Widget and Layout States](Widget-and-Layout-States)
+* [Card and Layout States](Card-and-Layout-States)
 * [Widget Management API](Widget-Management-API)
-* [Widget Types](Widget-Types)
+* [Card Types](Card-Types)
 
-# Tutorial content
+# Walkthrough: Creating cards through Builders
+* [UI Tutorial 7: Metric widget](UI-Tutorial-7%3A-Metric-widget)
+* [UI Tutorial 8: List widget](UI-Tutorial-8%3A-List-widget)
+* [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
+
+# Walkthrough: Creating cards through API
 * [UI Tutorial 1: New tab](UI-Tutorial-1%3A-New-tab)
 * [UI Tutorial 2: Donut chart](UI-Tutorial-2%3A-Donut-chart)
 * [UI Tutorial 3: Bar chart](UI-Tutorial-3%3A-Bar-chart)
 * [UI Tutorial 4: Meter chart](UI-Tutorial-4%3A-Meter-chart)
 * [UI Tutorial 5: Add filters](UI-Tutorial-5%3A-Add-filters)
 * [UI Tutorial 6: Add new filters](UI-Tutorial-6%3A-Add-new-filters)
-* [UI Tutorial 7: Metric widget](UI-Tutorial-7%3A-Metric-widget)
-* [UI Tutorial 8: List widget](UI-Tutorial-8%3A-List-widget)
 * [UI Tutorial 9: Modify detail page](UI-Tutorial-9%3A-Modify-detail-page)
+* [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
+
+# Advanced Tutorials
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
 * [UI Tutorial: Customizing value format within a widget](UI-Tutorial%3A-Customizing-value-format-within-widget)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
 * [UI Tutorial: How to center map widget on a different location](UI-Tutorial%3A-How-to-center-map-widget-on-a-different-location)
+* [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
 * [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution page](UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page)
 * [UI Tutorial: How to remove a widget from a page](UI-Tutorial%3A-How-to-remove-a-widget-from-a-page)
-* [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
-* [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
 * [UI Tutorial: Using alternate data sources in a widget](UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
 * [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
 * [UI Tutorial: Export table widget data as CSV file](UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
-* [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
+
 
 # Related Topics
 
