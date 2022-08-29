@@ -57,7 +57,6 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
 * [UI Tutorial: How to center map widget on a different location](UI-Tutorial%3A-How-to-center-map-widget-on-a-different-location)
 * [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
-* [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution page](UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page)
 * [UI Tutorial: How to remove a widget from a page](UI-Tutorial%3A-How-to-remove-a-widget-from-a-page)
 * [UI Tutorial: Using alternate data sources in a widget](UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
 * [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
