@@ -101,9 +101,12 @@ Example transformation:
 }
 
 ```
+![Screen Shot 2022-08-29 at 3 22 16 PM](https://user-images.githubusercontent.com/6119806/187281552-eb7e7554-f76d-4b6e-84e8-354055b9ebe9.png)
 
 # Value card property: Values
 
 The values of the Value card property determines what gets displayed on the widget. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
 
-![Screen Shot 2022-08-29 at 3 22 16 PM](https://user-images.githubusercontent.com/6119806/187281552-eb7e7554-f76d-4b6e-84e8-354055b9ebe9.png)
+![Screen Shot 2022-08-29 at 3 24 03 PM](https://user-images.githubusercontent.com/6119806/187281814-fb3d1793-dfce-4b57-9af7-17912c38e205.png)
+
+
