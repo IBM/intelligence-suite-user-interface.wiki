@@ -1,15 +1,15 @@
 # Overview
 
 1. [Use case](#use-case-standard-work-queue)
-1. [Work items tabs page widgets with overrides](#work-items-tabs-page-widgets-with-overrides)
-1. [Work item resolutions page widgets with overrides](#work-item-resolutions-page-widgets-with-overrides)
-1. [Use case: Hiding a widget from the resolutions page](#use-case-hiding-a-widget-from-the-resolutions-page)
+1. [Work items tabs page cards with overrides](#work-items-tabs-page-cards-with-overrides)
+1. [Work item resolutions page cards with overrides](#work-item-resolutions-page-cards-with-overrides)
+1. [Use case: Hiding a card from the resolutions page](#use-case-hiding-a-card-from-the-resolutions-page)
 1. [Use case: Changing the layout template shown under "Additional Details"](#use-case-changing-the-layout-template-shown-under-additional-details)
-1. [Use case: Changing the labels on the work item header widget](#use-case-changing-the-labels-on-the-work-item-header-widget)
+1. [Use case: Changing the labels on the work item header card](#use-case-changing-the-labels-on-the-work-item-header-widget)
 
 # Use case: Standard work queue
 
-In this case, a "standard" work queue refers to a work queue that *is* based on a business object (i.e. "Inventory", "Shipment", etc.). A standard work queue may not always have work items associated to every row of the table on the tabs page. Instead, some rows may only have business object information until a work item is created through an action on that row (for example, through user assignment or status change). The information needed for the work item lives within the businessObject field. For this type of work queue, if we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. For more information on subscription overrides in general, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-widgets#override-method).
+In this case, a "standard" work queue refers to a work queue that *is* based on a business object (i.e. "Inventory", "Shipment", etc.). A standard work queue may not always have work items associated to every row of the table on the tabs page. Instead, some rows may only have business object information until a work item is created through an action on that row (for example, through user assignment or status change). The information needed for the work item lives within the businessObject field. For this type of work queue, if we have a change that we want to make to a specific work queue then we can use subscription overrides so all users of a tenant will see those changes to that specific work queue. Because all work queues use the same layout templates and widget definitions, we need to prepend the logicalName of the work queue to all our subscription override properties. For more information on subscription overrides in general, please refer to [Override method](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards#override-method).
 
 To start with, we need to know what our work queue definition looks like for this work queue. For our example, let's say our work queue definition (details can be fetched with this infohub query) is:
 
@@ -129,7 +129,7 @@ variables:
 ```
 
 
-which means that the inventoryApproachingOutOfStockCopy1 work queue has an override for the property `columns[0].cell.label` on this widget definition. 
+which means that the inventoryApproachingOutOfStockCopy1 work queue has an override for the property `columns[0].cell.label` on this card's widget definition. 
 
 
 The following diagram shows the order in which overrides are applied. The subscription overrides from all-tenants are automatically included for specific tenants. However, since tenant-specific overrides take precedence, if there are any properties with the same name, then the tenant-specific value will be used. 
@@ -139,7 +139,7 @@ The following diagram shows the order in which overrides are applied. The subscr
 
 ***
 
-# Work items tabs page widgets with overrides
+# Work items tabs page cards with overrides
 
 For example, some work queues may not have an associated business object, just work items, so we need to make changes in order to work with our generalized work queues layout templates (`OPEN_WORK_ITEMS_LAYOUT_TEMPLATE` for the open tab on the tabs page, `CLOSED_WORK_ITEMS_LAYOUT_TEMPLATE` for the closed tab,  and `WORK_ITEM_DETAILS_LAYOUT_TEMPLATE` for the resolutions page). 
 
@@ -148,7 +148,7 @@ For example, some work queues may not have an associated business object, just w
 The widget definition for the open tab is `OPEN_WORK_QUEUE_ITEMS_V2` so a subscription for `OPEN_WORK_QUEUE_ITEMS_subscription.json` is needed for our tenantId. 
 
 
-**STEP 1: CREATE TENANT-SPECIFIC SUBSCRIPTION FOR WIDGET IF NONE ALREADY EXISTS**
+**STEP 1: CREATE TENANT-SPECIFIC SUBSCRIPTION FOR CARD IF NONE ALREADY EXISTS**
 
 TO GET ALL SUBSCRIPTIONS: `GET {{API_URL}}/api/v1/wms/subscriptions?tenantId=<MY_TENANT_ID>`
 
@@ -221,20 +221,20 @@ These changes will need to be made for each tab's widget definition's subscripti
 * Open - OPEN_WORK_QUEUE_ITEMS_V2
 * Closed - CLOSED_WORK_QUEUE_ITEMS_V2
 
-If you ever need to confirm, simply look at the url to grab the layout template id. Look up the template with a GET request to `/api/v1/wms/layout_templates/<layout_template_id>`. Under widgets, you can see the widgetDefinitionId of each widget on the page. 
+If you ever need to confirm, simply look at the url to grab the layout template id. Look up the template with a GET request to `/api/v1/wms/layout_templates/<layout_template_id>`. Under widgets, you can see the widgetDefinitionId of each card on the page. 
 
 ***
 
-# Work item resolutions page widgets with overrides
+# Work item resolutions page cards with overrides
 
 ## Overriding the work item resolutions page
 
-Similarly, the work item resolution page can be customized with subscription overrides by adding tenant-level subscriptions to any widget that needs customizing. There are a few use cases that are common which will be described below:
+Similarly, the work item resolution page can be customized with subscription overrides by adding tenant-level subscriptions to any card that needs customizing. There are a few use cases that are common which will be described below:
 
 
-### Use case: Hiding a widget from the resolutions page
+### Use case: Hiding a card from the resolutions page
 
-To hide a widget on this page, a subscription config that sets the widget's "enabled" property to false is needed. For example, if the research assistant widget needs to be hidden, the following subscription will suffice:
+To hide a card on this page, a subscription config that sets the widget's "enabled" property to false is needed. For example, if the research assistant card needs to be hidden, the following subscription will suffice:
 
 ```
 
@@ -254,13 +254,13 @@ To hide a widget on this page, a subscription config that sets the widget's "ena
 
 ```
 
-Because this is the only widget within that accordion section, disabling the research assistant will hide the entire accordion section.
+Because this is the only card within that accordion section, disabling the research assistant will hide the entire accordion section.
 
 ### Use case: Changing the layout template shown under "Additional Details"
 
 For more information, see [UI Tutorial: How to change layout template under Additional Details on Work Item Resolution Page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-change-layout-template-under-Additional-Details-on-Work-Item-Resolution-Page). 
 
-### Use case: Changing the labels on the work item header widget 
+### Use case: Changing the labels on the work item header card
 
 To change a label on the work item header widget, a few subscription overrides need to be added and the path for what attributes should be shown should be understood. For example, if the product Id label should be changed to "Test" (so that it shows Test then the product id in the header at the top of the page), then we need to change the `WORK_ITEM_DETAILS_BUSINESS_OBJECT_PROCESSOR` 's transformation like so, making sure to include any other attributes with certain labels that we want to include and the defaultFieldsForSelect in `WORK_ITEM_HEADER`.
 
