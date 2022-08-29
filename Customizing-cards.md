@@ -15,7 +15,7 @@ Before we can make a change, we need to know if we are currently working with an
 
 `GET {{API_URL}}/api/v1/wms/widget_definitions/<Widget_Definition_ID>`
 
-  The response will return the widget definition and we can look at the tenantId value. If its our own, it’s a widget for my tenantId. If it’s _all-tenants_ , it’s an out of the box widget.
+  The response will return the widget definition and we can look at the tenantId value. If it's our own, it’s a card for my tenantId. If it’s _all-tenants_ , it’s an out of the box widget.
 
 # Update Tenant Widget Definition Method
 
@@ -26,10 +26,10 @@ If the widget definition has our own tenantId, then all we need to do is:
 
 # Copy Then Branch Method
 
-If the change we want to make is very large and we don’t mind branching off of the all-tenants version, we can use the “copy and branch” method. For this method, we’ll copy over everything from the GET request, make our changes, then change the tenantId to our tenantId. When we’ve done that, we’ll create this new tenant version of the widget by making two requests:  
+If the change we want to make is very large and we don’t mind branching off of the all-tenants version, we can use the “copy and branch” method. For this method, we’ll copy over everything from the GET request, make our changes, then change the tenantId to our tenantId. When we’ve done that, we’ll create this new tenant version of the card by making two requests:  
 
 1. Create new tenant-version of the widget definition - `POST {{API_URL}}/api/v1/wms/widget_definitions ` where the body is the updated widget definition. 
-2. Then, subscribe our tenant to the newly created widget -  `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe  Subscription` where the body is:
+2. Then, subscribe our tenant to the newly created card -  `POST {{API_URL}}/api/v1/wms/subscriptions/subscribe  Subscription` where the body is:
 
 ```
 {
@@ -65,7 +65,7 @@ For example:
 }
 ```
 
-If we want to make a change to any widget on a work queue page, our **only** option is to use subscription overrides because all work queues share the same layout templates and widget definitions. Please see the [Overriding Work Queue Widgets](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Widgets) on overriding work queues widget definitions. 
+If we want to make a change to any card on a work queue page, our **only** option is to use subscription overrides because all work queues share the same layout templates and widget definitions. Please see the [Overriding Work Queue Widgets](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Widgets) on overriding work queues widget definitions. 
 
 
 ***
