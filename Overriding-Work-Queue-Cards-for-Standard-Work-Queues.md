@@ -5,7 +5,7 @@
 1. [Work item resolutions page cards with overrides](#work-item-resolutions-page-cards-with-overrides)
 1. [Use case: Hiding a card from the resolutions page](#use-case-hiding-a-card-from-the-resolutions-page)
 1. [Use case: Changing the layout template shown under "Additional Details"](#use-case-changing-the-layout-template-shown-under-additional-details)
-1. [Use case: Changing the labels on the work item header card](#use-case-changing-the-labels-on-the-work-item-header-widget)
+1. [Use case: Changing the labels on the work item header card](#use-case-changing-the-labels-on-the-work-item-header-card)
 
 # Use case: Standard work queue
 
