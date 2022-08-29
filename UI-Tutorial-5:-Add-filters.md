@@ -1,6 +1,6 @@
 # Overview
 
-This page will walk through a customization example using SCIS production to **add a filter** to a dashboard.   
+This page will walk through a customization example using SCIS production to **add a filter selection card** to a dashboard.   
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
