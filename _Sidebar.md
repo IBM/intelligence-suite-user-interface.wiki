@@ -5,7 +5,6 @@
   * [Dashboard builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder)
 
 #### Tutorials
-  * [UI Tutorial 1: New tab](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-1%3A-New-tab)
   * [UI Tutorial 2: Donut chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-2%3A-Donut-chart)
   * [UI Tutorial 3: Bar chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-3%3A-Bar-chart)
   * [UI Tutorial 4: Meter chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-4%3A-Meter-chart)
