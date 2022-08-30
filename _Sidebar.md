@@ -24,6 +24,7 @@
   * [Bar chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Bar-chart)
   * [Meter chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Meter-chart)
   * [Filter card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Filter-card)
+  * [Time Phased Table Card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Time-Phased-Table-Card)
 
 #### Advanced Tutorials
   * [UI Tutorial: Card events](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Card-events)
@@ -34,7 +35,6 @@
   * [UI Tutorial: Customizing value format within a widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Customizing-value-format-within-widget)
   * [UI Tutorial: How to center map card on a different location](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-center-map-card-on-a-different-location)
   * [UI Tutorial: How to remove a card from a page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-remove-a-card-from-a-page)
-  * [UI Tutorial: Time Phased Table Card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Time-Phased-Table-Card)
   * [UI Tutorial: Using alternate data sources in a widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Using-alternate-data-sources-in-a-widget)
   * [UI Tutorial: Working with date and time information](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Working-with-Date-and-Time-Information)
   * [UI Tutorial: Export table widget data as CSV file](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
