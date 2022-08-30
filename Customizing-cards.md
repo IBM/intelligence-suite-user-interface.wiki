@@ -65,7 +65,7 @@ For example:
 }
 ```
 
-If we want to make a change to any card on a work queue page, our **only** option is to use subscription overrides because all work queues share the same layout templates and widget definitions. Please see the [Overriding Work Queue Widgets](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Widgets) on overriding work queues widget definitions. 
+If we want to make a change to any card on a work queue page, our **only** option is to use subscription overrides because all work queues share the same layout templates and widget definitions. Please see the [Overriding Work Queue cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Cards-for-Standard-Work-Queues) on overriding work queues widget definitions. 
 
 
 ***
