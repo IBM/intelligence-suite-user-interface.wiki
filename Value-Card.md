@@ -111,7 +111,7 @@ Example transformation:
 
 # Value card property: Values
 
-The values of the Value card property determines what gets displayed on the widget. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
+The values of the Value card property determines what gets displayed on the card. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
 
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_values1.png)
 
