@@ -8,7 +8,7 @@
 
 # What is a Table Card?
 
-A table card displays different points of data in a grid format. It can be used when the user wants to highlight certain pieces of data.
+A table card displays a large amount of data in a table format. It can be used when the user wants to display a large set of data's attributes in one place and can potentially link out to detail pages. 
 
 ![Screen Shot 2022-08-30 at 9 40 22 AM](https://user-images.githubusercontent.com/6119806/187452731-28280e69-cc31-4fa6-8e8d-0b6a510b2b7d.png)
 
@@ -113,7 +113,7 @@ Example query variables:
 
 **TRANSFORMATION**
 
- The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Values" section. Any calculation can be done on the data coming back at this point. In the following example, we are doing some checks to modify what is shown under the "Customer" and "Supplier" fields. 
+ The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Columns" section. Any calculation can be done on the data coming back at this point. 
 
 Example transformation:
 
@@ -151,7 +151,7 @@ Example transformation:
 
 # Table card property: Columns
 
-The values of the Table card property determines what gets displayed on the widget. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
+The columns of the Table card property determines what gets displayed on the widget.  
 
 ![Screen Shot 2022-08-30 at 9 41 26 AM](https://user-images.githubusercontent.com/6119806/187453026-153635a9-6de7-4e0a-8068-ec10490a0a5a.png)
 
