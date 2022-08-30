@@ -4,44 +4,46 @@
 1. [Samples - create Table card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#samples---create-Table-card-from-sample)
 1. [Required Table card properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Required-Table-card-properties)
 1. [Table card property: Queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Tablecard-property-queries)
-1. [Table card property: Values](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Table-card-property-values)
+1. [Table card property: Columns](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Table-card-property-columns)
 
 # What is a Table Card?
 
-A Grid card displays different points of data in a grid format. It can be used when the user wants to highlight certain pieces of data.
+A table card displays different points of data in a grid format. It can be used when the user wants to highlight certain pieces of data.
 
-![Screen Shot 2022-08-30 at 9 05 24 AM](https://user-images.githubusercontent.com/6119806/187444262-138db787-7890-404a-bcb1-95362620550d.png)
+![Screen Shot 2022-08-30 at 9 40 22 AM](https://user-images.githubusercontent.com/6119806/187452731-28280e69-cc31-4fa6-8e8d-0b6a510b2b7d.png)
+
 
 
 # My cards - create new card
 
-From the my cards tab, click "Create new card". On the next page, under "Properties", select "Grid card" from the list of available card types. 
+From the my cards tab, click "Create new card". On the next page, under "Properties", select "Table card" from the list of available card types. 
 
 ![](https://media.github.ibm.com/user/110770/files/d503af00-27ac-11ed-995e-3343d64c6a8d)
-
-![Screen Shot 2022-08-30 at 9 06 14 AM](https://user-images.githubusercontent.com/6119806/187444407-4bf2493f-492d-4a78-9c1a-8f748e3aa4d6.png)
-
-# Samples - create grid card from sample
-
-From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Grid". 
-
-![Screen Shot 2022-08-30 at 9 07 32 AM](https://user-images.githubusercontent.com/6119806/187444674-0c8214fd-ab54-4a76-8d0e-8db113453f9c.png)
+![Screen Shot 2022-08-30 at 9 40 35 AM](https://user-images.githubusercontent.com/6119806/187452784-7c41704f-9c01-491b-8ea1-e611455d14d8.png)
 
 
-# Required Grid card properties
+# Samples - create table card from sample
 
-The required properties for the creation of a Grid card are:
+From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Table". 
+
+![Screen Shot 2022-08-30 at 9 40 45 AM](https://user-images.githubusercontent.com/6119806/187452825-92595fdf-e4ce-4321-b68f-f3a68ad637d5.png)
+
+
+
+# Required Table card properties
+
+The required properties for the creation of a Table card are:
 
 - Card name - same as any other card (the name that appears in the card library)
 - Query
-- Values
+- Columns
 - Dimensions - same as any other card (width/height)
 
-# Grid card property: Queries
+# Table card property: Queries
 
 **QUERY**
 
-For a Grid card, any attribute coming back from a query can be displayed. 
+For a Table card, any attribute coming back from a query can be displayed. 
 
 Example query:
 
@@ -122,7 +124,8 @@ Example query variables:
 
 </details>
 
-![Screen Shot 2022-08-30 at 9 11 29 AM](https://user-images.githubusercontent.com/6119806/187445725-7abc8e15-706c-478a-bab6-d71aca6e504c.png)
+![Screen Shot 2022-08-30 at 9 41 07 AM](https://user-images.githubusercontent.com/6119806/187452933-a47e58e0-2deb-42f0-9cd6-d6605b597805.png)
+
 
 
 **TRANSFORMATION**
@@ -199,14 +202,16 @@ Example transformation:
 
 </details> 
 
-![Screen Shot 2022-08-30 at 9 11 38 AM](https://user-images.githubusercontent.com/6119806/187445767-69300524-79fe-48cb-8c05-588d6501852d.png)
+![Screen Shot 2022-08-30 at 9 41 17 AM](https://user-images.githubusercontent.com/6119806/187452970-34169265-24dc-4028-8d3a-b6c96330b9e9.png)
 
 
-# Grid card property: Values
 
-The values of the Grid card property determines what gets displayed on the widget. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
+# Table card property: Columns
 
-![Screen Shot 2022-08-30 at 9 12 02 AM](https://user-images.githubusercontent.com/6119806/187445789-206c2531-54c2-4242-8fed-b1bd92bd8f6b.png)
+The values of the Table card property determines what gets displayed on the widget. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
+
+![Screen Shot 2022-08-30 at 9 41 26 AM](https://user-images.githubusercontent.com/6119806/187453026-153635a9-6de7-4e0a-8068-ec10490a0a5a.png)
+
 
 
 
