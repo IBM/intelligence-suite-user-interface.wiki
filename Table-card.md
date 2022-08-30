@@ -50,54 +50,36 @@ Example query:
 <details>
 
 ```
-query OrderDetail($tenantId: String, $orderId: String) {
-  orderDetails: businessObjects(
+query supplyInventoryApproachingOutOfStock($tenantId: String, $locationFilter: BooleanExp = {CONSTANT_VALUE: true}, $categoryFilter: BooleanExp = {CONSTANT_VALUE: true}) {
+  supplyInventoryApproachingOutOfStock: businessObjects(
     hint: {viewId: "graph"}
-    simpleFilter: {tenantId: $tenantId, type: Order}
-    advancedFilter: {AND: [{EQUALS: [{SELECT: "orderType", type: STRING}, {VALUE: "INBOUND", type: STRING}]}, {EQUALS: [{SELECT: "id", type: STRING}, {VALUE: $orderId, type: STRING}]}]}
+    simpleFilter: {type: Inventory, tenantId: $tenantId}
+    advancedFilter: {AND: [{GREATER_THAN: [{SELECT: "quantityBelowLowerThreshold", type: FLOAT}, {VALUE: "0.0", type: FLOAT}]}, {GREATER_THAN: [{SELECT: "quantity", type: INT}, {type: INT, VALUE: "0"}]}, {EQUALS: [{SELECT: "inventoryType", type: STRING}, {VALUE: "ITEM", type: STRING}]}, $locationFilter, $categoryFilter]}
+    cursorParams: {sort: {fieldPath: "quantityBelowLowerThreshold", order: DESC}, first: 8}
   ) {
+    totalCount
     edges {
+      cursor
       object {
-        ... on Order {
-          orderIdentifier
-          buyer {
-            id
-            name
-            organizationIdentifier
-          }
-          vendor {
-            id
-            name
-            organizationIdentifier
-          }
-          shipFromInstructionLocation {
-            locationName
-            locationIdentifier
-          }
-          shipToLocation {
-            locationName
-            locationIdentifier
-          }
-          orderType
-          orderStatus
-          deliveryStatusByDate
-          shipmentStatusByDate
-          createdDate
-          requestedShipDate
-          plannedShipDate
-          lineCount
-          requestedDeliveryDate
+        ... on Inventory {
+          id
+          inventoryParentType
+          quantityBelowLowerThreshold
           quantity
-          plannedDeliveryDelay
-          estimatedDeliveryDelay
-          quantityUnits
-          totalValue
-          actualDeliveredDelay
-          orderValueCurrency
-          requestedShipDate
-          sourceLink
-          totalShippedQuantity
-          actualShipDelay
+          product {
+            id
+            partNumber
+            name
+            category {
+              id
+              name
+            }
+          }
+          location {
+            id
+            locationName
+            locationIdentifier
+          }
         }
       }
     }
@@ -117,7 +99,8 @@ Example query variables:
 
 {
   "tenantId": "{{ tenantId }}",
-  "orderId": "fa15029f-9ef8-432f-93de-1e48fd8bcda3"
+  "locationFilter": "{\"EQUALS_ANY\": [{\"SELECT\": \"location.id\", \"type\": \"STRING\"},{\"VALUES\": {{ supply.appliedFilters.Location.ids }}, \"type\": \"STRING\"}]}",
+  "categoryFilter": "{\"EQUALS_ANY\": [{\"SELECT\": \"product.category.id\", \"type\": \"STRING\"},{\"VALUES\": {{ supply.appliedFilters.Category.ids }}, \"type\": \"STRING\"}]}"
 }
 
 ```
@@ -140,60 +123,20 @@ Example transformation:
 
 {
 	"errors": "{{#? this.errors}}",
+	"pageInfo": "{{this.data.supplyInventoryApproachingOutOfStock.pageInfo}}",
+	"totalCount": "{{this.data.supplyInventoryApproachingOutOfStock.totalCount}}",
 	"results": {
-		"{{#each data.orderDetails.edges}}": {
-			"orderIdentifier": "{{this.object.orderIdentifier}}",
-			"lineCount": "{{this.object.lineCount}}",
-			"quantityUnits": "{{this.object.quantityUnits}}",
-			"shipToLocation": "{{this.object.shipToLocation.locationName}}",
-			"estimatedDeliveryDelay": "{{this.object.estimatedDeliveryDelay}}",
-			"requestedDeliveryDate": "{{this.object.requestedDeliveryDate}}",
-			"orderType": "{{this.object.orderType}}",
-			"deliveryStatusByDate": "{{this.object.deliveryStatusByDate}}",
-			"totalValue": "{{this.object.totalValue}}",
-			"createdDate": "{{this.object.createdDate}}",
-			"actualDeliveredDelay": "{{this.object.actualDeliveredDelay}}",
-			"orderValueCurrency": "{{this.object.orderValueCurrency}}",
-			"requestedShipDate": "{{this.object.requestedShipDate}}",
-			"sourceLink": "{{this.object.sourceLink }}",
-			"quantity": "{{this.object.quantity }}",
-			"totalShippedQuantity": "{{this.object.totalShippedQuantity}}",
-			"actualShipDelay": "{{this.object.actualShipDelay}}",
-			"shipmentStatusByDate": "{{this.object.shipmentStatusByDate}}",
-			"plannedDeliveryDelay": "{{this.object.plannedDeliveryDelay}}",
-			"shipFromLocation": "{{this.object.shipFromInstructionLocation.locationName}}",
-			"customerId": "{{#? this.object.buyer.id }}",
-			"customerTemplateLink": "DEFAULT_CUSTOMER_DETAIL_LAYOUT_TEMPLATE",
-			"supplierTemplateLink": "DEFAULT_SUPPLIER_DETAIL_LAYOUT_TEMPLATE",
-			"supplierId": "{{#? this.object.vendor.id}}",
-			"Customer": [
-				{
-					"{{#if (this.object.buyer.organizationIdentifier && this.object.buyer.name)}}": "{{this.object.buyer.organizationIdentifier}}, {{this.object.buyer.name}}"
-				},
-				{
-					"{{#elseif this.object.buyer.organizationIdentifier}}": "{{this.object.buyer.organizationIdentifier}}"
-				},
-				{
-					"{{#elseif this.buyer.name}}": "{{this.object.buyer.name}}"
-				},
-				{
-					"{{#else}}": "--"
-				}
-			],
-			"Supplier": [
-				{
-					"{{#if (this.object.vendor.organizationIdentifier && this.object.vendor.name)}}": "{{this.object.vendor.organizationIdentifier}}, {{this.object.vendor.name}}"
-				},
-				{
-					"{{#elseif this.object.vendor.organizationIdentifier}}": "{{this.object.vendor.organizationIdentifier}}"
-				},
-				{
-					"{{#elseif this.object.vendor.name}}": "{{this.object.vendor.name}}"
-				},
-				{
-					"{{#else}}": "--"
-				}
-			]
+		"{{#each this.data.supplyInventoryApproachingOutOfStock.edges}}": {
+			"cursor": "{{this.cursor}}",
+			"inventoryParentType": "{{this.object.inventoryParentType}}",
+			"id": "{{this.object.id}}",
+			"productId": "{{this.object.product.id}}",
+			"partNumber": "{{this.object.product.partNumber}}",
+			"partName": "{{this.object.product.name}}",
+			"quantity": "{{this.object.quantity}}",
+			"locationId": "{{this.object.location.id}}",
+			"locationName": "{{this.object.location.locationName}}",
+			"locationIdentifier": "{{this.object.location.locationIdentifier}}"
 		}
 	}
 }
