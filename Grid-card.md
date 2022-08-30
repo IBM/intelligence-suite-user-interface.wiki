@@ -82,7 +82,8 @@ Example query variables:
 
 </details>
 
-![Screen Shot 2022-08-29 at 3 20 35 PM](https://user-images.githubusercontent.com/6119806/187281551-a6cac8c8-1524-4efe-bacf-60d6f07c6927.png)
+![Screen Shot 2022-08-30 at 9 11 29 AM](https://user-images.githubusercontent.com/6119806/187445725-7abc8e15-706c-478a-bab6-d71aca6e504c.png)
+
 
 **TRANSFORMATION**
 
@@ -111,12 +112,14 @@ Example transformation:
 
 </details> 
 
-![Screen Shot 2022-08-29 at 3 22 16 PM](https://user-images.githubusercontent.com/6119806/187281552-eb7e7554-f76d-4b6e-84e8-354055b9ebe9.png)
+![Screen Shot 2022-08-30 at 9 11 38 AM](https://user-images.githubusercontent.com/6119806/187445767-69300524-79fe-48cb-8c05-588d6501852d.png)
+
 
 # Grid card property: Values
 
 The values of the Grid card property determines what gets displayed on the widget. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
 
-![Screen Shot 2022-08-29 at 3 24 03 PM](https://user-images.githubusercontent.com/6119806/187281814-fb3d1793-dfce-4b57-9af7-17912c38e205.png)
+![Screen Shot 2022-08-30 at 9 12 02 AM](https://user-images.githubusercontent.com/6119806/187445789-206c2531-54c2-4242-8fed-b1bd92bd8f6b.png)
+
 
 
