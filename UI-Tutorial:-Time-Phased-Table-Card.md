@@ -1,4 +1,4 @@
-## Time phased Table card
+# Overview
 
 This card is the replacement for the time series data table. 
 ![Time phased table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_timePhasedTable1.png)
