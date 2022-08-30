@@ -3,7 +3,7 @@
 1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#my-cards---create-new-card)
 1. [Samples - create Table card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#samples---create-Table-card-from-sample)
 1. [Required Table card properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Required-Table-card-properties)
-1. [Table card property: Queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Tablecard-property-queries)
+1. [Table card property: Queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Table-card-property-queries)
 1. [Table card property: Columns](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card#Table-card-property-columns)
 
 # What is a Table Card?
