@@ -8,7 +8,7 @@
 
 # What is Data Explorer?
 
-  Data explorer gives the user the ability to view all their data in one place by business object type. Once the user navigates to it via the left navigation panel under “Control Tower”, they will see a search bar and several tabs showing the data for this tenant. The user can filter on any individual tab, drill down on an id to view a detail page, and search for specific data on this page.
+  Data explorer gives the user the ability to view all their data in one place by business object type. Once the user navigates to it via the left navigation panel under “Control Tower”, they will see a search bar and several tabs showing the data for this tenant. The user can filter on any individual tab, drill down on an id to view a detail page, and search for specific data on this page. Note that not all types of data may have a corresponding detail page.
 
 ![Overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/data_explorer_overview.png)
 
