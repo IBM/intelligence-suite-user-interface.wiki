@@ -1,7 +1,7 @@
 # Overview
 1. [What is a Grid Card?](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#what-is-a-grid-card?)
 1. [My cards - Create new card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#my-cards---create-new-card)
-1. [Samples - create grid card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#samples---create-value-card-from-sample)
+1. [Samples - create grid card from sample](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#samples---create-grid-card-from-sample)
 1. [Required grid card properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#Required-Grid-card-properties)
 1. [Grid card property: Queries](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#Grid-card-property-queries)
 1. [Grid card property: Values](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card#Grid-card-property-values)
