@@ -27,6 +27,8 @@ To begin development, it is important to know that each page is based off of a l
 
  It is important to note that layout templates have different types. These types refer to what kind of page is being shown. Layout templates of type Dashboard will show up as a tab under Dashboards like so:
 
+![](https://github.com/IBM/intelligence-suite-user-interface/raw/main/images/home1.png)
+
 
 <details>
 <summary> Example configuration of the Inventory tab with one card </summary>
