@@ -34,7 +34,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Bar chart](Bar-chart)
 * [Meter chart](Meter-chart)
 * [Filter card](Filter-card)
-* [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
+* [Time Phased Table Card](Time-Phased-Table-Card)
 
 
 # Overall Understanding
