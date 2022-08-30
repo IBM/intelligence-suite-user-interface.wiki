@@ -1,4 +1,4 @@
-Welcome to the intelligence-suite-user-interface wiki! The intention of this wiki is to provide you with tutorials on how to construct the different UI pages and widgets that are available. 
+Welcome to the intelligence-suite-user-interface wiki! The intention of this wiki is to provide you with tutorials on how to construct the different UI pages and cards that are available. 
 
 # Overview
 
@@ -38,7 +38,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 
 
 # Overall Understanding
-* [Customizing widgets](Customizing-cards)
+* [Customizing cards](Customizing-cards)
 * [Layout optional features](Layout-optional-features)
 * [Terminology and Concepts](Terminology-and-Concepts)
 * [Widget Definition Properties](Widget-Definition-Properties)
@@ -56,12 +56,12 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
 * [UI Tutorial: Customizing value format within a card](UI-Tutorial%3A-Customizing-value-format-within-a-card)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
-* [UI Tutorial: How to center map widget on a different location](UI-Tutorial%3A-How-to-center-map-widget-on-a-different-location)
-* [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
-* [UI Tutorial: How to remove a widget from a page](UI-Tutorial%3A-How-to-remove-a-widget-from-a-page)
+* [UI Tutorial: How to center map card on a different location](UI-Tutorial%3A-How-to-center-map-card-on-a-different-location)
+* [UI Tutorial: Data table and iframe card interaction](UI-Tutorial%3A-Data-table-and-iframe-card-interaction)
+* [UI Tutorial: How to remove a card from a page](UI-Tutorial%3A-How-to-remove-a-card-from-a-page)
 * [UI Tutorial: Using alternate data sources in a card](UI-Tutorial%3A-Using-alternate-data-sources-in-a-card)
 * [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
-* [UI Tutorial: Export table widget data as CSV file](UI-Tutorial%3A-Export-table-widget-data-as-CSV-file)
+* [UI Tutorial: Export table card data as CSV file](UI-Tutorial%3A-Export-table-card-data-as-CSV-file)
 
 
 # Related Topics
