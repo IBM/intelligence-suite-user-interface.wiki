@@ -9,7 +9,7 @@
   * [Bar chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Bar-chart)
   * [Meter chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Meter-chart)
   * [Add filter selection to existing filter selection card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Add-filter-selection-to-existing-filter-selection-card)
-  * [UI Tutorial 6: Add new filters](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-6%3A-Add-new-filters)
+  * [Filter card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Filter-card)
   * [UI Tutorial 7: Metric widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-7%3A-Metric-widget)
   * [UI Tutorial 8: List widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-8%3A-List-widget)
   * [UI Tutorial 9: Modify detail page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-9%3A-Modify-detail-page)
