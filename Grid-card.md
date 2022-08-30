@@ -8,7 +8,7 @@
 
 # What is a Grid Card?
 
-A Grid card displays data in multiple columns without a table setup. It can be used when the user wants to highlight certain counts and take the user to a detail page to see more information .
+A Grid card displays different points of data in a grid format. It can be used when the user wants to highlight certain pieces of data.
 
 ![Screen Shot 2022-08-30 at 9 05 24 AM](https://user-images.githubusercontent.com/6119806/187444262-138db787-7890-404a-bcb1-95362620550d.png)
 
@@ -41,14 +41,14 @@ The required properties for the creation of a Grid card are:
 
 **QUERY**
 
-For a Grid card, any attribute coming back from a query can be displayed. However, "totalCount" is commonly the number to be displayed. 
+For a Grid card, any attribute coming back from a query can be displayed. 
 
 Example query:
 
 <details>
 
 ```
-query OrderDetailAccordion($tenantId: String, $orderId: String) {
+query OrderDetail($tenantId: String, $orderId: String) {
   orderDetails: businessObjects(
     hint: {viewId: "graph"}
     simpleFilter: {tenantId: $tenantId, type: Order}
@@ -127,7 +127,7 @@ Example query variables:
 
 **TRANSFORMATION**
 
-The transformation can be simple for this type of card. The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Values" section. Any calculation can be done on the data coming back at this point. In the following example, 100 is added to the value coming back from the query.
+ The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Values" section. Any calculation can be done on the data coming back at this point. In the following example, we are doing some checks to modify what is shown under the "Customer" and "Supplier" fields. 
 
 Example transformation:
 
@@ -204,7 +204,7 @@ Example transformation:
 
 # Grid card property: Values
 
-The values of the Grid card property determines what gets displayed on the widget. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
+The values of the Grid card property determines what gets displayed on the widget. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
 
 ![Screen Shot 2022-08-30 at 9 12 02 AM](https://user-images.githubusercontent.com/6119806/187445789-206c2531-54c2-4242-8fed-b1bd92bd8f6b.png)
 
