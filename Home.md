@@ -30,11 +30,10 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
 
 # Walkthrough: Creating cards through API
-* [UI Tutorial 2: Donut chart](UI-Tutorial-2%3A-Donut-chart)
-* [UI Tutorial 3: Bar chart](UI-Tutorial-3%3A-Bar-chart)
-* [UI Tutorial 4: Meter chart](UI-Tutorial-4%3A-Meter-chart)
-* [UI Tutorial 5: Add filters](UI-Tutorial-5%3A-Add-filters)
-* [UI Tutorial 6: Add new filters](UI-Tutorial-6%3A-Add-new-filters)
+* [Donut chart](Donut-chart)
+* [Bar chart](Bar-chart)
+* [Meter chart](Meter-chart)
+* [Filter card](Filter-card)
 * [UI Tutorial 9: Modify detail page](UI-Tutorial-9%3A-Modify-detail-page)
 * [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
 
