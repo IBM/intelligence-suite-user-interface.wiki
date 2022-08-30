@@ -20,7 +20,7 @@ Before getting started, [setup a GraphQL](https://github.ibm.com/SC-Shared-Servi
 To change the output of the data from an Infohub query, the following steps are conducted:
 Update the infohub query in the widget definition to use graphql aliasing. If a widget definition includes multiple queries, they are included in queries[0].fields unless a dependency exists between them. If a dependency exists between them, see [UI tutorial: Using transformations within a widget definition](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-Using-transformations-within-a-widget-definition#Special-case-multiple-queries-with-dependencies). For more information about graphql aliasing, see [Gatsby tip on running multiple queries graphQL aliases](https://dev.to/malroun1/gatsby-tip-on-running-multiple-queries-graphql-aliases-3l55).
 
-A data template must be created. This template tells uihub how to change the data. Test out your template [in the GitHub playground](https://selecttransform.github.io/playground/), replacing data with the data that comes back from your infohub query and template with the template you're trying out. Use Chrome to access the link if this process does not work. Your data template must resemble the following form:
+A data template must be created. This template tells uihub how to change the data. Test out your template [in the selectTransform playground](https://selecttransform.github.io/playground/), replacing data with the data that comes back from your infohub query and template with the template you're trying out. Use Chrome to access the link if this process does not work. Your data template must resemble the following form:
 
 ```
 {
