@@ -8,7 +8,7 @@
 
 # What is a Value Card?
 
-A value card displays data in multiple columns without a table setup. It can be used when the user wants to highlight certain counts and take the user to a detail page to see more information .
+A value card displays data in one or multiple columns without a table setup. It can be used when the user wants to highlight certain counts and take the user to a detail page to see more information .
 ![](https://media.github.ibm.com/user/110770/files/5eb37c80-27ad-11ed-879f-0930e1e293bd)
 
 
