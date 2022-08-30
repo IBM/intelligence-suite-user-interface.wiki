@@ -1,4 +1,5 @@
-This tutorial will walk through a customization example using SCIS production to add two cards and **understand events**.  An **event** is some action and bit of data thrown up in the air.  All cards on the screen see the event and can act on it. In this tutorial, we will make the table clickable.  And when a row is clicked, we will have two other cards that respond to the event and refresh their data.  
+# Overview
+This tutorial will walk through a customization example to add two cards and **understand card events**.  An **event** is some action and bit of data thrown up in the air.  All cards on the screen see the event and can act on it. In this tutorial, we will make the table clickable.  And when a row is clicked, we will have two other cards that respond to the event and refresh their data.  
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
