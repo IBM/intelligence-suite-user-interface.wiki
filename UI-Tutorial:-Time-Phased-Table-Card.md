@@ -1,6 +1,8 @@
 # Overview
 
-This card is the replacement for the time series data table. 
+This card is the replacement for the time series data table. The time phased data table is different from other data table cards since it's a transposed data table. As a result, a transformation is needed to format the data in a particular way since the transposed data table is not natively supported. 
+
+
 ![Time phased table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_timePhasedTable1.png)
 
 <details>
@@ -69,7 +71,7 @@ This card is the replacement for the time series data table.
 ```
 </details>
 
-The time phased data table is different from other data tables since its a transposed data table. As a result, we will need transformation to format the data in a particular way since transposed data table is not natively supported. Once we get the data from infohub we will need to use data transform this into a particular format such as:
+Once we get the data from the query,we will need to use data transform this into a particular format such as:
 
 
 <details>
