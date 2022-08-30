@@ -8,7 +8,7 @@
   * [Donut chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Donut-chart)
   * [Bar chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Bar-chart)
   * [Meter chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Meter-chart)
-  * [UI Tutorial 5: Add filters](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-5%3A-Add-filters)
+  * [Add filter selection to existing filter selection card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Add-filter-selection-to-existing-filter-selection-card)
   * [UI Tutorial 6: Add new filters](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-6%3A-Add-new-filters)
   * [UI Tutorial 7: Metric widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-7%3A-Metric-widget)
   * [UI Tutorial 8: List widget](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-8%3A-List-widget)
