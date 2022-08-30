@@ -50,6 +50,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 
 # Advanced Tutorials
 * [UI Tutorial: Card events](UI-Tutorial%3A-Card-events)
+* [UI Tutorial: Add filter selection to existing filter selection card](UI-Tutorial%3A-Add-filter-selection-to-existing-filter-selection-card)
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
