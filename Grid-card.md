@@ -48,14 +48,57 @@ Example query:
 <details>
 
 ```
-query dashboardMetrics($tenantId: String, $customerFilter: BooleanExp = {CONSTANT_VALUE: true}, $supplierFilter: BooleanExp = {CONSTANT_VALUE: true}, $originFilter: BooleanExp = {CONSTANT_VALUE: true}, $destinationFilter: BooleanExp = {CONSTANT_VALUE: true}) {
-  openSalesOrder: businessObjects(
-    advancedFilter: {AND: [{EQUALS: [{SELECT: "shipmentStatusByDate", type: STRING}, {type: STRING, VALUE: "NOT_SHIPPED"}]}, {EQUALS: [{SELECT: "orderType", type: STRING}, {type: STRING, VALUE: "OUTBOUND"}]}, $customerFilter, $supplierFilter, $originFilter, $destinationFilter]}
-    cursorParams: {first: 0}
+query OrderDetailAccordion($tenantId: String, $orderId: String) {
+  orderDetails: businessObjects(
     hint: {viewId: "graph"}
     simpleFilter: {tenantId: $tenantId, type: Order}
+    advancedFilter: {AND: [{EQUALS: [{SELECT: "orderType", type: STRING}, {VALUE: "INBOUND", type: STRING}]}, {EQUALS: [{SELECT: "id", type: STRING}, {VALUE: $orderId, type: STRING}]}]}
   ) {
-    totalCount
+    edges {
+      object {
+        ... on Order {
+          orderIdentifier
+          buyer {
+            id
+            name
+            organizationIdentifier
+          }
+          vendor {
+            id
+            name
+            organizationIdentifier
+          }
+          shipFromInstructionLocation {
+            locationName
+            locationIdentifier
+          }
+          shipToLocation {
+            locationName
+            locationIdentifier
+          }
+          orderType
+          orderStatus
+          deliveryStatusByDate
+          shipmentStatusByDate
+          createdDate
+          requestedShipDate
+          plannedShipDate
+          lineCount
+          requestedDeliveryDate
+          quantity
+          plannedDeliveryDelay
+          estimatedDeliveryDelay
+          quantityUnits
+          totalValue
+          actualDeliveredDelay
+          orderValueCurrency
+          requestedShipDate
+          sourceLink
+          totalShippedQuantity
+          actualShipDelay
+        }
+      }
+    }
   }
 }
 
@@ -72,10 +115,7 @@ Example query variables:
 
 {
   "tenantId": "{{ tenantId }}",
-  "customerFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"buyer.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Customer.ids }}, \"type\": \"STRING\" } ] }",
-  "supplierFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"vendor.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Supplier.ids }}, \"type\": \"STRING\" } ] }",
-  "originFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"shipFromLocation.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Origin.ids }}, \"type\": \"STRING\" } ] }",
-  "destinationFilter": "{ \"EQUALS_ANY\": [ {\"SELECT\": \"shipToLocation.id\", \"type\": \"STRING\" }, { \"VALUES\": {{ inventory.appliedFilters.Destination.ids }}, \"type\": \"STRING\" } ] }"
+  "orderId": "fa15029f-9ef8-432f-93de-1e48fd8bcda3"
 }
 
 ```
@@ -97,15 +137,62 @@ Example transformation:
 
 {
 	"errors": "{{#? this.errors}}",
-	"pageInfo": "{}",
-	"totalCount": [
-		"{{this.data.openSalesOrder.totalCount}}"
-	],
-	"results": [
-		{
-			"openSalesOrdersCount": "{{this.data.openSalesOrder.totalCount + 100}}"
+	"results": {
+		"{{#each data.orderDetails.edges}}": {
+			"orderIdentifier": "{{this.object.orderIdentifier}}",
+			"lineCount": "{{this.object.lineCount}}",
+			"quantityUnits": "{{this.object.quantityUnits}}",
+			"shipToLocation": "{{this.object.shipToLocation.locationName}}",
+			"estimatedDeliveryDelay": "{{this.object.estimatedDeliveryDelay}}",
+			"requestedDeliveryDate": "{{this.object.requestedDeliveryDate}}",
+			"orderType": "{{this.object.orderType}}",
+			"deliveryStatusByDate": "{{this.object.deliveryStatusByDate}}",
+			"totalValue": "{{this.object.totalValue}}",
+			"createdDate": "{{this.object.createdDate}}",
+			"actualDeliveredDelay": "{{this.object.actualDeliveredDelay}}",
+			"orderValueCurrency": "{{this.object.orderValueCurrency}}",
+			"requestedShipDate": "{{this.object.requestedShipDate}}",
+			"sourceLink": "{{this.object.sourceLink }}",
+			"quantity": "{{this.object.quantity }}",
+			"totalShippedQuantity": "{{this.object.totalShippedQuantity}}",
+			"actualShipDelay": "{{this.object.actualShipDelay}}",
+			"shipmentStatusByDate": "{{this.object.shipmentStatusByDate}}",
+			"plannedDeliveryDelay": "{{this.object.plannedDeliveryDelay}}",
+			"shipFromLocation": "{{this.object.shipFromInstructionLocation.locationName}}",
+			"customerId": "{{#? this.object.buyer.id }}",
+			"customerTemplateLink": "DEFAULT_CUSTOMER_DETAIL_LAYOUT_TEMPLATE",
+			"supplierTemplateLink": "DEFAULT_SUPPLIER_DETAIL_LAYOUT_TEMPLATE",
+			"supplierId": "{{#? this.object.vendor.id}}",
+			"Customer": [
+				{
+					"{{#if (this.object.buyer.organizationIdentifier && this.object.buyer.name)}}": "{{this.object.buyer.organizationIdentifier}}, {{this.object.buyer.name}}"
+				},
+				{
+					"{{#elseif this.object.buyer.organizationIdentifier}}": "{{this.object.buyer.organizationIdentifier}}"
+				},
+				{
+					"{{#elseif this.buyer.name}}": "{{this.object.buyer.name}}"
+				},
+				{
+					"{{#else}}": "--"
+				}
+			],
+			"Supplier": [
+				{
+					"{{#if (this.object.vendor.organizationIdentifier && this.object.vendor.name)}}": "{{this.object.vendor.organizationIdentifier}}, {{this.object.vendor.name}}"
+				},
+				{
+					"{{#elseif this.object.vendor.organizationIdentifier}}": "{{this.object.vendor.organizationIdentifier}}"
+				},
+				{
+					"{{#elseif this.object.vendor.name}}": "{{this.object.vendor.name}}"
+				},
+				{
+					"{{#else}}": "--"
+				}
+			]
 		}
-	]
+	}
 }
 
 ```
