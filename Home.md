@@ -54,7 +54,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
-* [UI Tutorial: Customizing value format within a widget](UI-Tutorial%3A-Customizing-value-format-within-widget)
+* [UI Tutorial: Customizing value format within a card](UI-Tutorial%3A-Customizing-value-format-within-a-card)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
 * [UI Tutorial: How to center map widget on a different location](UI-Tutorial%3A-How-to-center-map-widget-on-a-different-location)
 * [UI Tutorial: Data table and iframe widget interaction](UI-Tutorial%3A-Data-table-and-iframe-widget-interaction)
