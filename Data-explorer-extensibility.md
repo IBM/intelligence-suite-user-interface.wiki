@@ -43,7 +43,7 @@ If I am an admin user and want to make tenant level changes to the table cards o
 - using customTemplate on a column (i.e. columns[0].cell.customTemplate) 
 
 **How to use:**
-- see [this wiki page](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/How-to-use-subscription-overrides-to-make-tenant-level-customizations#make-customizations-to-any-widget-on-a-tenant-level) 
+- see [Customizing cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards#override-method) 
 
 ## Approach 2: Make tenant level changes via widget definition with tenant id
 
