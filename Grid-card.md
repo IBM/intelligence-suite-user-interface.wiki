@@ -9,23 +9,21 @@
 # What is a Grid Card?
 
 A Grid card displays different points of data in a grid format. It can be used when the user wants to highlight certain pieces of data.
-
-![Screen Shot 2022-08-30 at 9 05 24 AM](https://user-images.githubusercontent.com/6119806/187444262-138db787-7890-404a-bcb1-95362620550d.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_overview1.png)
 
 
 # My cards - create new card
 
 From the my cards tab, click "Create new card". On the next page, under "Properties", select "Grid card" from the list of available card types. 
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_createnew1.png)
 
-![](https://media.github.ibm.com/user/110770/files/d503af00-27ac-11ed-995e-3343d64c6a8d)
-
-![Screen Shot 2022-08-30 at 9 06 14 AM](https://user-images.githubusercontent.com/6119806/187444407-4bf2493f-492d-4a78-9c1a-8f748e3aa4d6.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_createNew2.png)
 
 # Samples - create grid card from sample
 
 From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Grid". 
 
-![Screen Shot 2022-08-30 at 9 07 32 AM](https://user-images.githubusercontent.com/6119806/187444674-0c8214fd-ab54-4a76-8d0e-8db113453f9c.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_sample1.png)
 
 
 # Required Grid card properties
@@ -122,7 +120,7 @@ Example query variables:
 
 </details>
 
-![Screen Shot 2022-08-30 at 9 11 29 AM](https://user-images.githubusercontent.com/6119806/187445725-7abc8e15-706c-478a-bab6-d71aca6e504c.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_queries1.png)
 
 
 **TRANSFORMATION**
@@ -198,15 +196,13 @@ Example transformation:
 ```
 
 </details> 
-
-![Screen Shot 2022-08-30 at 9 11 38 AM](https://user-images.githubusercontent.com/6119806/187445767-69300524-79fe-48cb-8c05-588d6501852d.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_transformation1.png)
 
 
 # Grid card property: Values
 
 The values of the Grid card property determines what gets displayed on the widget. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
-
-![Screen Shot 2022-08-30 at 9 12 02 AM](https://user-images.githubusercontent.com/6119806/187445789-206c2531-54c2-4242-8fed-b1bd92bd8f6b.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_values1.png)
 
 
 # Related Topics
