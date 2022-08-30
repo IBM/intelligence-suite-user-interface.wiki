@@ -8,26 +8,24 @@
 
 # What is a Table Card?
 
-A table card displays a large amount of data in a table format. It can be used when the user wants to display a large set of data's attributes in one place and can potentially link out to detail pages. 
+A table card displays a large amount of data in a table format. It can be used when the user wants to display a large set of data attributes in one place and can potentially link out to detail pages. 
 
-![Screen Shot 2022-08-30 at 9 40 22 AM](https://user-images.githubusercontent.com/6119806/187452731-28280e69-cc31-4fa6-8e8d-0b6a510b2b7d.png)
-
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_overview1.png)
 
 
 # My cards - create new card
 
 From the my cards tab, click "Create new card". On the next page, under "Properties", select "Table card" from the list of available card types. 
 
-![](https://media.github.ibm.com/user/110770/files/d503af00-27ac-11ed-995e-3343d64c6a8d)
-![Screen Shot 2022-08-30 at 9 40 35 AM](https://user-images.githubusercontent.com/6119806/187452784-7c41704f-9c01-491b-8ea1-e611455d14d8.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_createNew1.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_createNew2.png)
 
 
 # Samples - create table card from sample
 
 From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Table". 
 
-![Screen Shot 2022-08-30 at 9 40 45 AM](https://user-images.githubusercontent.com/6119806/187452825-92595fdf-e4ce-4321-b68f-f3a68ad637d5.png)
-
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_sample1.png)
 
 
 # Required Table card properties
@@ -107,7 +105,7 @@ Example query variables:
 
 </details>
 
-![Screen Shot 2022-08-30 at 9 41 07 AM](https://user-images.githubusercontent.com/6119806/187452933-a47e58e0-2deb-42f0-9cd6-d6605b597805.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_queries1.png)
 
 
 
@@ -145,16 +143,15 @@ Example transformation:
 
 </details> 
 
-![Screen Shot 2022-08-30 at 9 41 17 AM](https://user-images.githubusercontent.com/6119806/187452970-34169265-24dc-4028-8d3a-b6c96330b9e9.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_transformation1.png)
 
 
 
 # Table card property: Columns
 
-The columns of the Table card property determines what gets displayed on the widget.  
+The columns of the Table card property determines what gets displayed on the card.  
 
-![Screen Shot 2022-08-30 at 9 41 26 AM](https://user-images.githubusercontent.com/6119806/187453026-153635a9-6de7-4e0a-8068-ec10490a0a5a.png)
-
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/table_card_columns1.png)
 
 # Related Topics
 
