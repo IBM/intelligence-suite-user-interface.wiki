@@ -201,7 +201,7 @@ Example transformation:
 
 # Grid card property: Values
 
-The values of the Grid card property determines what gets displayed on the widget. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
+The values of the Grid card property determines what gets displayed on the card. In this example, we have chosen to only show a subset of the values we are getting back from the transformation (for example, we don't include "Supplier"). 
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_values1.png)
 
 
