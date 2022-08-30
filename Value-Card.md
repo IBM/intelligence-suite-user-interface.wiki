@@ -9,22 +9,20 @@
 # What is a Value Card?
 
 A value card displays data in one or multiple columns/rows (depending on the card's height and width) without a table setup. It can be used when the user wants to highlight certain counts and take the user to a detail page to see more information .
-![](https://media.github.ibm.com/user/110770/files/5eb37c80-27ad-11ed-879f-0930e1e293bd)
-![Screen Shot 2022-08-30 at 9 35 18 AM](https://user-images.githubusercontent.com/6119806/187451168-11af3ba0-bca1-412c-bce7-98cf63205721.png)
-
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_overview1.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_overview2.png)
 
 # My cards - create new card
 
 From the my cards tab, click "Create new card". On the next page, under "Properties", select "Value card" from the list of available card types. 
 
-![](https://media.github.ibm.com/user/110770/files/d503af00-27ac-11ed-995e-3343d64c6a8d)
-![](https://media.github.ibm.com/user/110770/files/d59c4580-27ac-11ed-876a-810b704bf84b)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew1.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew2.png)
 
 # Samples - create value card from sample
 
 From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Value". 
-
-![](https://media.github.ibm.com/user/110770/files/d59c4580-27ac-11ed-99a9-d40f32fae42a)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_fromSample1.png)
 
 # Required Value card properties
 
@@ -80,7 +78,7 @@ Example query variables:
 
 </details>
 
-![Screen Shot 2022-08-29 at 3 20 35 PM](https://user-images.githubusercontent.com/6119806/187281551-a6cac8c8-1524-4efe-bacf-60d6f07c6927.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_queries.png)
 
 **TRANSFORMATION**
 
@@ -109,13 +107,13 @@ Example transformation:
 
 </details> 
 
-![Screen Shot 2022-08-29 at 3 22 16 PM](https://user-images.githubusercontent.com/6119806/187281552-eb7e7554-f76d-4b6e-84e8-354055b9ebe9.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_transformation1.png)
 
 # Value card property: Values
 
 The values of the Value card property determines what gets displayed on the widget. For example, in the following screenshot, "openSalesOrderCount" is the number behind the "131 Orders".
 
-![Screen Shot 2022-08-29 at 3 24 03 PM](https://user-images.githubusercontent.com/6119806/187281814-fb3d1793-dfce-4b57-9af7-17912c38e205.png)
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_values1.png)
 
 # Related Topics
 
