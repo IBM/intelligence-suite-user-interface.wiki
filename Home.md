@@ -34,7 +34,6 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Bar chart](Bar-chart)
 * [Meter chart](Meter-chart)
 * [Filter card](Filter-card)
-* [UI Tutorial 9: Modify detail page](UI-Tutorial-9%3A-Modify-detail-page)
 * [UI Tutorial: Time Phased Table Widget](UI-Tutorial%3A-Time-Phased-Table-Widget)
 
 
@@ -50,6 +49,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [User management](User-management)
 
 # Advanced Tutorials
+* [UI Tutorial: Card events](UI-Tutorial%3A-Card-events)
 * [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
