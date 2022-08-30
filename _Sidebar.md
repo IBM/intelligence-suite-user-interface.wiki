@@ -27,7 +27,7 @@
   * [Filter card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Filter-card)
 
 #### Advanced Tutorials
-  * [UI Tutorial: Card events](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial-9%3A-Card-events)
+  * [UI Tutorial: Card events](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Card-events)
   * [UI Tutorial: Adding attribute search to a page](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Adding-attribute-search-to-a-page)
   * [UI Tutorial: Add links to Ids](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Add-links-to-Ids)
   * [UI Tutorial: Custom UI Data Templates](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Custom-UI-Data-Templates)
