@@ -13,7 +13,7 @@ This page will walk through a customization example using SCIS production to cre
 
 
 # Goal 
-We will start with a tab similar to what we created in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1).  We will add a new donut chart card to show groupings of days of supply inventory.  Our query is not advanced, as the purpose is to show card creation.  
+We will add a new donut chart card to show groupings of days of supply inventory.  Our query is not advanced, as the purpose is to show card creation.  
 
 ![Donut chart outcome](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart1.png)
 
