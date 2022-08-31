@@ -19,12 +19,13 @@
   * [Table card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card)
   * [UI Tutorial: How to use transformations within a widget definition to customize a card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
 
-#### Walkthrough: Creating cards through API
+#### Walkthrough: Creating and editing cards through API
   * [Donut chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Donut-chart)
   * [Bar chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Bar-chart)
   * [Meter chart](https://github.com/IBM/intelligence-suite-user-interface/wiki/Meter-chart)
   * [Filter card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Filter-card)
   * [Time Phased Table Card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Time-Phased-Table-Card)
+  * [Customizing cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards)
 
 #### Advanced Tutorials
   * [UI Tutorial: Card events](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Card-events)
@@ -38,7 +39,6 @@
   * [UI Tutorial: Data table and iframe card interaction](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Data-table-and-iframe-card-interaction)
 
 #### Overall Understanding
-  * [Customizing cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards)
   * [Layout optional features](https://github.com/IBM/intelligence-suite-user-interface/wiki/Layout-optional-features)
   * [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts)
   * [Troubleshooting IH queries from UI](https://github.com/IBM/intelligence-suite-user-interface/wiki/Troubleshooting-IH-queries-from-UI)
