@@ -2,7 +2,7 @@ This page will walk through a customization example using SCIS to **add a new fi
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
-* [Widget Management Service APIs](Widget-Management-API)  
+* [Widget Management Service APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service/#getEntitledWidgetDefinitionByIdUsingGET)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
 * [jsontostring.com](https://jsontostring.com/)
