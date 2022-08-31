@@ -618,7 +618,6 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 
 
 ## Step 4: Assign the new Widget Definition to a layout and create a subscription 
-For this step we will use the tutorial in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1) as our test layout.    
 
 1. Now that we have a widget, we need to subscribe the widget to the tenant account. This will allow the account to use the widget. i.e.
 
