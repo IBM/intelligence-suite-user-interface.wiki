@@ -196,6 +196,7 @@ Example transformation:
 ```
 
 </details> 
+
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/grid_card_transformation1.png)
 
 
