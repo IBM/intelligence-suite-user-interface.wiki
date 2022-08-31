@@ -59,9 +59,6 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: How to center map card on a different location](UI-Tutorial%3A-How-to-center-map-card-on-a-different-location)
 * [UI Tutorial: Data table and iframe card interaction](UI-Tutorial%3A-Data-table-and-iframe-card-interaction)
 * [UI Tutorial: How to remove a card from a page](UI-Tutorial%3A-How-to-remove-a-card-from-a-page)
-* [UI Tutorial: Using alternate data sources in a card](UI-Tutorial%3A-Using-alternate-data-sources-in-a-card)
-* [UI Tutorial: Working with date and time information](UI-Tutorial%3A-Working-with-Date-and-Time-Information)
-* [UI Tutorial: Export table card data as CSV file](UI-Tutorial%3A-Export-table-card-data-as-CSV-file)
 
 
 # Related Topics
