@@ -54,7 +54,8 @@ After a query is added, what columns to show can be configured. A list of possib
 
 After selecting which columns to show under "Available", going to "Selected" allows the user to format the column label.
 
-![Screen Shot 2022-08-31 at 10 28 55 AM](https://user-images.githubusercontent.com/6119806/187704351-0595a843-6b46-4240-be9c-8a3efc84f00a.png)
+![Screen Shot 2022-08-31 at 10 31 06 AM](https://user-images.githubusercontent.com/6119806/187704868-e9de31ce-de43-4eae-b605-713c8f44a579.png)
+
 
 
 Clicking on the "edit" button next to the attribute will show the label value. By default, the label matches the column attribute. This can be changed by changing the text under "Label (optional)". 
