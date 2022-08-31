@@ -48,9 +48,24 @@ Once you click “Add” on the queries section, you are taken to a GraphiQL edi
 
 # About Columns section
 
-After a query is added, what columns to show can be configured. A list of possible attributes from the transformation to show will be displayed and any can be selected. 
+After a query is added, what columns to show can be configured. A list of possible attributes from the transformation to show will be displayed and any can be selected under "Available". 
 
 ![Columns](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_columns.png)
+
+After selecting which columns to show under "Available", going to "Selected" allows the user to format the column label.
+
+![Screen Shot 2022-08-31 at 10 28 55 AM](https://user-images.githubusercontent.com/6119806/187704351-0595a843-6b46-4240-be9c-8a3efc84f00a.png)
+
+
+Clicking on the "edit" button next to the attribute will show the label value. By default, the label matches the column attribute. This can be changed by changing the text under "Label (optional)". 
+
+![Screen Shot 2022-08-31 at 10 30 49 AM](https://user-images.githubusercontent.com/6119806/187704294-3266dabc-017f-4dcd-a9dd-8a900784f1e5.png)
+
+
+The user can also change what type of data is shown in the column. Under Cell - "Value", the user can see what the value of that column is, this cannot be changed. Under "template", the user can change what type of value the column's cells are. For example, the user can change the column to present as a date.
+
+![Screen Shot 2022-08-31 at 10 30 49 AM](https://user-images.githubusercontent.com/6119806/187704263-8b445259-e290-4114-88a6-99babc7c2a38.png)
+
 
 Once the user is satisfied with the card, they can hit “save” and exit to see their newly created card under “My cards”. It can be modified again at any time by clicking on it from the “My cards” page. 
 
