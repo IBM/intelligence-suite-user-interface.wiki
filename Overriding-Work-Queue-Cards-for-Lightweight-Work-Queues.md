@@ -492,20 +492,3 @@ For all cards that we do not want to show on this page, we need to make the same
 
 * UPDATE tenant level subscription of widget: `PUT {{API_URL}}/api/v1/wms/subscriptions/<subscription_id>` (same body as create above -> NOTE: always save the tenant level subscription somewhere in case it needs to be restored to a previous version)
 * DELETE tenant level subscription of widget: `DELETE {{API_URL}}/api/v1/wms/subscriptions/<subscription_id>` (NOTE: always save the tenant level subscription somewhere in case it needs to be restored)
-
-***
-
-
-# Related Topics
-
-* [Recommended: Loading data by using CSV files](https://github.com/IBM/intelligence-suite/wiki/Loading-data-by-using-CSV-files) It is recommended that you use a flat file simple canonical CSV format for your data loads, so that your data is easy to build, consume, and initially load. CSV files are the recommended method because they can be used to efficiently set up demo data, daily data integration, and automated data loads for production data.
-
-* [Exploring the data model](https://github.com/IBM/intelligence-suite/wiki/Exploring-the-data-model) The data model demonstrates the relationships between the data objects used by the Intelligence Suite. The data that you load is used to populate the Control Tower dashboards and details pages.
-
-* [Data Import 101 Tutorial](https://github.com/IBM/intelligence-suite/wiki/Tutorial-Data-Import-101)
-
-    Learn to import bulk data by creating import rules and by uploading object files to IBM Cloud Object Storage.
-
-* [Data Import 102 Tutorial](https://github.com/IBM/intelligence-suite-data-platform/wiki/Tutorial-Data-Import-102)
-
-    Learn to import bulk CSV data by creating import rules with transform and by uploading CSV object files to IBM Cloud Object Storage.
