@@ -11,7 +11,7 @@
 ## Prerequisite steps
 
 
-Before getting started, [setup GraphQL](hhttps://github.com/IBM/intelligence-suite/wiki/Tutorial-GraphQL-Introspection). Reference the steps mentioned through this link.
+Before getting started, [setup GraphQL](hhttps://github.com/IBM/intelligence-suite/wiki/Tutorial-GraphQL-Introspection). Reference the steps mentioned [here](https://github.com/IBM/intelligence-suite/wiki/Tutorial-GraphQL-Introspection).
 
 
 # Create a transformation within a widget definition
