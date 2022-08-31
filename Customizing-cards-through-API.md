@@ -1,3 +1,7 @@
+# Summary
+
+A user can customize any card through card builder or through API calls. This page outlines the different approaches to do so. 
+
 # Overview
 1. [Grab Widget Definition Information](#grab-widget-definition-information)
 1. [Update Tenant Widget Definition Method](#update-tenant-widget-definition-method)
@@ -9,6 +13,7 @@ There may be times when a user would like to make a small change to an out-of-th
 
 ![customizing widgets flow chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/customizingWidgets1.png)
 
+Creating a card through card builder is the equivalent of doing the "Copy Then Branch" method (if creating from a sample).
 
 # Grab Widget Definition Information
 
