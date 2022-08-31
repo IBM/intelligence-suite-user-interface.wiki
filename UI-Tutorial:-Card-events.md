@@ -3,7 +3,7 @@ This tutorial will walk through a customization example to add two cards and **u
 
 # Links
 * [Supply Chain Intelligence Suite APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/)  
-* [Widget Management Service APIs](Widget-Management-API)  
+* [Widget Management Service APIs](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service)  
 * [Widget Definition Properties Dictionary](Widget-Definition-Properties)  
 * [Select Transform Playground](https://selecttransform.github.io/playground/)  
 * [jsontostring.com](https://jsontostring.com/)
@@ -31,7 +31,7 @@ In the following examples, you need to make suitable replacements for the follow
 
 ## Step 1: Update the existing card  
 
-In [tutorial 8](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-8) we create the widget definition `CUSTOM_DASHBOARD_INVENTORY_TABLE_VIEW_ALL`.  In this tutorial we will update the card in the following ways: 
+In this tutorial we will update the card in the following ways: 
 * We make it unmovable
 * We will auto resize to the inner content
 * We will make the rows selectable 
