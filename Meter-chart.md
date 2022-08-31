@@ -34,7 +34,7 @@ The meter chart card is not yet available on the Card builder page so it must be
 In the following examples, you need to make suitable replacements for the following: `<INSERT_YOUR_ORG_ID_HERE>`, `<INSERT_YOUR_TENANT_ID_HERE>`, `<redacted>`
 
 ## Step 1: Create a query to fetch data and transformation
-1. This step is needed for all cards, but in this case we will use the query from [Example 2](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-2).  They look like:
+1. This step is needed for all cards. In this case, we'll use the query:
 
 ```  
 query daysOfSupplyBreakdown($tenantId: String) {
@@ -349,8 +349,6 @@ curl --location --request POST 'https://api.ibm.com/supplychainui/run/na/api/v1/
 </details>  
 
 ## Step 3: Assign the new Widget Definition to a layout and create a subscription 
-For this step we will use the tutorial in [Example 1](https://github.ibm.com/SC-Shared-Services/planning-UIHub/wiki/SCIS-Customization-Example-1) as our test layout.    
-
 1. Now that we have a widget, we need to subscribe the widget to the tenant account. This will allow the account to use the widget. i.e.
 
 ```  
