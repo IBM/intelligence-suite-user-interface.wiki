@@ -41,9 +41,11 @@ The third tab allows the user to:
 
 # About Queries section
 
-Once you click “Add” on the queries section, you are taken to a GraphiQL editor. For more information on GraphQL queries, please see: [setting up GraphQL](https://github.com/IBM/intelligence-suite/wiki/Tutorial-GraphQL-Introspection). Every query requires a transformation that is applied to the query. A sample one will be present initially. For more information on this property, please see [UI Tutorial: How to use transformations within a widget definition to customize a card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card). Multiple queries can be added if need be. 
-
+Once you click “Add” on the queries section, you are taken to a GraphiQL editor where you can define a query that will retrieve the data to display in the card. Creating a good query is the most complex aspect of a card definition. For more information on GraphQL queries, see: [setting up GraphQL](https://github.com/IBM/intelligence-suite/wiki/Tutorial-GraphQL-Introspection). Often it is easiest to find an existing card that is similar to the one you want to create, and then copy and modify that query in your new card. Once the query is populated, the triangular play button in the GraphiQl interface will execute the query against the data in your organization and show the result on the right hand side. Adjust your query as needed until the data your card need is displayed.
 ![Query](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_query1.png)
+
+A transformation normalizes the output of your query so that it can be displayed in your card. Every query requires a transformation that is applied to the query, and a sample one will be present initially. For more information on this property, please see [UI Tutorial: How to use transformations within a widget definition to customize a card](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial:-How-to-use-transformations-within-a-widget-definition-to-customize-a-card). Multiple queries can be added if need be. 
+
 ![Transformation](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_transform.png)
 
 # About Columns section
