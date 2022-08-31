@@ -26,6 +26,7 @@
   * [Filter card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Filter-card)
   * [Time Phased Table Card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Time-Phased-Table-Card)
   * [Customizing cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards)
+  * [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties)
 
 #### Advanced Tutorials
   * [UI Tutorial: Card events](https://github.com/IBM/intelligence-suite-user-interface/wiki/UI-Tutorial%3A-Card-events)
@@ -43,7 +44,6 @@
   * [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts)
   * [Troubleshooting IH queries from UI](https://github.com/IBM/intelligence-suite-user-interface/wiki/Troubleshooting-IH-queries-from-UI)
   * [User management](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management)
-  * [Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties)
   * [Card and Layout States](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-and-Layout-States)
   * [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API)
   * [Card Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-Types)
