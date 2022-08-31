@@ -3,6 +3,7 @@
 1. [Update Tenant Widget Definition Method](#update-tenant-widget-definition-method)
 1. [Copy Then Branch Method](#copy-then-branch-method)
 1. [Override Method](#override-method)
+1. [Changing empty or error state](#changing-empty-or-error-state)
 
 There may be times when a user would like to make a small change to an out-of-the-box widget definition for their particular tenant. For example, they would like to change a column name on a data table to another string. These are the options the user has: 
 
@@ -68,4 +69,6 @@ For example:
 If we want to make a change to any card on a work queue page, our **only** option is to use subscription overrides because all work queues share the same layout templates and widget definitions. Please see the [Overriding Work Queue cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Overriding-Work-Queue-Cards-for-Standard-Work-Queues) on overriding work queues widget definitions. 
 
 
-***
+# Changing empty or error state
+
+If the user wants to change the default empty or error state of a card, the widget definition will need to be updated via API call. See [Configuring empty or error states of a card or layout](https://github.com/IBM/intelligence-suite-user-interface/wiki/Configuring-empty-or-error-states-of-a-card-or-layout).
