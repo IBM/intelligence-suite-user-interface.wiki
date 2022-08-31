@@ -41,7 +41,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Layout optional features](Layout-optional-features)
 * [Widget Definition Properties](Widget-Definition-Properties)
 * [Card and Layout States](Card-and-Layout-States)
-* [Widget Management API](Widget-Management-API)
+* [Widget Management API](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service)
 * [Card Types](Card-Types)
 
 # Advanced Tutorials
