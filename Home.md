@@ -9,17 +9,11 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 
 ![Overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/home1.png)
 
-# Builder content
+# Building cards
 * [Card builder](Card-builder)
-* [Dashboard builder](Dashboard-builder)
-
-# Data explorer content
-* [Data explorer overview](Data-explorer)
-* [Data explorer extensibility](Data-explorer-extensibility)
-
-# Work queues content
-* [Overriding work queue cards for Standard Work Queues](Overriding-Work-Queue-Cards-for-Standard-Work-Queues)
-* [Overriding work queue cards for Lightweight Work Queues](Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
+* [Card Types](Card-Types)
+* [Customizing cards through API](Customizing-cards-through-api)
+* [Card/Widget Definition Properties](Widget-Definition-Properties)
 
 # Walkthrough: Creating cards through Builders
 * [Value card](Value-card)
@@ -33,14 +27,21 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Meter chart](Meter-chart)
 * [Filter card](Filter-card)
 * [Time Phased Table Card](Time-Phased-Table-Card)
-* [Customizing cards](Customizing-cards)
-* [Widget Definition Properties](Widget-Definition-Properties)
 
+# Building dashboards
+* [Dashboard builder](Dashboard-builder)
+
+# Data explorer content
+* [Data explorer overview](Data-explorer)
+* [Data explorer extensibility](Data-explorer-extensibility)
+
+# Work queues content
+* [Overriding work queue cards for Standard Work Queues](Overriding-Work-Queue-Cards-for-Standard-Work-Queues)
+* [Overriding work queue cards for Lightweight Work Queues](Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
 
 # Overall Understanding
 * [Terminology and Concepts](Terminology-and-Concepts)
 * [Widget Management API](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service)
-* [Card Types](Card-Types)
 
 # Advanced Tutorials
 * [UI Tutorial: Card events](UI-Tutorial%3A-Card-events)
@@ -51,5 +52,3 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [UI Tutorial: How to center map card on a different location](UI-Tutorial%3A-How-to-center-map-card-on-a-different-location)
 * [UI Tutorial: Data table and iframe card interaction](UI-Tutorial%3A-Data-table-and-iframe-card-interaction)
 * [UI Tutorial: How to remove a card from a page](UI-Tutorial%3A-How-to-remove-a-card-from-a-page)
-
-
