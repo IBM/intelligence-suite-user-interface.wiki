@@ -11,7 +11,7 @@ See https://carbondesignsystem.com/patterns/empty-states-pattern/#anatomy
 |-------|-------------|
 | title | Describe the issue |
 | body  | Explain the next action to populate the space and/or the reason for the issue |
-| image | (Optional) A non-interactive image that relates to the situation. Currently supported images can be seen as part of the `imageMap` [here](https://github.ibm.com/SC-Shared-Services/uihub-core-ui/blob/bfc618ca8c7658d4e4e7cbb0c344c3af4ce2b5ea/libs/dashboard/feature-widgets/src/lib/components/widget-wrapper/widget-states/widget-state.component.ts#L31-L37) |
+| image | (Optional) A non-interactive image that relates to the situation. Currently supported images can be seen as part of the `imageMap`  |
 
 
 ### Implementing states
