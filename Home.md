@@ -16,12 +16,10 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 # Data explorer content
 * [Data explorer overview](Data-explorer)
 * [Data explorer extensibility](Data-explorer-extensibility)
-* [Data explorer queries](Queries%3A-Data-explorer)
 
 # Work queues content
 * [Overriding work queue cards for Standard Work Queues](Overriding-Work-Queue-Cards-for-Standard-Work-Queues)
 * [Overriding work queue cards for Lightweight Work Queues](Overriding-Work-Queue-Cards-for-Lightweight-Work-Queues)
-* [Work queues queries](Queries%3A-Work-queues)
 
 # Walkthrough: Creating cards through Builders
 * [Value card](Value-card)
@@ -29,29 +27,25 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Table](Table-card)
 * [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
 
-# Walkthrough: Creating cards through API
+# Walkthrough: Creating and editing cards through API
 * [Donut chart](Donut-chart)
 * [Bar chart](Bar-chart)
 * [Meter chart](Meter-chart)
 * [Filter card](Filter-card)
 * [Time Phased Table Card](Time-Phased-Table-Card)
+* [Customizing cards](Customizing-cards)
 
 
 # Overall Understanding
-* [Customizing cards](Customizing-cards)
-* [Layout optional features](Layout-optional-features)
 * [Terminology and Concepts](Terminology-and-Concepts)
+* [Layout optional features](Layout-optional-features)
 * [Widget Definition Properties](Widget-Definition-Properties)
 * [Card and Layout States](Card-and-Layout-States)
 * [Widget Management API](Widget-Management-API)
 * [Card Types](Card-Types)
-* [Troubleshooting IH queries from UI](Troubleshooting-IH-queries-from-UI)
-* [User management](User-management)
 
 # Advanced Tutorials
 * [UI Tutorial: Card events](UI-Tutorial%3A-Card-events)
-* [UI Tutorial: Add filter selection to existing filter selection card](UI-Tutorial%3A-Add-filter-selection-to-existing-filter-selection-card)
-* [UI Tutorial: Adding attribute search to a page](UI-Tutorial%3A-Adding-attribute-search-to-a-page)
 * [UI Tutorial: Add links to Ids](UI-Tutorial%3A-Add-links-to-Ids)
 * [UI Tutorial: Custom UI Data Templates](UI-Tutorial%3A-Custom-UI-Data-Templates)
 * [UI Tutorial: Customizing value format within a card](UI-Tutorial%3A-Customizing-value-format-within-a-card)
