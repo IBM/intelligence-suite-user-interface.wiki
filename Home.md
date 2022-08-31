@@ -34,12 +34,11 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Filter card](Filter-card)
 * [Time Phased Table Card](Time-Phased-Table-Card)
 * [Customizing cards](Customizing-cards)
+* [Widget Definition Properties](Widget-Definition-Properties)
 
 
 # Overall Understanding
 * [Terminology and Concepts](Terminology-and-Concepts)
-* [Layout optional features](Layout-optional-features)
-* [Widget Definition Properties](Widget-Definition-Properties)
 * [Widget Management API](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service)
 * [Card Types](Card-Types)
 
