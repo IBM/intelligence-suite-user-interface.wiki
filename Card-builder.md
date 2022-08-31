@@ -62,8 +62,7 @@ Clicking on the "edit" button next to the attribute will show the label value. B
 
 The user can also change what type of data is shown in the column. Under Cell - "Value", the user can see what the value of that column is, this cannot be changed. Under "template", the user can change what type of value the column's cells are. For example, the user can change the column to present as a percent.
 
-![Screen Shot 2022-08-31 at 10 36 30 AM](https://user-images.githubusercontent.com/6119806/187705532-9b82998f-0076-4e65-a9b3-57283b433b6a.png)
-
+![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_columns_template.png)
 
 Once the user is satisfied with the card, they can hit “save” and exit to see their newly created card under “My cards”. It can be modified again at any time by clicking on it from the “My cards” page. 
 
