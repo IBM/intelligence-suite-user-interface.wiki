@@ -588,9 +588,7 @@ This template can be used to display icons.
 ]
 ```
 
-A list of icon/size combinations available in UIHub can be found [here](https://github.ibm.com/SC-Shared-Services/uihub-core-ui/blob/master/apps/main/src/app/icons.ts).
-
-A list of available by carbon can be found [here](https://github.com/carbon-design-system/carbon/tree/3361b8046013eb95d4fc88107384d8202f6c2468/packages/icons/src/svg).
+A list of available icons by carbon can be found [here](https://github.com/carbon-design-system/carbon/tree/3361b8046013eb95d4fc88107384d8202f6c2468/packages/icons/src/svg).
 
 
 ## priorityTpl
