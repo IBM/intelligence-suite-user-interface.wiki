@@ -37,7 +37,6 @@
 
 #### Overall Understanding
   * [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts)
-  * [Layout optional features](https://github.com/IBM/intelligence-suite-user-interface/wiki/Layout-optional-features)
   * [User management](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management)
   * [Widget Management API](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service)
   * [Card Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-Types)
