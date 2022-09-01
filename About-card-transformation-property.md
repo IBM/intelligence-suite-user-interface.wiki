@@ -2,10 +2,10 @@ This page is a work in progress.
 
 # Overview
 1. [What is the transformation property?](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#what-is-the-transformation-property)
-1. [Use case 1: Show certain data attributes as-is](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#my-cards---create-new-card)
-1. [Use case 2: Perform calculations on data attributes](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#about-queries-section)
-1. [Card type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#about-columns-section)
-1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#samples---create-card-from-sample)
+1. [Use case 1: Show certain data attributes as-is](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#use-case-1-show-certain-data-attributes-as-is)
+1. [Use case 2: Perform calculations on data attributes](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#use-case-2-perform-calculations-on-data-attributes)
+1. [Card type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#card-type-specifications)
+1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#special-case-multiple-queries-with-dependencies)
 
 # What is the transformation property? 
 
