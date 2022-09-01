@@ -223,4 +223,6 @@ The transformation may then become:
 }
 
 ```
-Note that the alias of the query matches the transformation (this.data.inventoryExpired). The calculation for "days" is then the value that we will expect. This calculation could be anything, even a simple this.object.expirationDate + 1 if desired. 
+Note that the alias of the query matches the transformation (this.data.inventoryExpired). The calculation for "days" is then the value that we will expect. This calculation could be anything, even a simple this.object.expirationDate + 1 if desired. Now, the days column can be selected from available columns and could be displayed like so:
+
+![](https://github.com/IBM/intelligence-suite-user-interface/raw/main/images/tutorial_useTransformations1.png)
