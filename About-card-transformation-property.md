@@ -137,3 +137,90 @@ Now, the available columns to select will be id, partNumber, plannerCode, myAttr
 
 There may be times when a user wants to perform a calculation on a data attribute before it is displayed. For example, the user might want to calculate the number of days past an expiration date. In that case, the calculation would take today's date and subtract the expiration date on the data attribute. This can be done with the transformation property. 
 
+The query for this example may look like:
+
+<details>
+
+```
+
+query InventoryExpired($tenantId: String, $cursorId: String, $now: String) {
+  inventoryExpired:businessObjects(simpleFilter: {tenantId: $tenantId, type: InventoryLot}, advancedFilter:
+    {AND: [
+      {LESS_EQUALS: [{SELECT: "expirationDate", type: STRING},
+        {type: STRING, VALUE: $now}]},
+      {EQUALS: [{SELECT: "class", type: STRING},
+        {type: STRING, VALUE: "NEW"}]},
+      {EQUALS: [{SELECT: "segment", type: STRING},
+        {type: STRING, VALUE: "UNSEGMENTED"}]},
+      {EQUALS: [{SELECT: "inventoryParentType", type: STRING},
+        {type: STRING, VALUE: "ONHAND"}]}
+    ]},
+    cursorParams: {after: $cursorId, first: 10}, hint: {viewId: "inventorylotflow"}) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      cursor
+      object {
+        ... on InventoryLot {
+          id
+          location {
+            id
+            locationName
+          }
+          product {
+            id
+            name
+          }
+          quantity
+          quantityUnits
+          expirationDate
+        }
+      }
+    }
+  }
+}
+
+```
+
+variables:
+
+```
+
+{
+  "tenantId": "{{ tenantId }}",
+  "cursorId": "{{ cursorId }}",
+  "now": "{{now}}"
+}
+
+```
+
+</details>
+
+The transformation may then become:
+
+```
+
+{
+	"errors": "{{ #? this.errors }}",
+	"results": {
+		"{{ #each this.data.inventoryExpired.edges }}": {
+			  "id": "{{ object.id }}",
+        "class": "{{this.object.class}}",
+        "expirationDate": "{{this.object.expirationDate}}",
+        "location": "{{this.object.location}}",
+        "product": "{{this.object.product}}",
+        "quantity": "{{this.object.quantity}}",
+        "quantityUnits": "{{ this.object.quantityUnits}}",
+        "days": "{{Math.floor((new Date((Date.now() - new Date(this.object.expirationDate)))) /(60*60*1000 * 24)) }}" 
+               
+		}
+	},
+	"pageInfo": "{{ this.data.inventoryExpired.pageInfo }}",
+	"totalCount": "{{ this.data.inventoryExpired.totalCount.toString() }}"
+}
+
+```
+Note that the alias of the query matches the transformation (this.data.inventoryExpired). The calculation for "days" is then the value that we will expect. This calculation could be anything, even a simple this.object.expirationDate + 1 if desired. 
