@@ -242,7 +242,11 @@ While every card type has the following setup for transformation:
 
 ```
 
-The `results` section may differ slightly. Data table uses `edges` as shown in prior sections above. However, value cards refer to the attributes directly. For example, if a value card query is:
+The `results` section may differ slightly. Data table uses `edges` as shown in prior sections above. 
+
+**Card type: Value**
+
+Value cards refer to the attributes directly. For example, if a value card query is:
 
 ```
 
@@ -280,3 +284,5 @@ The transformation may be
 ```
 
 There is only one value to display, so it is simply included as an object under results array. 
+
+**Card type: Grid **
