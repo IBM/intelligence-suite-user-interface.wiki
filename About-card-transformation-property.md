@@ -4,7 +4,7 @@ This page is a work in progress.
 1. [What is the transformation property?](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#what-is-the-transformation-property)
 1. [Use case 1: Show certain data attributes as-is](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#my-cards---create-new-card)
 1. [Use case 2: Perform calculations on data attributes](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-queries-section)
-1. [Widget type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-columns-section)
+1. [Card type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#about-columns-section)
 1. [Special case: multiple queries with dependencies](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder#samples---create-card-from-sample)
 
 # What is the transformation property? 
@@ -226,3 +226,59 @@ The transformation may then become:
 Note that the alias of the query matches the transformation (this.data.inventoryExpired). The calculation for "days" is then the value that we will expect. This calculation could be anything, even a simple this.object.expirationDate + 1 if desired. Now, the days column can be selected from available columns and could be displayed like so:
 
 ![](https://github.com/IBM/intelligence-suite-user-interface/raw/main/images/tutorial_useTransformations1.png)
+
+# Card type specifications
+
+While every card type has the following setup for transformation:
+
+```
+
+```
+
+{
+  "errors": ...,
+  "totalCount": ...
+   "pageInfo": ...
+   "results: ...
+}
+
+```
+
+The `results` section may differ slightly. Data table uses `edges` as shown in prior sections above. However, value cards refer to the attributes directly. For example, if a value card query is:
+
+```
+
+query dashboardMetrics($tenantId: String) {
+  openSalesOrder: businessObjects(
+    advancedFilter: {AND: [{EQUALS: [{SELECT: "shipmentStatusByDate", type: STRING}, {type: STRING, VALUE: "NOT_SHIPPED"}]}, {EQUALS: [{SELECT: "orderType", type: STRING}, {type: STRING, VALUE: "OUTBOUND"}]}]}
+    cursorParams: {first: 0}
+    hint: {viewId: "graph"}
+    simpleFilter: {tenantId: $tenantId, type: Order}
+  ) {
+    totalCount
+  }
+}
+
+
+```
+
+The transformation may be 
+
+```
+
+{
+	"errors": "{{#? this.errors}}",
+	"pageInfo": "{}",
+	"totalCount": [
+		"{{this.data.openSalesOrder.totalCount}}"
+	],
+	"results": [
+		{
+			"openSalesOrdersCount": "{{this.data.openSalesOrder.totalCount}}"
+		}
+	]
+}
+
+```
+
+There is only one value to display, so it is simply included as an object under results array. 
