@@ -233,8 +233,6 @@ While every card type has the following setup for transformation:
 
 ```
 
-```
-
 {
   "errors": ...,
   "totalCount": ...
