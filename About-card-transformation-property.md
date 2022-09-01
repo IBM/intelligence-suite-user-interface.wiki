@@ -25,3 +25,110 @@ Every card with a query must have a corresponding transformation property. The q
 The user inputs the transformation on the Queries section under "Transform". 
 
 ![](https://github.com/IBM/intelligence-suite-user-interface/raw/main/images/card_builder_transform.png)
+
+# Use case 1: Show certain data attributes as-is
+
+The most common use case is to simply show the data attributes coming back from the query. This is done by specifying the attributes needed in the results section of the transformation. Errors, pageInfo and totalCount should always be included in transformation even if they are not being displayed. To display an attribute as-is, simply include it under the results section. By default, id is the only included attribute. 
+
+For example, if a user is creating a table card and includes the following query and variables:
+
+<details>
+
+```
+
+query OutOfStockInventory($tenantId: String, $cursorId: String, $locationFilter: BooleanExp = {CONSTANT_VALUE: true}, $inventoryPlannerCoderFilter: BooleanExp = {CONSTANT_VALUE: true}, $categoryFilter: BooleanExp = {CONSTANT_VALUE: true}, $productStatusFilter: BooleanExp = {CONSTANT_VALUE: true}, $sortBy: String = "product.name", $sortOrder: SortOrder = ASC) {
+  OutOfStockInventory: businessObjects(
+    advancedFilter: {AND: [{LESS_EQUALS: [{SELECT: "quantity", type: FLOAT}, {VALUE: "0.0", type: FLOAT}]}, {EQUALS: [{SELECT: "inventoryType", type: STRING}, {VALUE: "PRODUCT", type: STRING}]}, $locationFilter, $inventoryPlannerCoderFilter, $categoryFilter, $productStatusFilter]}
+    cursorParams: {after: $cursorId, first: 8, sort: {order: $sortOrder, fieldPath: $sortBy}}
+    hint: {viewId: "graph"}
+    simpleFilter: {tenantId: $tenantId, type: Inventory}
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      cursor
+      object {
+        ... on Inventory {
+          id
+          inventoryType
+          plannerCode
+          quantityBelowLowerThreshold
+          inventoryParentType
+          location {
+            id
+            locationIdentifier
+            locationName
+            locationType
+          }
+          product {
+            id
+            name
+            status
+            partNumber
+            category {
+              id
+              name
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+```
+
+variables:
+
+```
+
+{
+  "tenantId": "{{ tenantId }}",
+  "cursorId": "{{ cursorId }}"
+}
+
+```
+
+</details>
+
+The default populated transformation will be:
+
+```
+
+{
+	"errors": "{{ #? this.errors }}",
+	"results": {
+		"{{ #each this.data.OutOfStockInventory.edges }}": {
+			"id": "{{ object.id }}"
+		}
+	},
+	"pageInfo": "{{ this.data.OutOfStockInventory.pageInfo }}",
+	"totalCount": "{{ this.data.OutOfStockInventory.totalCount.toString() }}"
+}
+
+```
+
+Note the transformation's `edges` takes the alias of the query (found before businessObjects `OutOfStockInventory: businessObjects`). The only column that could be selected with this transformation is `id` as it is the only attribute under results. To give more options, include them under `id` like so:
+
+```
+
+{
+	"errors": "{{ #? this.errors }}",
+	"results": {
+		"{{ #each this.data.OutOfStockInventory.edges }}": {
+			"id": "{{ object.id }}",
+			"partNumber": "{{ object.product.partNumber }}",
+      "plannerCode": "{{ object.plannerCode }}",
+      "myAttribute": "{{object.inventoryType}}"
+		}
+	},
+	"pageInfo": "{{ this.data.OutOfStockInventory.pageInfo }}",
+	"totalCount": "{{ this.data.OutOfStockInventory.totalCount.toString() }}"
+}
+
+```
+
+Now, the available columns to select will be id, partNumber, plannerCode, myAttribute. The name of the attribute doesn't have to match the value as "myAttribute" demonstrates. However, the value path must match what is in the query result. 
