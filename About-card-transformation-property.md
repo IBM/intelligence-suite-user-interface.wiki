@@ -132,3 +132,8 @@ Note the transformation's `edges` takes the alias of the query (found before bus
 ```
 
 Now, the available columns to select will be id, partNumber, plannerCode, myAttribute. The name of the attribute doesn't have to match the value as "myAttribute" demonstrates. However, the value path must match what is in the query result. 
+
+# Use case 2: Perform calculations on data attributes
+
+There may be times when a user wants to perform a calculation on a data attribute before it is displayed. For example, the user might want to calculate the number of days past an expiration date. In that case, the calculation would take today's date and subtract the expiration date on the data attribute. This can be done with the transformation property. 
+
