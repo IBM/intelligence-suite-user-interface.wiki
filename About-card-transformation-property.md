@@ -242,7 +242,7 @@ While every card type has the following setup for transformation:
 
 ```
 
-The `results` section may differ slightly. Data table uses `edges` as shown in prior sections above. 
+The `results` section may differ slightly. Data table uses `edges` as shown in prior sections above. Grid cards also use `edges` as shown in prior sections above.
 
 **Card type: Value**
 
@@ -284,5 +284,3 @@ The transformation may be
 ```
 
 There is only one value to display, so it is simply included as an object under results array. 
-
-**Card type: Grid **
