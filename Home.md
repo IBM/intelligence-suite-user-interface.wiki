@@ -19,7 +19,7 @@ In addition to the functionality surfaced in builders, advanced capabilities are
 * [Value card](Value-card)
 * [Grid card](Grid-card)
 * [Table](Table-card)
-* [UI Tutorial: How to use transformations within a widget definition to customize a card](UI-Tutorial%3A-How-to-use-transformations-within-a-widget-definition-to-customize-a-card)
+* [About card transformation property](About-card-transformation-property)
 
 # Walkthrough: Creating and editing cards through API
 * [Donut chart](Donut-chart)
