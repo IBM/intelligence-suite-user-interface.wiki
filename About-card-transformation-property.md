@@ -284,3 +284,47 @@ The transformation may be
 ```
 
 There is only one value to display, so it is simply included as an object under results array. 
+
+# Special case: Multiple queries with dependencies via API 
+
+
+This example is a special case if you have a query that depends on another query. This can currently only be done through WMS API calls. For example, Query1 provides a locationId that you want to pass as a "param" into Query2. You can use multiple transformations to accomplish this goal. In this case, use the following information in the widget definition:
+
+```
+{
+  "name": "queries[0].fields",
+  "values": [
+    "query query1($tenantId: String, $locationName: String) { query1Alias:businessObjects( hint: { viewId: \"locationflow\" } simpleFilter: { tenantId: $tenantId, type: Location } cursorParams: { first: 1 } advancedFilter: { OR: [ { EQUALS: [ { SELECT: \"locationName\", type: STRING } { type: STRING, VALUE: $locationName } ] } { EQUALS: [{ SELECT: \"city\", type: STRING }, { type: STRING, VALUE: $locationName }] } ] } ) { totalCount pageInfo { hasNextPage endCursor } edges { object { id ... on Location { locationName city } } } } }"
+  ],
+  "metaInformation": "infohub.fields"
+},
+
+
+{
+  "name": "queries[1].fields",
+  "values": [
+    "query query2($locationId: String = \"undefined\", $cursorId: String, $tenantId: String) { query2Alias:businessObjects( hint: { viewId: \"inventoryflow\" } simpleFilter: { tenantId: $tenantId, type: Inventory } cursorParams: { after: $cursorId, first: 25 } advancedFilter: { AND: [ { EQUALS: [{ SELECT: \"class\", type: STRING }, { type: STRING, VALUE: \"NEW\" }] } { EQUALS: [ { SELECT: \"segment\", type: STRING } { type: STRING, VALUE: \"UNSEGMENTED\" } ] } { EQUALS: [ { SELECT: \"inventoryParentType\", type: STRING } { type: STRING, VALUE: \"ONHAND\" } ] } { EQUALS: [ { SELECT: \"location.id\", type: STRING } { type: STRING, VALUE: $locationId } ] } ] } ) { totalCount pageInfo { hasNextPage endCursor } edges { cursor object { id ... on Inventory { quantity quantityUnits segment class inventoryParentType location { id locationName city } product { id name partNumber } } } } } }"
+  ],
+  "metaInformation": "infohub.fields"
+},
+{
+  "name": "queries[1].variables.locationId",
+  "values": ["{{ locationId }}"],
+  "metaInformation": "infohub.variable"
+},
+```
+
+
+Your transformation is an array of two transformations:
+
+```
+{
+  "name": "transformation",
+  "values": [
+    "[ 
+{ \"errors\": \"{{#? this.errors}}\", \"pageInfo\": \"{{this.data.query1Alias.pageInfo}}\", \"locationId\": \"{{this.data.query1Alias.edges[0].object.id}}\", \"results\": { \"{{#each this.data.query1Alias.edges}}\": { \"id\": \"{{this.object.id}}\", \"locationName\": \"{{this.object.locationName}}\", \"city\": \"{{this.object.city}}\" } } }, 
+{ \"errors\": \"{{#? this.errors}}\", \"pageInfo\": \"{{this.data.query2Alias.pageInfo}}\", \"totalCount\": \"{{this.data.query2Alias.totalCount}}\", \"results\": { \"{{#each this.data.query2Alias.edges}}\": { \"cursor\": \"{{this.cursor}}\", \"id\": \"{{this.object.id}}\", \"quantity\": \"{{this.object.quantity}}\", \"quantityUnits\": \"{{this.object.quantityUnits}}\", \"segment\": \"{{this.object.segment}}\", \"class\": \"{{this.object.class}}\", \"inventoryParentType\": \"{{this.object.inventoryParentType}}\", \"location\": \"{{this.object.location}}\", \"product\": \"{{this.object.product}}\" } } } ]"
+  ],
+  "metaInformation": "widgetOption"
+}
+```
