@@ -3,6 +3,7 @@
 1. [Use case 1: Show certain data attributes as-is](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#use-case-1-show-certain-data-attributes-as-is)
 1. [Use case 2: Perform calculations on data attributes](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#use-case-2-perform-calculations-on-data-attributes)
 1. [Card type specifications](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#card-type-specifications)
+1. [Special case: multiple queries with dependencies via card builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#special-case-multiple-queries-with-dependencies-via-card-builder)
 1. [Special case: multiple queries with dependencies via API](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property#special-case-multiple-queries-with-dependencies-via-api)
 
 # What is the transformation property? 
@@ -283,16 +284,164 @@ The transformation may be
 
 There is only one value to display, so it is simply included as an object under results array. 
 
+# Special case: Multiple queries with dependencies via card builder
+
+This example is a special case if you have a query that depends on another query. To do this via card builder, add a query with transformation (Query 1) and then add a subsequent query with transformation. It is important to note that the last query's transformation determines the output of the data. A user can add up to five queries via card builder.
+ 
+Example query 1:
+
+```
+
+query query1($tenantId: String, $locationName: String) {
+  query1Alias: businessObjects(
+    hint: {viewId: "graph"}
+    simpleFilter: {tenantId: $tenantId, type: Location}
+    cursorParams: {first: 1}
+    advancedFilter: {
+      OR: [
+        {EQUALS: [{SELECT: "locationName", type: STRING}, {type: STRING, VALUE: $locationName}]},
+        {EQUALS: [{SELECT: "city", type: STRING}, {type: STRING, VALUE: $locationName}]}]
+    }
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      object {
+        id
+        ... on Location {
+          locationName
+          city
+        }
+      }
+    }
+  }
+}
+
+
+```
+
+variables for query 1:
+
+```
+
+{"tenantId":"{{tenantId }}","locationName":"LightTree Plant 1 Birmingham"}
+
+```
+
+transformation for query 1 - note that locationId is before results because it will passed to Query 2:
+
+```
+
+{
+	"errors": "{{ #? this.errors }}",
+	"locationId": "{{this.data.query1Alias.edges[0].object.id}}",
+	"results": {
+		"{{ #each this.data.query1Alias.edges }}": {
+			"id": "{{this.object.id}}",
+			"locationName": "{{this.object.locationName}}",
+			"city": "{{this.object.city}}"
+		}
+	},
+	"pageInfo": "{{ this.data.query1Alias.pageInfo }}",
+	"totalCount": "{{ this.data.query1Alias.totalCount.toString() }}"
+}
+
+```
+
+Example query 2:
+
+```
+
+query query2($locationId:String, $cursorId: String, $tenantId: String) {
+  query2Alias: businessObjects(
+    hint: {viewId: "graph"}
+    simpleFilter: {tenantId: $tenantId, type: Inventory}
+    cursorParams: {after: $cursorId, first: 25}
+    advancedFilter: {
+      AND: [
+        {EQUALS: [{SELECT: "class", type: STRING}, {type: STRING, VALUE: "NEW"}]},
+        {EQUALS: [{SELECT: "inventoryParentType", type: STRING}, {type: STRING, VALUE: "ONHAND"}]},
+        {EQUALS: [{SELECT: "location.id", type: STRING}, {type: STRING, VALUE: $locationId}]}
+      ]}
+  ) {
+    totalCount
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      cursor
+      object {
+        id
+        ... on Inventory {
+          quantity
+          quantityUnits
+          segment
+          class
+          inventoryParentType
+          location {
+            id
+            locationName
+            city
+          }
+          product {
+            id
+            name
+            partNumber
+          }
+        }
+      }
+    }
+  }
+}
+
+```
+
+variables for query 2:
+
+```
+
+{"tenantId":"{{tenantId}}","locationId":"{{ locationId }}"}
+
+```
+
+transformation for query 2:
+
+```
+
+{
+	"errors": "{{ #? this.errors }}",
+	"results": {
+		"{{ #each this.data.query2Alias.edges }}": {
+			"id": "{{ object.id }}",
+			"quantity": "{{this.object.quantity}}",
+			"quantityUnits": "{{this.object.quantityUnits}}",
+			"segment": "{{this.object.segment}}",
+			"class": "{{this.object.class}}",
+			"inventoryParentType": "{{this.object.inventoryParentType}}",
+			"location": "{{this.object.location}}",
+			"product": "{{this.object.product}}"
+		}
+	},
+	"pageInfo": "{{ this.data.query2Alias.pageInfo }}",
+	"totalCount": "{{ this.data.query2Alias.totalCount.toString() }}"
+}
+
+```
+
 # Special case: Multiple queries with dependencies via API 
 
 
-This example is a special case if you have a query that depends on another query. This can currently only be done through WMS API calls. For example, Query1 provides a locationId that you want to pass as a "param" into Query2. You can use multiple transformations to accomplish this goal. In this case, use the following information in the widget definition:
+This example is a special case if you have a query that depends on another query. This can also be done through WMS API calls. For example, Query1 provides a locationId that you want to pass as a "param" into Query2. You can use multiple transformations to accomplish this goal. In this case, use the following information in the widget definition:
 
 ```
 {
   "name": "queries[0].fields",
   "values": [
-    "query query1($tenantId: String, $locationName: String) { query1Alias:businessObjects( hint: { viewId: \"locationflow\" } simpleFilter: { tenantId: $tenantId, type: Location } cursorParams: { first: 1 } advancedFilter: { OR: [ { EQUALS: [ { SELECT: \"locationName\", type: STRING } { type: STRING, VALUE: $locationName } ] } { EQUALS: [{ SELECT: \"city\", type: STRING }, { type: STRING, VALUE: $locationName }] } ] } ) { totalCount pageInfo { hasNextPage endCursor } edges { object { id ... on Location { locationName city } } } } }"
+    "query query1($tenantId: String, $locationName: String) { query1Alias:businessObjects( hint: { viewId: \"graph\" } simpleFilter: { tenantId: $tenantId, type: Location } cursorParams: { first: 1 } advancedFilter: { OR: [ { EQUALS: [ { SELECT: \"locationName\", type: STRING } { type: STRING, VALUE: $locationName } ] } { EQUALS: [{ SELECT: \"city\", type: STRING }, { type: STRING, VALUE: $locationName }] } ] } ) { totalCount pageInfo { hasNextPage endCursor } edges { object { id ... on Location { locationName city } } } } }"
   ],
   "metaInformation": "infohub.fields"
 },
