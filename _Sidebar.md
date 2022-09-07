@@ -31,7 +31,6 @@
 
 #### Overall Understanding
   * [Terminology and Concepts](https://github.com/IBM/intelligence-suite-user-interface/wiki/Terminology-and-Concepts)
-  * [User management](https://github.com/IBM/intelligence-suite-user-interface/wiki/User-management)
   * [Widget Management API](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service)
 
 #### Advanced Tutorials
