@@ -3,7 +3,7 @@
 #### Building Cards
   * [Card builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder)
   * [Card Types](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-Types)
-  * [Customizing cards](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards)
+  * [Customizing cards through API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Customizing-cards-through-api)
   * [Card/Widget Definition Properties](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Definition-Properties)
 
 ### Walkthrough: Creating cards through Builders
