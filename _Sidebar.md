@@ -10,6 +10,7 @@
   * [Value card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Value-card)
   * [Grid card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Grid-card)
   * [Table card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Table-card)
+  * [Line chart card](https://github.com/IBM/intelligence-suite-user-interface/wiki/Line-chart-card)
   * [About card transformation property](https://github.com/IBM/intelligence-suite-user-interface/wiki/About-card-transformation-property)
 
 #### Walkthrough: Creating and editing cards through API
