@@ -284,6 +284,496 @@ The transformation may be
 
 There is only one value to display, so it is simply included as an object under results array. 
 
+**Card type: Line**
+
+For example, you want to create a line chart with dates on x-axis and quantity on y-axis.
+
+Example query:
+
+<details>
+
+```
+
+{
+      "name": "resources[0].request.body.query",
+      "values": [
+        "query orders($tenantId: String) { orderLineChart: businessObjects(simpleFilter: {tenantId: $tenantId, type: Order}, hint: {viewId: "orderflow"}, cursorParams: {first: 10 sort: { fieldPath: "plannedShipDate" order: ASC }}, aggregationParams: { dimension: { fieldPath: "plannedShipDate" type: STRING } reduce: {expression: {fieldPath: "quantity", operator: SUM, type: INT}, output: {resultAlias: "buyers", type: INT}}}) { totalCount pageInfo { endCursor hasNextPage } edges { object { id ... on Order { buyer { id name } quantity plannedShipDate } } } aggregationResultsTotalCount aggregationResults { dimensionValues { name value } values { name value } } } }
+"
+      ],
+      "metaInformation": "resourceOption"
+    },
+    
+ ```
+ 
+ </details>
+
+This sample output  is an example of what comes back from the query:
+
+<details>
+
+```
+
+{
+	"data": {
+		"orderLineChart": {
+			"totalCount": 215,
+			"pageInfo": {
+				"endCursor": "ZTc4YjkwMjItYmZjZi00M2EzLTgwNzctYzE3ZmYzZjZmYjU0",
+				"hasNextPage": true,
+				"__typename": "PageInfo"
+			},
+			"edges": [
+				{
+					"object": {
+						"id": "fe7d62c4-55e0-427f-b6c4-98fa8659b973",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 512,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "faa2377d-75ef-46d5-b3af-356d455419a3",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 320,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "f8ecaf56-4fe9-43e0-abae-29d38e47c566",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 124,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "f6242e65-a16f-4d83-bbfe-d84e04fff94f",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 124,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "f6017bbd-124c-41a1-a3e4-5c1befd570d4",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 512,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "f43eb684-3cbf-4869-b47d-0f9546a42178",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 320,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "f25204b0-1e20-4127-9208-a1ac21b81ef2",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 320,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "ebad8b30-c2ca-4f55-a811-e8758ae391f9",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 320,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "e9422d95-6293-4e93-ba1e-161069fcf4f3",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 320,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				},
+				{
+					"object": {
+						"id": "e78b9022-bfcf-43a3-8077-c17ff3f6fb54",
+						"buyer": {
+							"id": "ea4a01bd-ef88-442f-84b5-5d896ec0885f",
+							"name": "LightTree",
+							"__typename": "Organization"
+						},
+						"quantity": 320,
+						"plannedShipDate": "2021-06-23T00:00:00.000Z",
+						"__typename": "Order"
+					},
+					"__typename": "BusinessObjectEdge"
+				}
+			],
+			"aggregationResultsTotalCount": 10,
+			"aggregationResults": [
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-06-23T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "24940.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-07-15T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "1113.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-07-06T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "1350.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-07-22T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "484.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-08-06T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "2478.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-07-24T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "176.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-08-10T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "1907.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-06-25T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "956.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-06-30T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "732.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				},
+				{
+					"dimensionValues": [
+						{
+							"name": "plannedShipDate",
+							"value": "2021-07-23T00:00:00.000Z",
+							"__typename": "NameValuePair"
+						}
+					],
+					"values": [
+						{
+							"name": "buyers.sum",
+							"value": "421.0",
+							"__typename": "NameValueNumValuePair"
+						}
+					],
+					"__typename": "AggregationResult"
+				}
+			],
+			"__typename": "BusinessObjectsCursor"
+		}
+	},
+	"loading": false,
+	"networkStatus": 7
+}
+
+```
+
+</details>
+
+This template gives the transformed data which is expected. Note the x-axis-key and y-axis-key.
+
+<details>
+
+```
+
+var template = {
+	"errors": "{{ #? this.errors }}",
+	"totalCount": "{{ this.data.orderLineChart.aggregationResultsTotalCount }}",
+	"pageInfo": "{}",
+	"results": {
+		"{{ #each this.data.orderLineChart.aggregationResults }}": {
+			"group": "orderLineChart",
+			"x-axis-key": "{{this.dimensionValues[0].value}}",
+			"y-axis-key": "{{this.values[0].value}}",
+			"tooltipsConfig": {
+				"name": "{{this.dimensionValues[0].name}}"
+			}
+		}
+	}
+}
+
+```
+
+</details>
+
+
+A transformed response is made. The x-axis and y-axis keys are available under transformed data and can be displayed in the line chart widget. Note: “group” is a key which is expected from carbon under chartData. You can provide any static value if you don’t want the one coming from default transformation (i.e. orderLineChart in below example).
+
+<details>
+
+```
+
+{
+	"totalCount": 10,
+	"pageInfo": "{}",
+	"results": [
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-06-23T00:00:00.000Z",
+			"y-axis-key": "24940.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-07-15T00:00:00.000Z",
+			"y-axis-key": "1113.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-07-06T00:00:00.000Z",
+			"y-axis-key": "1350.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-07-22T00:00:00.000Z",
+			"y-axis-key": "484.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-08-06T00:00:00.000Z",
+			"y-axis-key": "2478.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-07-24T00:00:00.000Z",
+			"y-axis-key": "176.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-08-10T00:00:00.000Z",
+			"y-axis-key": "1907.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-06-25T00:00:00.000Z",
+			"y-axis-key": "956.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-06-30T00:00:00.000Z",
+			"y-axis-key": "732.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		},
+		{
+			"group": "orderLineChart",
+			"x-axis-key": "2021-07-23T00:00:00.000Z",
+			"y-axis-key": "421.0",
+			"tooltipsConfig": {
+				"name": "plannedShipDate"
+			}
+		}
+	]
+}
+
+```
+
+</details>
+
+
+
 # Special case: Multiple queries with dependencies via card builder
 
 This example is a special case if you have a query that depends on another query. To do this via card builder, add a query with transformation (Query 1) and then add a subsequent query with transformation. It is important to note that the last query's transformation determines the output of the data. A user can add up to five queries via card builder.
