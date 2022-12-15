@@ -8,20 +8,19 @@
 
 # What is a Filter Card?
 
-A value card displays data in one or multiple columns/rows (depending on the card's height and width) without a table setup. It can be used when the user wants to highlight certain counts and take the user to a detail page to see more information .
-![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_overview1.png)
-![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_overview2.png)
+A filter card displays data in one or categories from which the user can choose a value to filter an associated card's data on. The filter card includes a small search bar in which the user can search to find values that match the string.
+![image](https://user-images.githubusercontent.com/6119806/207923327-41e1f329-1c7e-4a86-90a3-1ae9da79aea2.png)
 
 # My cards - create new card
 
-From the my cards tab, click "Create new card". On the next page, under "Properties", select "Value card" from the list of available card types. 
+From the my cards tab, click "Create new card". On the next page, under "Properties", select "Filter card" from the list of available card types. 
 
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew1.png)
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew2.png)
 
 # Samples - create filter card from sample
 
-From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Value". 
+From the Samples tab, press the "Copy" button on the right for any card that has a card type of "Filter". 
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_fromSample1.png)
 
 # Required Filter card properties
