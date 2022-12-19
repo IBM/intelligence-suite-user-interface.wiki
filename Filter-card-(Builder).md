@@ -36,7 +36,7 @@ The required properties for the creation of a Value card are:
 
 **QUERY**
 
-For a value card, any attribute coming back from a query can be displayed. However, "totalCount" is commonly the number to be displayed. 
+For a filter card, any attribute coming back from a query can be displayed. For filters, you may want to utilize query grouping. You can now organize your configured queries into custom groups when building or editing your dashboard cards. Query groups allow you to chain together queries and specify the order in which they execute. All queries in a group are chained together so the response from one query can be passed to another. Queries in different groups run independently. For more information, see [Adding multiple queries to build card data](https://ibmdocs-test.mybluemix.net/docs/en/SCIS_test/developing/topics/t_multiple_queries.html)​.
 
 Example query:
 
@@ -81,7 +81,7 @@ Example query variables:
 
 **TRANSFORMATION**
 
-The transformation can be simple for this type of card. The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Values" section. Any calculation can be done on the data coming back at this point. In the following example, 100 is added to the value coming back from the query.
+The transformation can be simple for this type of card - you will want to include totalCount, id and name for each filter attribute. The attribute to be shown must match what comes back from data. This attribute will be chosen in the "Values" section. Any calculation can be done on the data coming back at this point. In the following example, 100 is added to the value coming back from the query.
 
 Example transformation:
 
