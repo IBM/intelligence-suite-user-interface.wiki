@@ -17,11 +17,11 @@ A line chart card displays data in data groups which can be plotted at regular i
 # My cards - create new card
 
 step1: From the my cards tab, click "Create new card". 
-<img width="1792" alt="Screenshot 2022-10-17 at 10 46 13 AM" src="https://media.github.ibm.com/user/387503/files/52d95380-4e09-11ed-9e1a-34da2441c71d">
+<!-- img width="1792" alt="Screenshot 2022-10-17 at 10 46 13 AM" src="https://media.github.ibm.com/user/387503/files/52d95380-4e09-11ed-9e1a-34da2441c71d">
 
 step2: On the next page, under "Properties", select "Chart card" from the list of available card types. 
-<img width="1792" alt="Screenshot 2022-10-17 at 10 47 47 AM" src="https://media.github.ibm.com/user/387503/files/54a31700-4e09-11ed-828d-675d48214c5b">
-<img width="1792" alt="Screenshot 2022-10-17 at 10 48 09 AM" src="https://media.github.ibm.com/user/387503/files/54a31700-4e09-11ed-915a-223311923f8c">
+<!--- img width="1792" alt="Screenshot 2022-10-17 at 10 47 47 AM" src="https://media.github.ibm.com/user/387503/files/54a31700-4e09-11ed-828d-675d48214c5b" --->
+<!--- img width="1792" alt="Screenshot 2022-10-17 at 10 48 09 AM" src="https://media.github.ibm.com/user/387503/files/54a31700-4e09-11ed-915a-223311923f8c" --->
 
 # Samples - create line chart card from sample
 
@@ -103,7 +103,7 @@ Example query variables:
 
 </details>
 
-<img width="1792" alt="Screenshot 2022-10-18 at 10 37 59 AM" src="https://media.github.ibm.com/user/387503/files/1c670b80-4ed1-11ed-8e7b-ceb39b66c17b">
+<--- img width="1792" alt="Screenshot 2022-10-18 at 10 37 59 AM" src="https://media.github.ibm.com/user/387503/files/1c670b80-4ed1-11ed-8e7b-ceb39b66c17b"--->
 
 
 **TRANSFORMATION**
@@ -135,7 +135,7 @@ Example transformation:
 
 </details> 
 
-<img width="1792" alt="Screenshot 2022-10-18 at 10 38 16 AM" src="https://media.github.ibm.com/user/387503/files/22f58300-4ed1-11ed-8c78-8af19d3dcfdd">
+<--- img width="1792" alt="Screenshot 2022-10-18 at 10 38 16 AM" src="https://media.github.ibm.com/user/387503/files/22f58300-4ed1-11ed-8c78-8af19d3dcfdd"--->
 
 # Line chart card property: Data groups
 
