@@ -11,7 +11,7 @@ The bar chart card is not yet available on the Card builder page so it must be c
 # Goal 
 We will add a simple bar chart to our screen.  The fundamental different with the bar chart from the donut chart, is that we will create the bar chart using an aggregation query when fetching data.
 
-![Bar chart 1](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_barChart1.png)
+<!--- ![Bar chart 1](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_barChart1.png) --->
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
