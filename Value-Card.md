@@ -17,7 +17,7 @@ A value card displays data in one or multiple columns/rows (depending on the car
 From the my cards tab, click "Create new card". On the next page, under "Properties", select "Value card" from the list of available card types. 
 
 ![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew1.png)
-![](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew2.png)
+<!--- [](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/value_card_createNew2.png) --->
 
 # Samples - create value card from sample
 
