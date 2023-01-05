@@ -15,7 +15,7 @@ This page will walk through a customization example using SCIS production to cre
 # Goal 
 We will add a new donut chart card to show groupings of days of supply inventory.  Our query is not advanced, as the purpose is to show card creation.  
 
-![Donut chart outcome](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart1.png)
+<!--- ![Donut chart outcome](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart1.png) --->
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
