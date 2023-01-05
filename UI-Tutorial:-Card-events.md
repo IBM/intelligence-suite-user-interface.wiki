@@ -10,7 +10,7 @@ This tutorial will walk through a customization example to add two cards and **u
 
 # Goal 
 To make the Inventory unit table clickable and load two other cards based on the data row you selected.   
-![Modify detail page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_modifyDetail1.png)
+<!--- ![Modify detail page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_modifyDetail1.png) --->
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
