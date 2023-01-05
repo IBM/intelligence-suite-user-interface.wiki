@@ -11,7 +11,7 @@ Dashboard builder gives the user the ability to create dashboards through the UI
 
 To create a new dashboard, a user can select the option “New dashboard”. The user is then taken to the first builder page. 
 
-![Dashboard builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/dashboard_builder_overview.png)
+<!--- ![Dashboard builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/dashboard_builder_overview.png) --->
 
 
 The first page asks for the following information about the dashboard to be created:
@@ -24,7 +24,7 @@ The first page asks for the following information about the dashboard to be crea
 - Sequence (the order in which the dashboard will appear as a tab)
 - Inactive toggle (if inactive, the dashboard will not appear)
 
-![Dashboard builder create new 2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/dashboard_builder_create_new_2.png)
+<!--- ![Dashboard builder create new 2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/dashboard_builder_create_new_2.png) --->
 
 
 The second screen shows a card selection page. A "card" is a representation of the user's data. The user selects which cards to display on the dashboard by hovering over the card on the right hand side list and clicking the plus icon (+) to add an existing card. Clicking the + on the top of the right hand side list will take the user to the card builder. For more information on card builder, see [Card builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Card-builder). Cards can also be made via backend API calls, see [Widget Management API](https://github.com/IBM/intelligence-suite-user-interface/wiki/Widget-Management-API).
