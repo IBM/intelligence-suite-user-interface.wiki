@@ -7,7 +7,7 @@ This page will walk through a customization example using SCIS.  We will create 
 
 # Goal 
 We will add a new widget and a new tab to the dashboard section.  i.e. 
-![new tab1](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_newtab1.png)
+<!--- ![new tab1](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_newtab1.png) --->
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -465,7 +465,7 @@ Note:  Layouts are user specific.  So if your Postman user is different from you
 1. Log into https://www.supply-chain.ibm.com/ 
 2. Click on the `Custom` tab and you should see your new tab and widget
 
-![new tab2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_newtab2.png)
+<!--- ![new tab2](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_newtab2.png) --->
 
 # Related Topics
 
