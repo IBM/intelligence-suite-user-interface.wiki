@@ -14,7 +14,7 @@ To add new widget to a dashboard and have it work with the dashboard filters.  T
 5. Ability to filter the data by all 4 dashboard filters  
 6. Ability to link to inventory details  
 
-![Metric widget](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_metricWidget1.png)
+<!--- ![Metric widget](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_metricWidget1.png) --->
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
