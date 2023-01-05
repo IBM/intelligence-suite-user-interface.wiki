@@ -15,7 +15,7 @@ The meter chart card is not yet available on the Card builder page so it must be
 # Goal 
  We will add a new meter chart card to show groupings of days of supply inventory.  Our data query is not advanced, as the purpose is to show Widget Definition creation.  
 
-![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart1.png)  
+<!--- ![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart1.png)  ---> 
 
 # Prerequisite  
 1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
@@ -626,7 +626,7 @@ Note: Layouts are user specific. So if your Postman user is different from your 
 
 Test on https://www.supply-chain.ibm.com  
 
-![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart2.png)  
+<!--- ![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart2.png)  ---> 
 
 ### Note: Carbon Chart interfaces 
 For all carbon charts, the widget definition can pass through data directly.  In the above example, you can specify a `legendOrder`.  The widget definition property would look like:  
