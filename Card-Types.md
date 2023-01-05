@@ -22,7 +22,7 @@
 
 Data table
 
-![Data table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_table.png)
+<!--- ![Data table](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/widgetType_table.png) --->
 
 Metrics
 
