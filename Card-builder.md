@@ -9,7 +9,7 @@
 
 Card builder enables creation of cards through the application UI instead of by making API calls. To create cards via API calls, see [Widget Management API](https://developer.ibm.com/apis/catalog/scintellsuite--supply-chain-intelligence-suite/api/API--scintellsuite--widget-management-service/). The card builder can be found under “Builder” on the left navigation which opens to the Card library. Card Library shows you any cards your organization has already created (under “My cards”) or any samples available from which you can duplicate and create your own cards from (under “Samples”). Cards are meant to be placed on Dashboards using the [Dashboard builder](https://github.com/IBM/intelligence-suite-user-interface/wiki/Dashboard-builder).
 
-![Card builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_overview.png)
+<!--- ![Card builder overview](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/card_builder_overview.png) --->
 
 
 # My cards - Create new card
