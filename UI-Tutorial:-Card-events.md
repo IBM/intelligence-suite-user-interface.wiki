@@ -13,7 +13,7 @@ To make the Inventory unit table clickable and load two other cards based on the
 <!--- ![Modify detail page](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_modifyDetail1.png) --->
 
 # Prerequisite  
-1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
+1. Install a REST client such as [Insomnia](https://insomnia.rest/download) 
 2. Install a GraphQL client such as [Insomnia](https://insomnia.rest/download)  
 3. Gather your instance clientId and orgId.  Your administrator should have this information.
 
