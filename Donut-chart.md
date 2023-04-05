@@ -18,7 +18,7 @@ We will add a new donut chart card to show groupings of days of supply inventory
 <!--- ![Donut chart outcome](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_donutChart1.png) --->
 
 # Prerequisite  
-1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
+1. Install a REST client such as [Insomnia](https://insomnia.rest/download)  
 2. Install a GraphQL client such as [Insomnia](https://insomnia.rest/download)  
 3. Gather your instance tenantId and orgId.  Your administrator should have this information.
 
@@ -43,7 +43,7 @@ curl --location --request GET 'https://api.ibm.com/saascore/run/authentication-r
 --header 'Authorization: Basic <redacted>'
 ```  
 
-The result is a JWT.  Save the JWT for subsequent API calls.  In Postman I use this test script to save the JWT into a collection. It saves me from manually copying the JWT.  
+The result is a JWT.  Save the JWT for subsequent API calls.  In Insomnia I use this test script to save the JWT into a collection. It saves me from manually copying the JWT.  
 ```  
 var response = responseBody;
 pm.collectionVariables.set("wmsJWT", response);
@@ -871,7 +871,7 @@ curl --location --request DELETE 'https://api.ibm.com/supplychainui/run/na/api/v
 --header 'Authorization: Bearer <redacted'
 ```  
 
-Note: Layouts are user specific. So if your Postman user is different from your logged in user, then you may be deleting the wrong users layouts. To fix this, copy the Bearer token from your Web Browser session and use that in Postman as your Bearer token.  
+Note: Layouts are user specific. So if your Insomnia user is different from your logged in user, then you may be deleting the wrong users layouts. To fix this, copy the Bearer token from your Web Browser session and use that in Insomnia as your Bearer token.  
 
 Test on https://www.supply-chain.ibm.com  
 
