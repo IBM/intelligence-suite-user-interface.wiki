@@ -18,7 +18,7 @@ The meter chart card is not yet available on the Card builder page so it must be
 <!--- ![Meter Chart](https://github.com/IBM/intelligence-suite-user-interface/blob/main/images/tutorial_meterChart1.png)  ---> 
 
 # Prerequisite  
-1. Install a REST client such as [Postman](https://www.postman.com/downloads/)  
+1. Install a REST client such as [Insomnia](https://insomnia.rest/download)   
 2. Install a GraphQL client such as [Insomnia](https://insomnia.rest/download)  
 3. Gather your instance clientId and orgId.  Your administrator should have this information.
 
@@ -622,7 +622,7 @@ curl --location --request DELETE 'https://api.ibm.com/supplychainui/run/na/api/v
 --header 'Authorization: Bearer <redacted'
 ```  
 
-Note: Layouts are user specific. So if your Postman user is different from your logged in user, then you may be deleting the wrong users layouts. To fix this, copy the Bearer token from your Web Browser session and use that in Postman as your Bearer token.  
+Note: Layouts are user specific. So if your Insomnia user is different from your logged in user, then you may be deleting the wrong users layouts. To fix this, copy the Bearer token from your Web Browser session and use that in Insomnia as your Bearer token.  
 
 Test on https://www.supply-chain.ibm.com  
 
